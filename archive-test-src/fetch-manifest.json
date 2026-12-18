@@ -1,5 +1,5 @@
 {
- "base": "https://jimmysea-video-staging.ao4712137.workers.dev",
+ "base": "https://ao4712137-tech.github.io/jimmysea-schedule/archive-test",
  "files": [
   {
    "path": "assets/1109-fight-rehearsal-1.jpg",
@@ -7235,6 +7235,81 @@
    "path": "assets/merch-vice-versa-novel-complete-set.webp",
    "sha256": "c72b3c957b9fdacae630f0e2c9791ad4c5926346ff2b807c22855483c7ecb955",
    "size": 36112
+  },
+  {
+   "path": "assets/mv-happy-family.mp4",
+   "size": 14503656,
+   "sha256": "d5e65c1e5e7e3360fbabf5db89ca66306f1972a987059ce3e42761fa5f6cdd8c"
+  },
+  {
+   "path": "assets/mv-no-need-to-say.mp4",
+   "size": 14461524,
+   "sha256": "424c8550df07de5afb5db9972409d35c47f77dfac3ad75bc6d635f3a0fabc89c"
+  },
+  {
+   "path": "assets/mv-moonlight.mp4",
+   "size": 14464469,
+   "sha256": "4ca1bb4d8cddaae46183538b1691afe7a414ca97cdb1e30f59df6deae4451e00"
+  },
+  {
+   "path": "assets/mv-theres-only-you.mp4",
+   "size": 14449244,
+   "sha256": "25009d4f95701604767244f323599f3a39e074eb727d7daf0ced82cbb4299205"
+  },
+  {
+   "path": "assets/mv-meant-to-be-yours.mp4",
+   "size": 14403796,
+   "sha256": "cff8f6f4a0daf7a225a4f95c10f7646e642a425ab50bcaa1a27fd87be82e8c96"
+  },
+  {
+   "path": "assets/mv-love-is-you.mp4",
+   "size": 14486562,
+   "sha256": "c368fc2e6cd449246b6503d06c60d936313d2824662ce70676a5d3c7d7cef43d"
+  },
+  {
+   "path": "assets/mv-flirting-syndrome.mp4",
+   "size": 14464547,
+   "sha256": "8fe963dd100f472cb901badf22ee8959eb306bd0bfa261abd3801a8c988a866c"
+  },
+  {
+   "path": "assets/mv-tong-tod-dao-day-version.mp4",
+   "size": 14387268,
+   "sha256": "c9e7911bebb780a8def81f1e77f36fac4589a5c3f694ea2ef404ba8a7447c19d"
+  },
+  {
+   "path": "assets/mv-tong-tod-dao-mhok-version.mp4",
+   "size": 14507193,
+   "sha256": "70cce4c3a9d7ed5adddd3e9a875056bf54d43517500ac0e77bdfb82c7fb8566b"
+  },
+  {
+   "path": "assets/mv-better-days.mp4",
+   "size": 14522192,
+   "sha256": "6a9123e5043b80a893262281dbe2d6cf17a09ae7c1f8d53380134c5d94c43fbe"
+  },
+  {
+   "path": "assets/mv-madly-in-love.mp4",
+   "size": 14571647,
+   "sha256": "9cff6a242a43c050870266bdeaf2671ae70185ca92bf118ce4a0c779a8a30f65"
+  },
+  {
+   "path": "assets/mv-drunk-sea-cover.mp4",
+   "size": 14514067,
+   "sha256": "ba89ab7697001bfc024cbf27511e2cef7db24647185786f8dc08e428a5debc35"
+  },
+  {
+   "path": "assets/mv-by-my-side.mp4",
+   "size": 14491041,
+   "sha256": "f63a8e2a7a2e149020b201bf76851eabc360444f745e58c7670803f90cb82daf"
+  },
+  {
+   "path": "assets/mv-the-key.mp4",
+   "size": 14586738,
+   "sha256": "57ed1664c114f69ad8efaab9386525cc6928f44bfa27b0d91c7ae7361c735834"
+  },
+  {
+   "path": "assets/mv-have-i-found.mp4",
+   "size": 14457125,
+   "sha256": "abed811c8bf7e9fb363c354453a8a9058ec6ba3770aada18797889013a82ea31"
   }
  ]
 }
