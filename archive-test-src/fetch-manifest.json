@@ -317,6 +317,11 @@
    "size": 17972
   },
   {
+   "path": "assets/apple-touch-icon.png",
+   "sha256": "4de63144c86be51073f7e6b9222d82514f512433b6e7c2b86842d40df9cf5fe9",
+   "size": 7979
+  },
+  {
    "path": "assets/avo-20260926-gunma.jpg",
    "sha256": "32cbb4121d44316584b9adc5100ef6c44d171548d28384c9ccf68e48e690f02d",
    "size": 107122
@@ -2142,6 +2147,21 @@
    "size": 166073
   },
   {
+   "path": "assets/icon-192.png",
+   "sha256": "409e57731acf3915b10830557a9d60e583c20c53d639873b88fcaa48ecd0ab0e",
+   "size": 8268
+  },
+  {
+   "path": "assets/icon-512.png",
+   "sha256": "87f2ad7255dd4728df7a434555ef88835768bd267d269c39722301f0cea09f75",
+   "size": 24252
+  },
+  {
+   "path": "assets/icon-maskable-512.png",
+   "sha256": "4f28a8465ef62cbc86226e65e55f68ec2bb9c53ae5469f925be51e68c7579556",
+   "size": 18222
+  },
+  {
    "path": "assets/jimmysea-js-logo.png",
    "sha256": "7f8ed9f9875fe5c27092fec5019bc818642d4abecf9ae621e681b2319e1be3e3",
    "size": 17275
@@ -2612,6 +2632,11 @@
    "size": 72504
   },
   {
+   "path": "assets/merch-avocean-plush-pen-topper.jpg",
+   "sha256": "9fb1f745b483a50772d606a2f33988cd38804ce0bb1224bd564e41d15650d7aa",
+   "size": 65322
+  },
+  {
    "path": "assets/merch-avocean-plush-pencil-case.jpg",
    "sha256": "aae0848d03ade218beff552cdc7916e67a16ad9c83f6b1f2361393ef4bc7a640",
    "size": 54340
@@ -2640,6 +2665,11 @@
    "path": "assets/merch-avocean-sleepy-buddy-eye-mask.jpg",
    "sha256": "f0974d4c49f8838fda5ae948e7b8dcf5420ce24b0fbdfb596270f2f888b198d6",
    "size": 138345
+  },
+  {
+   "path": "assets/merch-avocean-sock-set.jpg",
+   "sha256": "b7e397dd4138be8d7ae5ccb090066fce16db904e165df26752bfd5e420f8b495",
+   "size": 369992
   },
   {
    "path": "assets/merch-avocean-sticker-set.jpg",
@@ -2757,6 +2787,11 @@
    "size": 192847
   },
   {
+   "path": "assets/merch-character-drawstring-bag-avocean.webp",
+   "sha256": "ac12e84411b8acff53b478f191b8c71c8d8582da3a569b1fdf5cfdd364294751",
+   "size": 68278
+  },
+  {
    "path": "assets/merch-character-foldable-bag-avocean.jpg",
    "sha256": "b094ccddacdba0c8ce3256d30b3464cc8fd100db0670fa5c5c3456495f10394d",
    "size": 115336
@@ -2775,6 +2810,11 @@
    "path": "assets/merch-character-rubber-tag-avocean.jpg",
    "sha256": "91ef582b1a55c7263e718d5babb59060865a9e237fb87bad252eb878967a8be3",
    "size": 63532
+  },
+  {
+   "path": "assets/merch-charm-necklace-avocean.jpg",
+   "sha256": "478bacfc0276eb4f0d34bfa0f26eb84027b7a99d07828ed8571cd70b60fdf9f3",
+   "size": 51969
   },
   {
    "path": "assets/merch-clear-pouch-avocean.jpg",
@@ -3077,6 +3117,11 @@
    "size": 46649
   },
   {
+   "path": "assets/merch-i-will-always-save-you-novel-thai.jpg",
+   "sha256": "67e6e924195e68f23fa4c5d390acf4dc065c7c9ff5b6be48c22e94aa4ef2450e",
+   "size": 823526
+  },
+  {
    "path": "assets/merch-jimmy-acrylic-keychain-zodiac-series.jpg",
    "sha256": "4d3331e72143af977c0fb2e606361d35e740c634bee3362a19bb8046ddbeca1a",
    "size": 79243
@@ -3357,6 +3402,11 @@
    "size": 207454
   },
   {
+   "path": "assets/merch-key-cover-keychain-avocean.webp",
+   "sha256": "2258ab1ef78db53af11b6f6603860519ea4c46f819ab0a4beb4396af067e53ef",
+   "size": 66618
+  },
+  {
    "path": "assets/merch-key-top-cover-cap-set-avocean.jpg",
    "sha256": "53fcf2cada13a3755b220e1249702c8a159e944fe613df240d447c0ace743304",
    "size": 66028
@@ -3415,6 +3465,11 @@
    "path": "assets/merch-last-twilight-novel-3rd-english.jpg",
    "sha256": "01cb168ef8201e3f621f057acdccf07fac8c386f59cef98bc4353dc0055c81f7",
    "size": 152283
+  },
+  {
+   "path": "assets/merch-last-twilight-novel-3rd-english.webp",
+   "sha256": "d1173d886faba33a925e9d114d3ccdd509ae112609d551604b8becbada6c52ba",
+   "size": 23090
   },
   {
    "path": "assets/merch-last-twilight-novel-4th-english.jpg",
@@ -3552,6 +3607,11 @@
    "size": 208495
   },
   {
+   "path": "assets/merch-magnetic-mirror-wallet-avocean.jpg",
+   "sha256": "65ef41da6e1ee18cb7488aaa24dd0bb5ca177f317ff24a99b0725958c30fdf9a",
+   "size": 73649
+  },
+  {
    "path": "assets/merch-magnetic-photo-frame-keychain-avocean.jpg",
    "sha256": "a24001d0cd35b17b7d8f82295ff9426bf145e1fbc1e6b1a381257307ab8afb47",
    "size": 60750
@@ -3587,6 +3647,11 @@
    "size": 193985
   },
   {
+   "path": "assets/merch-mini-clear-pouch-avocean.webp",
+   "sha256": "aee84c5fa0a58b75c452e47fb2be1f2620e2d6ec99f33ae8c48d00f4484eb849",
+   "size": 62238
+  },
+  {
    "path": "assets/merch-mini-tote-bag-avocean.jpg",
    "sha256": "429ed0f0efb0dbcbe5806d4f8e3b438954927b88ad3b5f922eca740013cb5922",
    "size": 100374
@@ -3595,6 +3660,11 @@
    "path": "assets/merch-mirror-griptok-magsafe-avocean.jpg",
    "sha256": "94221aa9639706f90a299209e2d4a0b2129220c9ad0385f0b1d53ac134308ce1",
    "size": 167298
+  },
+  {
+   "path": "assets/merch-mirror-griptok-magsafe-avocean.webp",
+   "sha256": "5f6b72db013139409f97627b811f105228e4461f1b2057bffacded139db163b4",
+   "size": 47246
   },
   {
    "path": "assets/merch-mirror-keychain-avocean.jpg",
@@ -3712,6 +3782,11 @@
    "size": 61197
   },
   {
+   "path": "assets/merch-photocard-sleeve-set-avocean.jpg",
+   "sha256": "9f4563ae697cd7751be0424d1655e1a68ea12e484c4f53a3387fd5e3fb7a3c28",
+   "size": 82854
+  },
+  {
    "path": "assets/merch-pocket-note-avocean.jpg",
    "sha256": "d00ca1a5b569bd52d37274e241d21f5d8a1435dbc9ea5c28731ebedf4ea74c2b",
    "size": 56639
@@ -3720,6 +3795,11 @@
    "path": "assets/merch-pop-star-card-holder-avocean.jpg",
    "sha256": "c37928b403d4b1e04d4ece0f282635a35b4450ea824a540c950b3d95dcbc396f",
    "size": 302958
+  },
+  {
+   "path": "assets/merch-portable-comb-avocean.jpg",
+   "sha256": "127fa90407a96c696a8baa38be575532304044b714ac329df67007198e457420",
+   "size": 47620
   },
   {
    "path": "assets/merch-postcard-holder-avocean.jpg",
@@ -3750,6 +3830,11 @@
    "path": "assets/merch-random-art-toy-avocean.jpg",
    "sha256": "e3e15fbfd7157a44ca241411f56e29a71a5672ce0d12c039589777a88f5dcb12",
    "size": 36016
+  },
+  {
+   "path": "assets/merch-rubber-charm-set-avocean.jpg",
+   "sha256": "06ae0e99624bfb6b344b9c2a6f0e0d52568718605accb69380167dccb23c13ef",
+   "size": 39092
   },
   {
    "path": "assets/merch-rubber-phone-charm-avocean.jpg",
@@ -3942,6 +4027,11 @@
    "size": 196939
   },
   {
+   "path": "assets/merch-sweetie-keychain-avocean.jpg",
+   "sha256": "38792461080d2659d938d0567e77072448f5d5d1067cfc911dc3c3c96ad3c6dd",
+   "size": 31462
+  },
+  {
    "path": "assets/merch-the-official-photobook-of-love-out-loud-fan-fest-2024-the-lo.jpg",
    "sha256": "22acbc57ab90f929bcb4ffd82d78da48945b3f199405e6285b992f6ebaf6e2f5",
    "size": 196738
@@ -3970,6 +4060,11 @@
    "path": "assets/merch-vice-versa-acrylic-standee.jpg",
    "sha256": "78553d55be44d46ada973020cfa790a99ce09006a2b1e48209531d45b0b19542",
    "size": 126224
+  },
+  {
+   "path": "assets/merch-vice-versa-novel-complete-set.webp",
+   "sha256": "c72b3c957b9fdacae630f0e2c9791ad4c5926346ff2b807c22855483c7ecb955",
+   "size": 36112
   },
   {
    "path": "assets/merch-vice-versa-postcard-set-vice-versa.jpg",
@@ -4117,9 +4212,64 @@
    "size": 49407
   },
   {
+   "path": "assets/mv-better-days.mp4",
+   "size": 14522192,
+   "sha256": "6a9123e5043b80a893262281dbe2d6cf17a09ae7c1f8d53380134c5d94c43fbe"
+  },
+  {
    "path": "assets/mv-boys4moms-pilot-jimmysea.mp4",
    "sha256": "3ef1f6c775438fb1b41a33146c21bc9c6dd64362ccf5a9afb9f9bc3a1048ef71",
    "size": 6643037
+  },
+  {
+   "path": "assets/mv-by-my-side.mp4",
+   "size": 14491041,
+   "sha256": "f63a8e2a7a2e149020b201bf76851eabc360444f745e58c7670803f90cb82daf"
+  },
+  {
+   "path": "assets/mv-drunk-sea-cover.mp4",
+   "size": 14514067,
+   "sha256": "ba89ab7697001bfc024cbf27511e2cef7db24647185786f8dc08e428a5debc35"
+  },
+  {
+   "path": "assets/mv-flirting-syndrome.mp4",
+   "size": 14464547,
+   "sha256": "8fe963dd100f472cb901badf22ee8959eb306bd0bfa261abd3801a8c988a866c"
+  },
+  {
+   "path": "assets/mv-happy-family.mp4",
+   "size": 14503656,
+   "sha256": "d5e65c1e5e7e3360fbabf5db89ca66306f1972a987059ce3e42761fa5f6cdd8c"
+  },
+  {
+   "path": "assets/mv-have-i-found.mp4",
+   "size": 14457125,
+   "sha256": "abed811c8bf7e9fb363c354453a8a9058ec6ba3770aada18797889013a82ea31"
+  },
+  {
+   "path": "assets/mv-love-is-you.mp4",
+   "size": 14486562,
+   "sha256": "c368fc2e6cd449246b6503d06c60d936313d2824662ce70676a5d3c7d7cef43d"
+  },
+  {
+   "path": "assets/mv-madly-in-love.mp4",
+   "size": 14571647,
+   "sha256": "9cff6a242a43c050870266bdeaf2671ae70185ca92bf118ce4a0c779a8a30f65"
+  },
+  {
+   "path": "assets/mv-meant-to-be-yours.mp4",
+   "size": 14403796,
+   "sha256": "cff8f6f4a0daf7a225a4f95c10f7646e642a425ab50bcaa1a27fd87be82e8c96"
+  },
+  {
+   "path": "assets/mv-moonlight.mp4",
+   "size": 14464469,
+   "sha256": "4ca1bb4d8cddaae46183538b1691afe7a414ca97cdb1e30f59df6deae4451e00"
+  },
+  {
+   "path": "assets/mv-no-need-to-say.mp4",
+   "size": 14461524,
+   "sha256": "424c8550df07de5afb5db9972409d35c47f77dfac3ad75bc6d635f3a0fabc89c"
   },
   {
    "path": "assets/mv-say-merry-christmas-happy-new-year.mp4",
@@ -4130,6 +4280,26 @@
    "path": "assets/mv-teach-me.mp4",
    "sha256": "9fa144b10931a3134a64962be17a6d0ef43fcce817a7a461760d6e78f59425c2",
    "size": 14989420
+  },
+  {
+   "path": "assets/mv-the-key.mp4",
+   "size": 14586738,
+   "sha256": "57ed1664c114f69ad8efaab9386525cc6928f44bfa27b0d91c7ae7361c735834"
+  },
+  {
+   "path": "assets/mv-theres-only-you.mp4",
+   "size": 14449244,
+   "sha256": "25009d4f95701604767244f323599f3a39e074eb727d7daf0ced82cbb4299205"
+  },
+  {
+   "path": "assets/mv-tong-tod-dao-day-version.mp4",
+   "size": 14387268,
+   "sha256": "c9e7911bebb780a8def81f1e77f36fac4589a5c3f694ea2ef404ba8a7447c19d"
+  },
+  {
+   "path": "assets/mv-tong-tod-dao-mhok-version.mp4",
+   "size": 14507193,
+   "sha256": "70cce4c3a9d7ed5adddd3e9a875056bf54d43517500ac0e77bdfb82c7fb8566b"
   },
   {
    "path": "assets/overview-duo-pink.jpg",
@@ -7160,156 +7330,6 @@
    "path": "assets/yt-tong-tod-dao-mhok-version.jpg",
    "sha256": "fce1e2cc8a1ebf2eb7b9a752b4b614664a7a7e8de69524f3ab8960066ee65066",
    "size": 32626
-  },
-  {
-   "path": "assets/merch-avocean-plush-pen-topper.jpg",
-   "sha256": "9fb1f745b483a50772d606a2f33988cd38804ce0bb1224bd564e41d15650d7aa",
-   "size": 65322
-  },
-  {
-   "path": "assets/merch-key-cover-keychain-avocean.webp",
-   "sha256": "2258ab1ef78db53af11b6f6603860519ea4c46f819ab0a4beb4396af067e53ef",
-   "size": 66618
-  },
-  {
-   "path": "assets/merch-rubber-charm-set-avocean.jpg",
-   "sha256": "06ae0e99624bfb6b344b9c2a6f0e0d52568718605accb69380167dccb23c13ef",
-   "size": 39092
-  },
-  {
-   "path": "assets/merch-sweetie-keychain-avocean.jpg",
-   "sha256": "38792461080d2659d938d0567e77072448f5d5d1067cfc911dc3c3c96ad3c6dd",
-   "size": 31462
-  },
-  {
-   "path": "assets/merch-character-drawstring-bag-avocean.webp",
-   "sha256": "ac12e84411b8acff53b478f191b8c71c8d8582da3a569b1fdf5cfdd364294751",
-   "size": 68278
-  },
-  {
-   "path": "assets/merch-charm-necklace-avocean.jpg",
-   "sha256": "478bacfc0276eb4f0d34bfa0f26eb84027b7a99d07828ed8571cd70b60fdf9f3",
-   "size": 51969
-  },
-  {
-   "path": "assets/merch-magnetic-mirror-wallet-avocean.jpg",
-   "sha256": "65ef41da6e1ee18cb7488aaa24dd0bb5ca177f317ff24a99b0725958c30fdf9a",
-   "size": 73649
-  },
-  {
-   "path": "assets/merch-mini-clear-pouch-avocean.webp",
-   "sha256": "aee84c5fa0a58b75c452e47fb2be1f2620e2d6ec99f33ae8c48d00f4484eb849",
-   "size": 62238
-  },
-  {
-   "path": "assets/merch-mirror-griptok-magsafe-avocean.webp",
-   "sha256": "5f6b72db013139409f97627b811f105228e4461f1b2057bffacded139db163b4",
-   "size": 47246
-  },
-  {
-   "path": "assets/merch-portable-comb-avocean.jpg",
-   "sha256": "127fa90407a96c696a8baa38be575532304044b714ac329df67007198e457420",
-   "size": 47620
-  },
-  {
-   "path": "assets/merch-avocean-sock-set.jpg",
-   "sha256": "b7e397dd4138be8d7ae5ccb090066fce16db904e165df26752bfd5e420f8b495",
-   "size": 369992
-  },
-  {
-   "path": "assets/merch-photocard-sleeve-set-avocean.jpg",
-   "sha256": "9f4563ae697cd7751be0424d1655e1a68ea12e484c4f53a3387fd5e3fb7a3c28",
-   "size": 82854
-  },
-  {
-   "path": "assets/merch-i-will-always-save-you-novel-thai.jpg",
-   "sha256": "67e6e924195e68f23fa4c5d390acf4dc065c7c9ff5b6be48c22e94aa4ef2450e",
-   "size": 823526
-  },
-  {
-   "path": "assets/merch-last-twilight-novel-3rd-english.webp",
-   "sha256": "d1173d886faba33a925e9d114d3ccdd509ae112609d551604b8becbada6c52ba",
-   "size": 23090
-  },
-  {
-   "path": "assets/merch-vice-versa-novel-complete-set.webp",
-   "sha256": "c72b3c957b9fdacae630f0e2c9791ad4c5926346ff2b807c22855483c7ecb955",
-   "size": 36112
-  },
-  {
-   "path": "assets/mv-happy-family.mp4",
-   "size": 14503656,
-   "sha256": "d5e65c1e5e7e3360fbabf5db89ca66306f1972a987059ce3e42761fa5f6cdd8c"
-  },
-  {
-   "path": "assets/mv-no-need-to-say.mp4",
-   "size": 14461524,
-   "sha256": "424c8550df07de5afb5db9972409d35c47f77dfac3ad75bc6d635f3a0fabc89c"
-  },
-  {
-   "path": "assets/mv-moonlight.mp4",
-   "size": 14464469,
-   "sha256": "4ca1bb4d8cddaae46183538b1691afe7a414ca97cdb1e30f59df6deae4451e00"
-  },
-  {
-   "path": "assets/mv-theres-only-you.mp4",
-   "size": 14449244,
-   "sha256": "25009d4f95701604767244f323599f3a39e074eb727d7daf0ced82cbb4299205"
-  },
-  {
-   "path": "assets/mv-meant-to-be-yours.mp4",
-   "size": 14403796,
-   "sha256": "cff8f6f4a0daf7a225a4f95c10f7646e642a425ab50bcaa1a27fd87be82e8c96"
-  },
-  {
-   "path": "assets/mv-love-is-you.mp4",
-   "size": 14486562,
-   "sha256": "c368fc2e6cd449246b6503d06c60d936313d2824662ce70676a5d3c7d7cef43d"
-  },
-  {
-   "path": "assets/mv-flirting-syndrome.mp4",
-   "size": 14464547,
-   "sha256": "8fe963dd100f472cb901badf22ee8959eb306bd0bfa261abd3801a8c988a866c"
-  },
-  {
-   "path": "assets/mv-tong-tod-dao-day-version.mp4",
-   "size": 14387268,
-   "sha256": "c9e7911bebb780a8def81f1e77f36fac4589a5c3f694ea2ef404ba8a7447c19d"
-  },
-  {
-   "path": "assets/mv-tong-tod-dao-mhok-version.mp4",
-   "size": 14507193,
-   "sha256": "70cce4c3a9d7ed5adddd3e9a875056bf54d43517500ac0e77bdfb82c7fb8566b"
-  },
-  {
-   "path": "assets/mv-better-days.mp4",
-   "size": 14522192,
-   "sha256": "6a9123e5043b80a893262281dbe2d6cf17a09ae7c1f8d53380134c5d94c43fbe"
-  },
-  {
-   "path": "assets/mv-madly-in-love.mp4",
-   "size": 14571647,
-   "sha256": "9cff6a242a43c050870266bdeaf2671ae70185ca92bf118ce4a0c779a8a30f65"
-  },
-  {
-   "path": "assets/mv-drunk-sea-cover.mp4",
-   "size": 14514067,
-   "sha256": "ba89ab7697001bfc024cbf27511e2cef7db24647185786f8dc08e428a5debc35"
-  },
-  {
-   "path": "assets/mv-by-my-side.mp4",
-   "size": 14491041,
-   "sha256": "f63a8e2a7a2e149020b201bf76851eabc360444f745e58c7670803f90cb82daf"
-  },
-  {
-   "path": "assets/mv-the-key.mp4",
-   "size": 14586738,
-   "sha256": "57ed1664c114f69ad8efaab9386525cc6928f44bfa27b0d91c7ae7361c735834"
-  },
-  {
-   "path": "assets/mv-have-i-found.mp4",
-   "size": 14457125,
-   "sha256": "abed811c8bf7e9fb363c354453a8a9058ec6ba3770aada18797889013a82ea31"
   }
  ]
 }

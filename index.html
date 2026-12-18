@@ -4,7 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    <!-- PWA：manifest + service worker（sw.js 同目录），可安装到主屏幕；图标 assets/icon-*.png -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf6ee" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101014" />
+    <meta name="description" content="JimmySea × Avocean 的行程、作品、商务、高光与互动档案" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="JSA宇宙 · JimmySea × Avocean 2026" />
+    <meta property="og:description" content="欢迎大家来到JSA宇宙，请大家多多支持小保护！！！" />
+    <meta property="og:image" content="assets/icon-512.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="JSA宇宙" />
     <!-- 字体尽早发现+连接；display=swap：子集字形迟到也换上 Noto，避免 optional 下部分字形未加载、逐字回退宋体造成标题字形不一致（字体会串） -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -9458,13 +9472,44 @@
       });
     })();
 
-    /* 安装到主屏幕说明弹窗：打开 / 关闭按钮 / 点遮罩关闭 */
+    /* PWA：注册 service worker（同目录 sw.js，scope 即本页目录）；
+       Chrome/安卓可安装时接住 beforeinstallprompt，点「安装到主屏幕」直接弹系统安装，
+       没有系统安装入口（iPhone Safari 等）则打开说明弹窗 */
+    (function(){
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        window.addEventListener("load", function(){
+          navigator.serviceWorker.register("sw.js").then(function(reg){
+            if (reg && reg.update) reg.update();
+          }).catch(function(){});
+        });
+      }
+    })();
+    /* 安装到主屏幕：系统安装优先，否则说明弹窗；已从主屏幕打开则隐藏按钮 */
     (function(){
       var btn = document.getElementById("installBtn");
       var dialog = document.getElementById("installDialog");
       var closeBtn = document.getElementById("installDialogClose");
       if (!btn || !dialog) return;
+      var deferredPrompt = null;
+      var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (standalone) btn.hidden = true;
+      window.addEventListener("beforeinstallprompt", function(ev){
+        ev.preventDefault();
+        deferredPrompt = ev;
+        if (!standalone) btn.hidden = false;
+      });
+      window.addEventListener("appinstalled", function(){
+        deferredPrompt = null;
+        btn.hidden = true;
+      });
       btn.addEventListener("click", function(){
+        if (deferredPrompt) {
+          var promptEvent = deferredPrompt;
+          deferredPrompt = null;
+          promptEvent.prompt();
+          if (promptEvent.userChoice) promptEvent.userChoice.catch(function(){});
+          return;
+        }
         if (typeof dialog.showModal === "function") {
           if (!dialog.open) dialog.showModal();
         } else {
