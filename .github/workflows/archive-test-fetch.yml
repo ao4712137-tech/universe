@@ -1,0 +1,78 @@
+name: archive-test-fetch
+on:
+  push:
+    paths:
+      - 'archive-test-src/fetch-manifest.json'
+      - '.github/workflows/archive-test-fetch.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: archive-test-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch files listed in manifest (verify sha256, skip existing)
+        run: |
+          python3 - <<'PY'
+          import json, os, hashlib, urllib.request, urllib.parse, concurrent.futures, sys
+          m=json.load(open('archive-test-src/fetch-manifest.json'))
+          base=m['base'].rstrip('/')
+          files=m['files']
+          print('base',base,'files',len(files))
+          def sha(p):
+              h=hashlib.sha256()
+              with open(p,'rb') as f:
+                  for c in iter(lambda:f.read(1<<20),b''):
+                      h.update(c)
+              return h.hexdigest()
+          def one(e):
+              out=e['path']
+              if os.path.exists(out) and os.path.getsize(out)==e['size'] and sha(out)==e['sha256']:
+                  return ('skip',e['path'])
+              os.makedirs(os.path.dirname(out),exist_ok=True)
+              url=base+'/'+urllib.parse.quote(e['path'])
+              tmp=out+'.part'
+              for att in range(4):
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'gh-actions-fetch'})
+                      with urllib.request.urlopen(req,timeout=120) as r, open(tmp,'wb') as f:
+                          while True:
+                              c=r.read(1<<20)
+                              if not c: break
+                              f.write(c)
+                      if os.path.getsize(tmp)!=e['size']:
+                          raise IOError(f"size {os.path.getsize(tmp)} != {e['size']}")
+                      if sha(tmp)!=e['sha256']:
+                          raise IOError('sha mismatch')
+                      os.replace(tmp,out)
+                      return ('ok',e['path'])
+                  except Exception as ex:
+                      if att==3:
+                          return ('FAIL',f"{e['path']}: {ex}")
+              return ('FAIL',e['path'])
+          done=skip=fail=0; fails=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+              for st,msg in ex.map(one,files):
+                  if st=='ok': done+=1
+                  elif st=='skip': skip+=1
+                  else: fail+=1; fails.append(msg)
+                  n=done+skip+fail
+                  if n%100==0: print(n,'/',len(files),'ok',done,'skip',skip,'fail',fail,flush=True)
+          print('DONE ok',done,'skip',skip,'fail',fail)
+          for f in fails[:50]: print('FAIL',f)
+          if fail: sys.exit(1)
+          PY
+      - name: Commit fetched files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets
+          if git diff --cached --quiet; then echo 'nothing new'; exit 0; fi
+          echo "staged files: $(git diff --cached --name-only | wc -l)"
+          git commit -m 'chore: fetch assets into repo (universe)'
+          git push
