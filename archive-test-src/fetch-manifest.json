@@ -7330,6 +7330,26 @@
    "path": "assets/yt-tong-tod-dao-mhok-version.jpg",
    "sha256": "fce1e2cc8a1ebf2eb7b9a752b4b614664a7a7e8de69524f3ab8960066ee65066",
    "size": 32626
+  },
+  {
+   "path": "assets/based2stories-ep16-part1.mp4",
+   "sha256": "6100ba8ceeb71b5ae406c29dae56d608290f1fa6f1c0a0a0e5bf3f6cd61828d5",
+   "size": 58634702
+  },
+  {
+   "path": "assets/based2stories-ep16-part2.mp4",
+   "sha256": "7b8cdd1b9fd7ecc2010125d2684de257441ad0541251339529740c6b827fa432",
+   "size": 60035423
+  },
+  {
+   "path": "assets/based2stories-ep16-part3.mp4",
+   "sha256": "a7db18118a441265430198987aeaa9afb1898f8d87de1fa7f9b1d34b262233c9",
+   "size": 61164049
+  },
+  {
+   "path": "assets/based2stories-ep16-part4.mp4",
+   "sha256": "3e02112c6868291b8cf76f84ac18c5a49a9a1ff7b61f4e9f210c413d3f231733",
+   "size": 59133758
   }
  ]
 }
