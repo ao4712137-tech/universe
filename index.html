@@ -9637,12 +9637,17 @@ function apply(){
 }
 var mo=new MutationObserver(function(ms){ if(lang==='zh')return; mo.disconnect(); ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)walk(n); else if(n.nodeType===3&&n.parentNode)walk(n.parentNode);});}); mo.observe(document.body,{childList:true,subtree:true}); });
 function init(){
-  var bar=document.createElement('div'); bar.className='lang-bar'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Language');
-  [['zh','中文'],['en','EN'],['th','ไทย']].forEach(function(p){var b=document.createElement('button');b.type='button';b.className='lang-btn';b.dataset.lang=p[0];b.textContent=p[1];b.onclick=function(){lang=p[0];localStorage.setItem('jsa-lang',lang);apply();};bar.appendChild(b);});
-  var nav=document.querySelector('.topnav-inner'); if(nav)nav.appendChild(bar);
+  function makeBar(){
+    var bar=document.createElement('div'); bar.className='lang-bar'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','Language');
+    [['zh','中文'],['en','EN'],['th','ไทย']].forEach(function(p){var b=document.createElement('button');b.type='button';b.className='lang-btn';b.dataset.lang=p[0];b.textContent=p[1];b.onclick=function(){lang=p[0];localStorage.setItem('jsa-lang',lang);apply();};bar.appendChild(b);});
+    return bar;
+  }
+  var nav=document.querySelector('.topnav-inner'); if(nav)nav.appendChild(makeBar());
+  /* 手机端 topnav 隐藏，语言胶囊同时放进 masthead（桌面端 masthead 隐藏，不重复显示） */
+  var mast=document.querySelector('.site-masthead'); if(mast)mast.appendChild(makeBar());
   apply(); mo.observe(document.body,{childList:true,subtree:true});
 }
-var st=document.createElement('style');st.textContent='.lang-bar{align-self:center;display:flex;gap:2px;margin-left:8px;flex:none;padding:3px;border:1px solid var(--line);border-radius:var(--radius-chip);background:var(--surface-2)}.lang-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink-2);border-radius:var(--radius-chip);padding:0 10px;min-height:28px;font:inherit;font-size:var(--fs-xs);font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .12s ease}.lang-btn:hover{color:var(--ink)}.lang-btn:active{transform:scale(.96)}.lang-btn:focus-visible{outline:2px solid var(--violet);outline-offset:1px}.lang-btn.on{background:var(--ink);color:var(--surface);font-weight:700}@media(max-width:720px){.lang-bar{margin-left:4px}.lang-btn{padding:0 8px}}@media(prefers-reduced-motion:reduce){.lang-btn{transition:none}}';
+var st=document.createElement('style');st.textContent='.lang-bar{align-self:center;display:flex;gap:2px;margin-left:8px;flex:none;padding:3px;border:1px solid var(--line);border-radius:var(--radius-chip);background:var(--surface-2)}.lang-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink-2);border-radius:var(--radius-chip);padding:0 10px;min-height:28px;font:inherit;font-size:var(--fs-xs);font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .12s ease}.lang-btn:hover{color:var(--ink)}.lang-btn:active{transform:scale(.96)}.lang-btn:focus-visible{outline:2px solid var(--violet);outline-offset:1px}.lang-btn.on{background:var(--ink);color:var(--surface);font-weight:700}.topnav-inner{max-width:1240px;overflow:visible;-webkit-mask-image:none;mask-image:none}.topnav .cat-tabs{min-width:0;overflow-x:auto;scrollbar-width:none}.topnav .cat-tabs::-webkit-scrollbar{display:none}.topnav .cat-tab{padding:0 12px;flex:none}.topnav .theme-btn{flex:none}.lang-bar{position:relative;z-index:2}@media(max-width:1180px){.topnav .theme-btn-name{display:none}.topnav .cat-tab{padding:0 9px}.topnav .brand img.brand-agnes{display:none}}@media(max-width:720px){.lang-bar{margin-left:4px}.lang-btn{padding:0 8px}.site-masthead{flex-wrap:wrap}.site-masthead .lang-bar{margin-left:auto}}@media(prefers-reduced-motion:reduce){.lang-btn{transition:none}}';
 document.head.appendChild(st);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
