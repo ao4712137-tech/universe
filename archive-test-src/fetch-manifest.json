@@ -318,8 +318,8 @@
   },
   {
    "path": "assets/apple-touch-icon.png",
-   "sha256": "4de63144c86be51073f7e6b9222d82514f512433b6e7c2b86842d40df9cf5fe9",
-   "size": 7979
+   "sha256": "39abf75ff14557dd770ffbefe67974c53878b5abfdc05273ce2f5305b6b70d24",
+   "size": 8504
   },
   {
    "path": "assets/avo-20260926-gunma.jpg",
@@ -2148,18 +2148,18 @@
   },
   {
    "path": "assets/icon-192.png",
-   "sha256": "409e57731acf3915b10830557a9d60e583c20c53d639873b88fcaa48ecd0ab0e",
-   "size": 8268
+   "sha256": "efc77607dbf79cd4bde3ecaf28f487fb7ed46c36e6eb0eba22912b748da059fd",
+   "size": 9135
   },
   {
    "path": "assets/icon-512.png",
-   "sha256": "87f2ad7255dd4728df7a434555ef88835768bd267d269c39722301f0cea09f75",
-   "size": 24252
+   "sha256": "15d24a84acfb1c6a8a84d4b15e9ca43a92b8351852af0a90815d7607cafc03d0",
+   "size": 21759
   },
   {
    "path": "assets/icon-maskable-512.png",
-   "sha256": "4f28a8465ef62cbc86226e65e55f68ec2bb9c53ae5469f925be51e68c7579556",
-   "size": 18222
+   "sha256": "f074dfb500b3bae50a40193e2e9c22cff78ab7c9587c90d2de795f5bc1ee8de2",
+   "size": 22282
   },
   {
    "path": "assets/jimmysea-js-logo.png",
