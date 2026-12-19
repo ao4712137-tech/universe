@@ -7350,6 +7350,16 @@
    "path": "assets/based2stories-ep16-part4.mp4",
    "sha256": "2447bc218e901b15f1e69e7f2d5bd3b7d3ed098efda4b2141a4642f3391f1dd5",
    "size": 89284928
+  },
+  {
+   "path": "assets/premiere-interview-20261219-part1.mp4",
+   "sha256": "af0109df5f65ebdafef17da731e7160aaa8ea9acf1fb5899b4dfe7ee7730c794",
+   "size": 81822168
+  },
+  {
+   "path": "assets/premiere-interview-20261219-part2.mp4",
+   "sha256": "1d9ddfb3d36724e6a0973ea61398f7c68b2c02664ed6201929043d249e5f05ed",
+   "size": 79210909
   }
  ]
 }
