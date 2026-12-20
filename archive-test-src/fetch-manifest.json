@@ -7365,6 +7365,16 @@
    "path": "assets/avocean-polaroid-stamp.png",
    "sha256": "df67491bfe70307fdadd1faefdc41be8cfc860964e5e23b8a6364d9af1ebb9f9",
    "size": 332137
+  },
+  {
+   "path": "assets/premiere-interview-poster.jpg",
+   "sha256": "4ed3047d1ef79689fabb9ec5b15fd6444c0cbf1c36c9429ff90bef52f9057e0f",
+   "size": 207643
+  },
+  {
+   "path": "assets/ep16-interview-poster.jpg",
+   "sha256": "c755a07982ea72f213b184e372e1adff551b5f69178b1dd380103f448a2feb75",
+   "size": 205810
   }
  ]
 }
