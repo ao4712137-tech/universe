@@ -2058,9 +2058,8 @@
       }
 
       /* ---------- Avocean说话：左简介 / 右视频 ---------- */
-      /* 大字底图（学官方站页脚风格）：超大圆润字横贯板块、底部自然裁切，
-         淡薰衣草紫半透明，前层文字与按钮压其上仍清晰；纯装饰层不拦截点击。
-         裁剪收在 .spk-bg 自身内，不给 section 加 overflow，免得弄坏左右栏 sticky。 */
+      /* 底图：窝窝拍立得签名印章（横版透明底，居中不拉伸，半透明压在前层文字与按钮之下）；
+         纯装饰层不拦截点击。裁剪收在 .spk-bg 自身内，不给 section 加 overflow，免得弄坏左右栏 sticky。 */
       #avocean-speak {
         --spk-top: calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 67px);
         position: relative; isolation: isolate;
@@ -2068,17 +2067,17 @@
       }
       .spk-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
       .spk-bg::before {
-        content: "Avocean";
-        position: absolute; left: 50%; bottom: -.24em; transform: translateX(-50%);
-        font-family: "Baloo 2", ui-rounded, "Arial Rounded MT Bold", "Comic Sans MS", cursive;
-        font-size: min(242px, 22.5vw); font-weight: 700; line-height: .82; letter-spacing: -.01em;
-        white-space: nowrap; user-select: none;
-        color: var(--violet-soft);
-        color: color-mix(in srgb, var(--purple) 30%, transparent);
+        content: "";
+        position: absolute; left: 50%; bottom: clamp(4px, 1.5vw, 24px);
+        transform: translateX(-50%) rotate(-1.5deg);
+        width: min(820px, 92vw); aspect-ratio: 791 / 304;
+        background: url("assets/avocean-polaroid-stamp.png") center / contain no-repeat;
+        opacity: .45; user-select: none;
       }
-      /* 深色主题：同一淡紫字在深底上略提一点可见度，仍低调，不垫浅色块 */
+      /* 深色主题：蓝色印章在深底上提亮保可见，仍半透明低调，不垫浅色块 */
       html[data-theme="dark"] .spk-bg::before {
-        color: color-mix(in srgb, var(--purple) 36%, transparent);
+        filter: brightness(2.4) saturate(.85);
+        opacity: .42;
       }
       /* 少量淡蓝小圆点，呼应参考图 */
       .spk-bg::after {

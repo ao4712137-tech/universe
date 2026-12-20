@@ -7360,6 +7360,11 @@
    "path": "assets/premiere-interview-20261219-part2.mp4",
    "sha256": "1d9ddfb3d36724e6a0973ea61398f7c68b2c02664ed6201929043d249e5f05ed",
    "size": 79210909
+  },
+  {
+   "path": "assets/avocean-polaroid-stamp.png",
+   "sha256": "df67491bfe70307fdadd1faefdc41be8cfc860964e5e23b8a6364d9af1ebb9f9",
+   "size": 332137
   }
  ]
 }
