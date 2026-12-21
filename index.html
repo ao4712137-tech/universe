@@ -3131,7 +3131,7 @@
         background: var(--dark-band); color: var(--white);
       }
       .endorse.bp-card.grp-sea { --bp-accent: var(--blue-on-dark); }
-      .bp-huawei { grid-column: 1 / -1; min-height: 440px; }
+      .bp-huawei, .bp-oishi { grid-column: 1 / -1; min-height: 440px; }
       .bp-bg {
         position: absolute; inset: 0; width: 100%; height: 100%;
         object-fit: cover; display: block;
@@ -3174,7 +3174,7 @@
         font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12;
         letter-spacing: .02em; color: var(--white); overflow-wrap: anywhere;
       }
-      .bp-huawei .bp-title { font-size: clamp(34px, 6vw, 56px); }
+      .bp-huawei .bp-title, .bp-oishi .bp-title { font-size: clamp(34px, 6vw, 56px); }
       .bp-card .e-tags { margin-top: var(--sp-3); }
       .bp-card .e-tags .e-tag, .bp-card .e-tags .tag {
         background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .38);
@@ -3201,14 +3201,14 @@
         .endorse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .bp-anker { grid-column: 1 / -1; }
         .endorse.bp-card { min-height: 480px; }
-        .bp-huawei { min-height: 420px; }
+        .bp-huawei, .bp-oishi { min-height: 420px; }
       }
       @media (max-width: 720px) {
         .endorse-grid { grid-template-columns: minmax(0, 1fr); }
         .bp-anker { grid-column: auto; }
         .bp-body { padding: var(--sp-4); }
         .endorse.bp-card { min-height: 460px; }
-        .bp-huawei { min-height: 420px; }
+        .bp-huawei, .bp-oishi { min-height: 420px; }
         .bp-logo img { height: 28px; max-width: 88px; }
         /* 华为底图下半是产品字，手机卡放大裁掉，只留双人 */
         .bp-huawei .bp-bg { transform: scale(1.35); transform-origin: 48% 18%; }
