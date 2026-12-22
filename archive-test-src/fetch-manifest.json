@@ -7430,6 +7430,11 @@
    "path": "assets/ep1-bts-sammy-5.jpg",
    "sha256": "46d858c2b3ad3ca7796f719398876e0fc0adb5e1e8982e6211c20481a011fb73",
    "size": 61594
+  },
+  {
+   "path": "assets/og-cover.png",
+   "sha256": "1e035a93b21cdc9be184b9da4e3b64a29aefd8082504f7c6b92cfd36d733eba7",
+   "size": 286682
   }
  ]
 }
