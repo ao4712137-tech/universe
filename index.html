@@ -1420,6 +1420,10 @@
       footer .src-fold[open ] .src-chev { transform: rotate(180deg); }
       footer .src-fold[open ] .src-hint::before { content: "收起"; }
       footer .src-fold:not([open ]) .src-hint::before { content: "点开看"; }
+      html[lang="en"] footer .src-fold[open ] .src-hint::before { content: "Hide details"; }
+      html[lang="en"] footer .src-fold:not([open ]) .src-hint::before { content: "View details"; }
+      html[lang="th"] footer .src-fold[open ] .src-hint::before { content: "ซ่อนรายละเอียด"; }
+      html[lang="th"] footer .src-fold:not([open ]) .src-hint::before { content: "ดูรายละเอียด"; }
       footer .src-fold > ul { margin-top: var(--sp-1); }
       @media (prefers-reduced-motion: reduce) {
         footer .src-fold .src-chev { transition: none; }
@@ -4116,7 +4120,7 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
 <script>
 (function(){
  var KEY='jsa-intro-played-20261223',intro=document.getElementById('jsaIntro'),skip=document.getElementById('jsaIntroSkip');
- function lang(){try{return localStorage.getItem('jsa-lang')||'zh'}catch(e){return 'zh'}}
+ function lang(){try{var s=localStorage.getItem('jsa-lang');if(s==='zh'||s==='en'||s==='th')return s}catch(e){}var n=(navigator.language||'').toLowerCase();return n.indexOf('zh')===0?'zh':(n.indexOf('th')===0?'th':'en')}
  function label(){var l=lang();skip.textContent=l==='en'?'Skip':(l==='th'?'\u0e02\u0e49\u0e32\u0e21':'\u8df3\u8fc7');skip.setAttribute('aria-label',skip.textContent)}
  function cleanup(){document.documentElement.classList.remove('ji-lock');if(intro)intro.remove();if(skip)skip.remove()}
  var played=false;try{played=sessionStorage.getItem(KEY)==='1'}catch(e){}
@@ -9907,7 +9911,7 @@ Object.assign(DICT,{"法政大学": {"en": "Thammasat University", "th": "มห
 Object.assign(DICT,{"Avocean 探班《小保护》首映后台 中字": {"en": "Avocean backstage at the I Will Always Save You premiere (Chinese subtitles)", "th": "Avocean พาบุกเบื้องหลังรอบปฐมทัศน์ โปรดอยู่ในความคุ้มครองของป้องปืน (ซับจีน)"}, "2026-12-22 GMMTV LIVE HOUSE · Avocean 带大家逛首映后台 · 中文字幕分段播放（共 4 段）· 站内播放": {"en": "2026-12-22 GMMTV LIVE HOUSE · Avocean tours the premiere backstage · Chinese subtitles in 4 parts · watch here", "th": "GMMTV LIVE HOUSE 2026-12-22 · Avocean พาชมเบื้องหลังรอบปฐมทัศน์ · ซับจีน 4 ตอน · ดูได้ที่นี่"}, "第 1 段 00:00–01:18": {"en": "Part 1 00:00–01:18", "th": "ตอนที่ 1 00:00–01:18"}, "第 2 段 01:18–02:33": {"en": "Part 2 01:18–02:33", "th": "ตอนที่ 2 01:18–02:33"}, "第 3 段 02:33–03:48": {"en": "Part 3 02:33–03:48", "th": "ตอนที่ 3 02:33–03:48"}, "第 4 段 03:48–05:04": {"en": "Part 4 03:48–05:04", "th": "ตอนที่ 4 03:48–05:04"}, "LiveHouse花絮分段切换": {"en": "Live House behind-the-scenes parts", "th": "เลือกตอนเบื้องหลัง LIVE HOUSE"}});
 Object.assign(DICT,{"本站部分采访及幕后花絮目前仅提供中文字幕，感谢理解与支持！":{"en":"Some interviews and behind-the-scenes clips on this site currently have Chinese subtitles only. Thank you for your understanding and support!","th":"คลิปสัมภาษณ์และเบื้องหลังบางส่วนบนเว็บไซต์นี้มีเฉพาะคำบรรยายภาษาจีนในขณะนี้ ขอบคุณที่เข้าใจและสนับสนุนนะคะ"}});
 Object.assign(DICT,{"《I Will Always Save You》Q26 拍戏":{"en":"I Will Always Save You Q26 filming","th":"ถ่ายทำ โปรดอยู่ในความคุ้มครองของป้องปืน Q26"},"剧照来源 @AlwaysSaveYouTH":{"en":"Still source @AlwaysSaveYouTH","th":"ที่มาภาพ @AlwaysSaveYouTH"},"2026-12-23|《I Will Always Save You》Q26 拍戏":{"en":"2026-12-23|I Will Always Save You Q26 filming","th":"2026-12-23|ถ่ายทำ โปรดอยู่ในความคุ้มครองของป้องปืน Q26"},"剧照":{"en":"Filming still","th":"ภาพจากกองถ่าย"}});
-var lang=localStorage.getItem('jsa-lang')||'zh';
+var lang=(function(){try{var s=localStorage.getItem('jsa-lang');if(s==='zh'||s==='en'||s==='th')return s}catch(e){}var n=(navigator.language||'').toLowerCase();return n.indexOf('zh')===0?'zh':(n.indexOf('th')===0?'th':'en')})();
 var orig=new WeakMap();var attrOrig=new WeakMap();var lastSet=new WeakMap();var lastAttr=new WeakMap();
 function pat(s){
   var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
