@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christmas with Our Little Family</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#040a18;font-family:Georgia,'Times New Roman',serif;color:#f3e9d2}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #scene:active{cursor:grabbing}
+  header{position:fixed;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;z-index:3}
+  header .sub{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#cfe3d8;opacity:.75}
+  header h1{font-size:clamp(19px,3.4vw,30px);font-weight:400;letter-spacing:.06em;margin-top:4px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+  #merry{position:fixed;top:13.5%;left:0;right:0;text-align:center;font-size:clamp(26px,5.5vw,52px);font-style:italic;color:#ffe9b8;
+    text-shadow:0 0 24px rgba(255,190,90,.55),0 2px 10px rgba(0,0,0,.6);opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:3}
+  #star{position:fixed;z-index:2;pointer-events:none;color:#ffd98a;font-size:34px;line-height:1;transform:translate(-50%,-50%);
+    text-shadow:0 0 6px #ffcf7a,0 0 22px rgba(255,180,70,.8);opacity:.18;transition:opacity .6s}
+  footer{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:3;flex-wrap:wrap;padding:0 12px}
+  button{font-family:inherit;font-size:14px;letter-spacing:.04em;color:#ffe9b8;background:rgba(10,24,20,.55);
+    border:1px solid rgba(255,217,138,.45);border-radius:999px;padding:10px 20px;cursor:pointer;backdrop-filter:blur(6px)}
+  button:hover{background:rgba(40,60,40,.65)}
+  button.ghost{color:#cfe3d8;border-color:rgba(207,227,216,.3);padding:10px 14px}
+  #modeBar{position:fixed;top:calc(16px + env(safe-area-inset-top));right:14px;display:flex;gap:8px;z-index:3}
+  #modeBar .mode{font-size:12px;letter-spacing:.3em;padding:7px 16px 7px 20px;opacity:.65}
+  #modeBar .mode.on{opacity:1;background:rgba(90,70,30,.55)}
+  #musicBar{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:3;flex-wrap:wrap;max-width:78vw}
+  #musicBar button{font-size:12px;padding:7px 11px}
+  #musicBar button.on{border-color:#ffd98a;color:#fff3d6;background:rgba(90,70,30,.55)}
+  #playerWrap{position:fixed;left:12px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:4;width:min(280px,62vw);aspect-ratio:16/9;border:1px solid rgba(255,217,138,.4);border-radius:10px;overflow:hidden}
+  #playerWrap iframe{width:100%;height:100%;border:0}
+  .pick{position:fixed;z-index:2;width:15px;height:15px;margin:-7.5px;border-radius:50%;padding:0;
+    background:radial-gradient(circle,#fff3d6 0 18%,rgba(255,205,110,.85) 32%,rgba(255,205,110,0) 70%);border:0;cursor:pointer}
+  #pickCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:rgba(8,20,18,.92);
+    border:1px solid rgba(255,217,138,.5);border-radius:14px;padding:22px 26px;text-align:center;font-size:15px}
+  #cam{position:fixed;right:12px;bottom:calc(118px + env(safe-area-inset-bottom));width:120px;border-radius:10px;z-index:4;opacity:.85}
+  @media (max-width:600px) and (orientation:portrait){
+   header{top:calc(8px + env(safe-area-inset-top));left:14px;right:92px;text-align:left}
+   header .sub{font-size:9px;letter-spacing:.30em}
+   header h1{font-size:17px;white-space:nowrap;margin-top:2px}
+   #modeBar{top:calc(8px + env(safe-area-inset-top));right:10px;flex-direction:column;gap:5px}
+   #modeBar .mode{font-size:10px;letter-spacing:.18em;padding:6px 8px 6px 11px;min-height:32px}
+   #merry{top:10.5%;font-size:25px}
+   #hint{display:none}
+   #musicBar{left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));justify-content:center;max-width:none;gap:6px;padding:0 8px}
+   #musicBar button{font-size:12px;padding:8px 12px;min-height:38px}
+   footer{bottom:calc(10px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:6px;padding:0 8px}
+   footer button{flex:1 1 0;min-width:0;min-height:46px;font-size:12px;line-height:1.15;padding:8px 3px;white-space:normal}
+   footer #lightBtn{flex:1.55 1 0}footer #langBtn{font-size:11px}
+   #playerWrap{bottom:calc(112px + env(safe-area-inset-bottom));width:min(240px,58vw)}
+   #cam{bottom:calc(112px + env(safe-area-inset-bottom));width:96px}}
+  #hint{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#9fb8ad;opacity:.8;pointer-events:none;z-index:3}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<div id="star">✦</div>
+<header><div class="sub">JimmySea &amp; Avocean</div><h1>Christmas with Our Little Family</h1></header>
+<div id="merry">Merry Christmas</div>
+<div id="hint"></div>
+<div id="modeBar">
+  <button id="treeBtn" class="mode on">TREE</button>
+  <button id="galaxyBtn" class="mode">GALAXY</button>
+</div>
+<div id="musicBar">
+  <button id="trackA" class="ghost on">🎄 娃娃歌</button>
+  <button id="trackB" class="ghost">🌊 Teach Me</button>
+  <button id="musicBtn" class="ghost">▶ 播放</button>
+</div>
+<div id="playerWrap" hidden><iframe id="ytPlayer" title="Official MV" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div id="pickCard" hidden></div>
+<video id="cam" playsinline muted hidden></video>
+<footer>
+  <button id="lightBtn"></button>
+  <button id="pauseBtn" class="ghost"></button>
+  <button id="gestureBtn" class="ghost">✋ 手势</button>
+  <button id="langBtn" class="ghost">中文 / EN / ไทย</button>
+</footer>
+<script>
+'use strict';
+/* Independent implementation inspired by studying Aurora Noël's rendering
+   approach (particle canopy, spiral light string, shader aurora).
+   No code, music, or camera features reused. */
+const I18N={
+ zh:{light:'✦ 点亮我们的圣诞',off:'熄灯',pause:'暂停旋转',resume:'继续旋转',hint:'拖动旋转 · 长按绽放星光 · 滚轮/双指缩放'},
+ en:{light:'✦ Light up our Christmas',off:'Turn off',pause:'Pause',resume:'Resume',hint:'Drag to rotate · long-press to bloom · scroll/pinch to zoom'},
+ th:{light:'✦ จุดไฟคริสต์มาสของเรา',off:'ปิดไฟ',pause:'หยุดหมุน',resume:'หมุนต่อ',hint:'ลากเพื่อหมุน · ซูมด้วยสองนิ้ว · แตะสองครั้งเพื่อจุดไฟ'}};
+let lang=(new URLSearchParams(location.search).get('lang'))||localStorage.getItem('jsa-lang')||'zh';
+if(!I18N[lang])lang='zh';
+const $=id=>document.getElementById(id);
+const canvas=$('scene'),gl=canvas.getContext('webgl',{antialias:false,alpha:false});
+const mobile=Math.min(innerWidth,innerHeight)<600;
+const DPR=Math.min(devicePixelRatio||1,mobile?2:1.75);
+
+/* ---------- background: deep-blue sky, faint aurora, stars, ground glow ---------- */
+const BG_VS='attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+const BG_FS=`precision highp float;varying vec2 v;uniform float uT,uLit,uAspect;
+float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){
+ vec2 uv=v; /* -1..1 */
+ vec3 col=mix(vec3(.012,.03,.07),vec3(.004,.012,.035),smoothstep(-1.,1.,uv.y));
+ /* sky stars */
+ vec2 g=vec2(uv.x*uAspect,uv.y)*46.;
+ vec2 cell=floor(g);vec2 fp=fract(g)-.5;
+ float sh=hash(cell);
+ float s=smoothstep(.10,.02,length(fp))*step(.90,sh);
+ float tw=.6+.4*sin(uT*1.7+sh*40.);
+ col+=vec3(.9,.95,1.)*s*tw*.7*smoothstep(-.2,.5,uv.y);
+ /* aurora: two soft wavy curtains, upper sky only, no mountains */
+ for(int i=0;i<2;i++){
+   float fi=float(i);
+   float wave=.58-fi*.20+.20*sin(uv.x*2.0+uT*.07+fi*1.7)+.08*sin(uv.x*4.7-uT*.05+fi);
+   float d=uv.y-wave;
+   float band=exp(-d*d*95.)*.9+exp(-max(d,0.)*max(d,0.)*7.)*.35*step(0.,d);
+   float rays=.65+.35*noise(vec2(uv.x*26.+uT*.25,fi*9.));
+   float fade=smoothstep(1.05,.25,abs(uv.x)) ;
+   vec3 ac=mix(vec3(.05,.95,.62),vec3(.1,.55,.95),clamp(d*1.6+.45,0.,1.));
+   col+=ac*band*rays*fade*(.30-fi*.10);
+ }
+ /* gentle warm ground glow under tree, grows when lit */
+ float gd=length(vec2(uv.x*uAspect, (uv.y+.86)*2.6));
+ col+=vec3(1.,.72,.38)*exp(-gd*gd*2.2)*(.05+.20*uLit);
+ /* faint snow */
+ vec2 sp=vec2(uv.x*uAspect,uv.y)*vec2(70.,40.)+vec2(uT*.35,-uT*1.1);
+ float snow=smoothstep(.16,.03,length(fract(sp)-.5))*step(.965,hash(floor(sp)))*.30;
+ col+=vec3(snow);
+ gl_FragColor=vec4(col,1.);
+}`;
+/* ---------- particle tree ---------- */
+const PT_VS=`attribute vec3 pos;attribute vec3 gpos;attribute vec3 col;attribute vec4 meta; /* size,order,phase,kind */
+uniform float uYaw,uPitch,uAspect,uDist,uF,uLit,uT,uPx,uXScale,uYOff;uniform vec2 uMouse;uniform float uScatter;
+varying vec3 vCol;varying float vA;
+void main(){
+ float sc=uScatter*uScatter*(3.-2.*uScatter);
+ vec3 gp=gpos;float ga=uT*0.05;gp=vec3(gp.x*cos(ga)+gp.z*sin(ga),gp.y,-gp.x*sin(ga)+gp.z*cos(ga));
+ vec3 p=mix(pos,gp,sc);p.x*=mix(uXScale,1.,sc);p.z*=mix(uXScale,1.,sc);
+ float sway=sin(uT*.6+meta.z*6.28+pos.y*.35)*.012*(pos.y*.1+.2);
+ p.x+=sway;
+ float cy=cos(uYaw),sy=sin(uYaw);
+ p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);
+ float cp=cos(uPitch),sp=sin(uPitch);
+ p=vec3(p.x,p.y*cp-p.z*sp,p.y*sp+p.z*cp);
+ float depth=uDist-p.z;
+ vec2 ndc=vec2(p.x*uF/(depth*uAspect),p.y*uF/depth+uYOff);
+ gl_Position=vec4(ndc,0.,1.);
+ float mg=exp(-dot((ndc-uMouse)*vec2(uAspect,1.),(ndc-uMouse)*vec2(uAspect,1.))*7.);
+ float kind=meta.w;
+ float on=smoothstep(meta.y-.06,meta.y+.02,uLit);
+ float tw=.82+.18*sin(uT*2.2+meta.z*40.);
+ if(kind<.5){ /* green stardust canopy */
+   vCol=col*(.30+.85*uLit)*tw*(1.+.9*mg)*(1.-.35*sc);
+   vA=.85;
+ }else{ /* warm-gold star points: light up one by one, never a solid band */
+   vCol=col*(.06+1.25*on)*tw*(1.+1.2*mg);
+   vA=.12+.88*on;
+ }
+ gl_PointSize=meta.x*uPx*(15.0/depth)*(1.+.5*mg);
+}`;
+const PT_FS=`precision mediump float;varying vec3 vCol;varying float vA;
+void main(){
+ vec2 q=gl_PointCoord-.5;float d=length(q);
+ float a=smoothstep(.5,.08,d)*vA;
+ if(a<.004)discard;
+ gl_FragColor=vec4(vCol,a);
+}`;
+function prog(vs,fs){const p=gl.createProgram();
+ for(const [t,s] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+  const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(sh));
+  gl.attachShader(p,sh);}
+ gl.linkProgram(p);return p;}
+const bgP=prog(BG_VS,BG_FS),ptP=prog(PT_VS,PT_FS);
+const quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+
+/* tree profile: light, fine cone like the reference (height 10, base radius 3.4) */
+const H=10,R=3.95;
+const profile=y=>R*Math.pow(Math.max(0,1-y),0.72)*(1+0.07*Math.sin(y*30)); /* y:0..1 */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const pos=[],col=[],meta=[],gpos=[];
+function push(x,y,z,r,g,b,size,order,kind){
+ pos.push(x,y,z);col.push(r,g,b);meta.push(size,order,rnd(),kind);
+ const ga=rnd()*Math.PI*2,gr=0.3+Math.pow(rnd(),1.35)*4.9;
+ gpos.push(Math.cos(ga)*gr,(rnd()-.5)*(1.5-gr*0.18)+Math.sin(gr*1.2)*0.22,Math.sin(ga)*gr*0.66);}
+/* green stardust canopy: surface-biased volume fill */
+const N_GREEN=mobile?26000:55000;
+for(let i=0;i<N_GREEN;i++){
+ const y=Math.pow(rnd(),0.94),ang=rnd()*Math.PI*2;
+ const rr=profile(y)*(0.45+0.55*Math.pow(rnd(),0.45))+(rnd()-.5)*0.14;
+ const yy=(y-0.5)*H+(rnd()-.5)*0.12;
+ const t=rnd();let r,g,b;
+ if(t<0.03){r=.45;g=.78;b=.42;}                    /* pale sparkle tips */
+ else if(t<0.35){r=.07;g=.34;b=.15;}               /* lit outer green */
+ else if(t<0.75){r=.035;g=.20;b=.09;}               /* mid green */
+ else{r=.015;g=.10;b=.05;}                          /* deep inner shade */
+ const warm=0.9+0.25*rnd();
+ push(Math.cos(ang)*rr,yy,Math.sin(ang)*rr,r*warm,g*warm,b*warm,
+      1.1+rnd()*2.0,y,0);
+}
+/* warm-gold spiral light string: ~4.2 turns, individual star points */
+const N_SPIRAL=mobile?520:820,TURNS=4.2;
+for(let i=0;i<N_SPIRAL;i++){
+ const t=i/(N_SPIRAL-1),ang=t*TURNS*Math.PI*2+0.6;
+ const rr=profile(t)+0.10+(rnd()-.5)*0.16;
+ push(Math.cos(ang)*rr,(t-0.5)*H+(rnd()-.5)*0.05,Math.sin(ang)*rr,
+      1.0,0.78,0.42,2.2+rnd()*3.0,t*0.92,1);
+}
+/* scattered warm-gold points resting on the canopy */
+const N_GOLD=mobile?550:950;
+for(let i=0;i<N_GOLD;i++){
+ const y=Math.pow(rnd(),0.9),ang=rnd()*Math.PI*2,rr=profile(y)*0.99;
+ push(Math.cos(ang)*rr,(y-0.5)*H,Math.sin(ang)*rr,
+      1.0,0.80,0.46,1.6+rnd()*2.2,y*0.92+rnd()*0.05,1);
+}
+const N=pos.length/3;
+const bufs={};
+for(const [name,arr] of [['pos',pos],['col',col],['meta',meta],['gpos',gpos]]){
+ const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);bufs[name]=b;}
+
+let W=0,Hh=0,aspect=1,dist=17,xScale=1,yOff=-0.045;const F=2.86; /* ~38.5° vertical FOV, gentle perspective */
+function resize(){
+ W=innerWidth;Hh=innerHeight;aspect=W/Hh;
+ canvas.width=W*DPR;canvas.height=Hh*DPR;gl.viewport(0,0,canvas.width,canvas.height);
+ const portrait=aspect<0.75;
+ if(portrait){
+  /* Mobile portrait: canopy 87% of viewport height; widen xScale until the
+     spiral ring (profile+0.10) reaches ~90% of screen width, never cropped. */
+  const target=0.87;
+  dist=(H/2)*F/target;
+  xScale=Math.min(0.74,Math.max(0.50,0.90*dist*aspect/((R+0.10)*F)));
+  yOff=0.010;                                          /* lift slightly clear of bottom controls */
+ }else{
+  xScale=Math.min(1,Math.max(0.42,aspect/1.05));
+  const target=0.81;                                   /* desktop unchanged */
+  dist=(H/2)*F/target;
+  yOff=-0.045;
+  const widthFrac=(R*xScale)*F/(dist*aspect);
+  if(widthFrac>0.54)dist=(R*xScale)*F/(0.54*aspect);
+ }
+}
+addEventListener('resize',resize);resize();
+
+let yaw=0.5,pitch=0.06,lit=0,litTarget=0,paused=false,dragging=false;
+let zoom=1,yawVel=0;const pointers=new Map();let pinchD=0;
+let mouseNDC=[9,9];let scatter=0,scatterTarget=0,galaxyMode=false,holdTimer=0,holdActive=false,downAt=null;
+const qs=new URLSearchParams(location.search);
+if(qs.get('lit')==='1'){lit=1;litTarget=1;}
+if(qs.get('yaw'))yaw=parseFloat(qs.get('yaw'));
+let lastX=0,lastY=0;
+canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ dragging=true;yawVel=0;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);
+ downAt=[e.clientX,e.clientY];
+ clearTimeout(holdTimer);holdTimer=setTimeout(()=>{if(downAt){holdActive=true;scatterTarget=1;}},380);
+ if(pointers.size===2){const a=[...pointers.values()];pinchD=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);}});
+canvas.addEventListener('pointermove',e=>{
+ mouseNDC=[e.clientX/W*2-1,1-e.clientY/Hh*2];
+ if(pointers.has(e.pointerId))pointers.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pointers.size===2){const a=[...pointers.values()];
+  const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+  if(pinchD>0)zoom=Math.max(0.72,Math.min(1.6,zoom*pinchD/d));pinchD=d;return;}
+ if(!dragging)return;
+ if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>14){clearTimeout(holdTimer);
+   if(holdActive){holdActive=false;scatterTarget=galaxyMode?1:0;}downAt=null;}
+ const dy=(e.clientX-lastX)*0.006;yaw+=dy;yawVel=dy*60;
+ pitch=Math.max(-0.12,Math.min(0.35,pitch+(e.clientY-lastY)*0.003));
+ lastX=e.clientX;lastY=e.clientY;});
+const endPointer=e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinchD=0;
+ clearTimeout(holdTimer);downAt=null;
+ if(holdActive){holdActive=false;scatterTarget=galaxyMode?1:0;} /* release: gather back to tree */
+ if(pointers.size===0)dragging=false;};
+canvas.addEventListener('pointerup',endPointer);
+canvas.addEventListener('pointercancel',endPointer);
+canvas.addEventListener('wheel',e=>{e.preventDefault();
+ zoom=Math.max(0.72,Math.min(1.6,zoom*(e.deltaY>0?1.07:0.93)));},{passive:false});
+canvas.addEventListener('dblclick',()=>$('lightBtn').click());
+
+function applyLang(){
+ const t=I18N[lang];
+ $('lightBtn').textContent=litTarget>0.5?t.off:t.light;
+ $('pauseBtn').textContent=paused?t.resume:t.pause;
+ $('hint').textContent=t.hint;
+ document.documentElement.lang=lang==='th'?'th':lang;
+}
+$('lightBtn').onclick=()=>{litTarget=litTarget>0.5?0:1;applyLang();};
+$('pauseBtn').onclick=()=>{paused=!paused;applyLang();};
+$('langBtn').onclick=()=>{lang=lang==='zh'?'en':lang==='en'?'th':'zh';
+ localStorage.setItem('jsa-lang',lang);applyLang();};
+applyLang();
+
+function projectTop(){
+ /* star sits just above canopy tip */
+ let p=[0,H/2+0.35,0];
+ const cp=Math.cos(pitch),sp=Math.sin(pitch);
+ p=[p[0],p[1]*cp-p[2]*sp,p[1]*sp+p[2]*cp];
+ const depth=dist*zoom-p[2];
+ return [ (p[0]*F/(depth*aspect)*0.5+0.5)*W, (0.5-(p[1]*F/depth+yOff)*0.5)*Hh ];
+}
+const starEl=$('star'),merryEl=$('merry');
+let prev=performance.now(),fpsEMA=60;
+function frame(now){
+ const dt=Math.min(0.05,(now-prev)/1000);prev=now;
+ if(dt>0)fpsEMA=fpsEMA*0.95+(1/dt)*0.05;
+ lit+=Math.sign(litTarget-lit)*Math.min(Math.abs(litTarget-lit),dt/3.2);
+ scatter+=Math.sign(scatterTarget-scatter)*Math.min(Math.abs(scatterTarget-scatter),dt/1.4);
+ const eased=lit*lit*(3-2*lit);
+ if(!dragging&&Math.abs(yawVel)>0.001){yaw+=yawVel*dt;yawVel*=Math.pow(0.12,dt);} /* inertia */
+ if(!paused&&!dragging&&lit>0.6)yaw+=dt*0.07;   /* slow turn once lit */
+ const t=now/1000;
+ /* background */
+ gl.disable(gl.BLEND);gl.useProgram(bgP);
+ gl.bindBuffer(gl.ARRAY_BUFFER,quad);
+ const bp=gl.getAttribLocation(bgP,'p');gl.enableVertexAttribArray(bp);
+ gl.vertexAttribPointer(bp,2,gl.FLOAT,false,0,0);
+ gl.uniform1f(gl.getUniformLocation(bgP,'uT'),t);
+ gl.uniform1f(gl.getUniformLocation(bgP,'uLit'),eased);
+ gl.uniform1f(gl.getUniformLocation(bgP,'uAspect'),aspect);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ /* particles: additive, fine points, no bloom pass */
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+ gl.useProgram(ptP);
+ for(const [name,size] of [['pos',3],['gpos',3],['col',3],['meta',4]]){
+  gl.bindBuffer(gl.ARRAY_BUFFER,bufs[name]);
+  const loc=gl.getAttribLocation(ptP,name);gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc,size,gl.FLOAT,false,0,0);}
+ const U=n=>gl.getUniformLocation(ptP,n);
+ gl.uniform1f(U('uYaw'),yaw);gl.uniform1f(U('uPitch'),pitch);
+ gl.uniform1f(U('uAspect'),aspect);gl.uniform1f(U('uDist'),dist*zoom);
+ gl.uniform1f(U('uF'),F);gl.uniform1f(U('uLit'),eased);
+ gl.uniform1f(U('uT'),t);gl.uniform1f(U('uPx'),DPR);gl.uniform1f(U('uXScale'),xScale);gl.uniform1f(U('uYOff'),yOff);
+ gl.uniform2f(U('uMouse'),mouseNDC[0],mouseNDC[1]);gl.uniform1f(U('uScatter'),scatter);
+ gl.drawArrays(gl.POINTS,0,N);
+ const [sx,sy]=projectTop();
+ starEl.style.left=sx+'px';starEl.style.top=sy+'px';
+ starEl.style.opacity=0.18+0.82*Math.max(0,(eased-0.85)/0.15);
+ merryEl.style.opacity=eased>0.97?1:0;
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---- TREE / GALAXY modes ---- */
+function setMode(galaxy){galaxyMode=galaxy;scatterTarget=galaxy?1:0;
+ $('treeBtn').classList.toggle('on',!galaxy);$('galaxyBtn').classList.toggle('on',galaxy);}
+$('treeBtn').onclick=()=>setMode(false);
+$('galaxyBtn').onclick=()=>setMode(true);
+/* ---- placeholder selectable star points (stage-2 photos mount here) ---- */
+const PICKS=[];
+for(let i=0;i<8;i++){const y=0.14+i*0.105,ang=i*2.4+0.8;
+ const el=document.createElement('button');el.className='pick';el.setAttribute('aria-label','photo placeholder '+(i+1));
+ el.onclick=()=>{const c=$('pickCard');c.hidden=false;
+  c.innerHTML='✦<br>'+(lang==='zh'?'阶段2照片挂点 '+(i+1)+'<br><small>点击放大机制已验证，照片待挂</small>':
+   lang==='th'?'จุดแขวนรูป '+(i+1):'Photo mount '+(i+1))+'<br><button class="ghost" onclick="document.getElementById(\'pickCard\').hidden=true">✕</button>';};
+ document.body.appendChild(el);
+ PICKS.push({el,x:Math.cos(ang)*profile(y)*1.02,y:(y-0.5)*H,z:Math.sin(ang)*profile(y)*1.02});}
+function placePicks(){
+ for(const pk of PICKS){
+  let x=pk.x*xScale,z=pk.z*xScale;
+  const cy=Math.cos(yaw),sy=Math.sin(yaw);
+  let px=x*cy+z*sy,pz=-x*sy+z*cy,py=pk.y;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const ry=py*cp-pz*sp,rz=py*sp+pz*cp,depth=dist*zoom-rz;
+  pk.el.style.left=((px*F/(depth*aspect))*0.5+0.5)*W+'px';
+  pk.el.style.top=(0.5-(ry*F/depth+yOff)*0.5)*Hh+'px';
+  pk.el.style.opacity=(rz>0.4&&scatter<0.4)?1:0.25;
+  pk.el.style.pointerEvents=scatter<0.4?'auto':'none';}}
+setInterval(placePicks,50);placePicks();
+/* ---- music: two official MVs via YouTube embed, click to play, never autoplay ---- */
+const TRACKS={a:'9AYVrnj8Thc',b:'Hp4Y9pJerOg'}; /* Say Merry Christmas & Happy New Year / Teach Me, GMMTV RECORDS */
+let track='a',playing=false;
+function setTrack(t){track=t;$('trackA').classList.toggle('on',t==='a');$('trackB').classList.toggle('on',t==='b');
+ if(playing)loadPlayer();}
+function loadPlayer(){$('playerWrap').hidden=false;
+ $('ytPlayer').src='https://www.youtube-nocookie.com/embed/'+TRACKS[track]+'?autoplay=1&rel=0';}
+$('trackA').onclick=()=>setTrack('a');$('trackB').onclick=()=>setTrack('b');
+$('musicBtn').onclick=()=>{playing=!playing;
+ $('musicBtn').textContent=playing?'⏸ 暂停':'▶ 播放';
+ if(playing)loadPlayer();else{$('ytPlayer').src='';$('playerWrap').hidden=true;}};
+/* ---- optional gesture mode: off by default, camera only after explicit click ---- */
+let gestureOn=false,camStream=null,gestureState='off';
+$('gestureBtn').onclick=async()=>{
+ if(gestureOn){gestureOn=false;gestureState='off';
+  if(camStream)camStream.getTracks().forEach(t=>t.stop());
+  $('cam').hidden=true;$('gestureBtn').textContent='✋ 手势';return;}
+ try{
+  $('gestureBtn').textContent='✋ 加载中…';
+  const load=src=>new Promise((res,rej)=>{const sc=document.createElement('script');
+   sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});
+  await load('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
+  camStream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240}});
+  const video=$('cam');video.srcObject=camStream;video.hidden=false;await video.play();
+  const hands=new Hands({locateFile:f=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+f});
+  hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.6,minTrackingConfidence:0.6});
+  let pinchCool=0;
+  hands.onResults(res=>{
+   if(!gestureOn||!res.multiHandLandmarks||!res.multiHandLandmarks.length)return;
+   const lm=res.multiHandLandmarks[0];
+   const ext=[[8,6],[12,10],[16,14],[20,18]].filter(([tip,pip])=>lm[tip].y<lm[pip].y).length;
+   const pinch=Math.hypot(lm[4].x-lm[8].x,lm[4].y-lm[8].y);
+   if(pinch<0.05&&performance.now()>pinchCool){pinchCool=performance.now()+1200;
+    gestureState='pinch';const vis=PICKS.find(p=>p.el.style.opacity==='1')||PICKS[0];vis.el.click();}
+   else if(ext>=4){gestureState='open-palm';scatterTarget=1;}
+   else if(ext<=1){gestureState='fist';scatterTarget=galaxyMode?1:0;}
+  });
+  gestureOn=true;gestureState='on';$('gestureBtn').textContent='✋ 手势开';
+  (async function loop(){while(gestureOn){await hands.send({image:video});
+   await new Promise(r=>setTimeout(r,90));}})();
+ }catch(err){gestureState='error';$('gestureBtn').textContent='✋ 手势不可用';}
+};
+
+window.__tree={counts:{green:N_GREEN,spiral:N_SPIRAL,gold:N_GOLD,total:N},
+ progress:()=>lit,yaw:()=>yaw,fps:()=>Math.round(fpsEMA),
+ layout:()=>({aspect,xScale,dist,yOff,ringHalfWidth:(R+0.10)*xScale*F/(dist*zoom*aspect)}),
+ screenFraction:()=>{const top=projectTop()[1];
+   let p=[0,-H/2,0];const cp=Math.cos(pitch),sp=Math.sin(pitch);
+   p=[0,p[1]*cp,p[1]*sp];const d=dist*zoom-p[2];
+   const bot=(0.5-(p[1]*F/d+yOff)*0.5)*Hh;return (bot-top)/Hh;},
+ snap:v=>{litTarget=v?1:0;lit=v?1:0;applyLang();},
+ scatter:()=>scatter,setMode,gestureState:()=>gestureState,
+ music:()=>({track,playing,src:$('ytPlayer').src})};
+if(qs.get('test')==='1'){
+ setTimeout(()=>{const r={counts:window.__tree.counts,frac:window.__tree.screenFraction()};
+  $('lightBtn').click();
+  setTimeout(()=>{r.midProgress=lit;
+   const y0=yaw;canvas.dispatchEvent(new PointerEvent('pointerdown',{clientX:100,clientY:300,pointerId:1}));
+   canvas.dispatchEvent(new PointerEvent('pointermove',{clientX:260,clientY:290,pointerId:1}));
+   canvas.dispatchEvent(new PointerEvent('pointerup',{pointerId:1}));
+   r.dragYawDelta=yaw-y0;
+   window.__tree.snap(true);
+   setTimeout(()=>{r.litProgress=lit;$('lightBtn').click();
+    setTimeout(()=>{r.offProgress=lit;r.fps=window.__tree.fps();
+     document.title='TEST '+JSON.stringify(r);
+     const d=document.createElement('div');d.id='testout';d.textContent=JSON.stringify(r);
+     document.body.appendChild(d);},3600);},400);
+  },1600);
+ },600);
+}
+</script>
+</body>
+</html>
