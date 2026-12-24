@@ -605,8 +605,8 @@ function placeGift(){
   hint.style.top=(top+2)+'px';
  }else{ /* mobile: hint left of gift, clear of tree centre + footer */
   hint.style.width='118px';hint.style.textAlign='right';
-  hint.style.left=Math.max(8,left-128)+'px';
-  hint.style.top=(top-4)+'px';
+  hint.style.left=Math.max(8,left+gw-118)+'px';
+  hint.style.top=(top-36)+'px';
  }
 }
 let memoryIdx=0;
