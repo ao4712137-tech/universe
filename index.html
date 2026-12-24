@@ -4976,6 +4976,35 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
 
 
         <p class="t-sub">本站部分采访及幕后花絮目前仅提供中文字幕，感谢理解与支持！</p>
+        <div class="trailer-card" id="one31Card">
+          <h3>one31《วันนี้》Avocean × POLCASAN 中字</h3>
+          <p class="t-sub">2026-12-24 one31《วันนี้》· Avocean 与 POLCASAN 日本获奖后上节目 · 中文字幕分段播放（共 6 段）· 站内播放</p>
+          <video class="trailer-video" id="one31Video" controls preload="none" playsinline webkit-playsinline poster="assets/one31-avocean-poster.jpg">
+            <source src="assets/one31-avocean-20261224-part1.mp4" type="video/mp4" />
+            你的浏览器不支持视频播放。
+          </video>
+          <div class="track-bar" role="group" aria-label="one31节目分段切换">
+            <button type="button" class="fbtn one31-part" data-src="assets/one31-avocean-20261224-part1.mp4" aria-pressed="true">第 1 段 00:00–02:10</button>
+            <button type="button" class="fbtn one31-part" data-src="assets/one31-avocean-20261224-part2.mp4" aria-pressed="false">第 2 段 02:10–04:20</button>
+            <button type="button" class="fbtn one31-part" data-src="assets/one31-avocean-20261224-part3.mp4" aria-pressed="false">第 3 段 04:20–06:30</button>
+            <button type="button" class="fbtn one31-part" data-src="assets/one31-avocean-20261224-part4.mp4" aria-pressed="false">第 4 段 06:30–08:40</button>
+            <button type="button" class="fbtn one31-part" data-src="assets/one31-avocean-20261224-part5.mp4" aria-pressed="false">第 5 段 08:40–10:50</button>
+            <button type="button" class="fbtn one31-part" data-src="assets/one31-avocean-20261224-part6.mp4" aria-pressed="false">第 6 段 10:50–13:01</button>
+          </div>
+          <p class="prod-src"><span>来源：</span>one31《วันนี้》 · <a href="https://www.youtube.com/watch?v=Q-jUMRmu9fg" target="_blank" rel="noopener">YouTube 原片</a></p>
+        </div>
+        <script>
+        (function(){
+          var v=document.getElementById('one31Video'); if(!v) return;
+          var btns=v.parentNode.querySelectorAll('.one31-part');
+          btns.forEach(function(b){ b.addEventListener('click',function(){
+            btns.forEach(function(x){x.setAttribute('aria-pressed','false');});
+            b.setAttribute('aria-pressed','true');
+            v.src=b.getAttribute('data-src'); v.load(); v.play();
+          });});
+        })();
+        </script>
+
         <div class="trailer-card" id="livehouseCard">
           <h3>Avocean 探班《小保护》首映后台 中字</h3>
           <p class="t-sub">2026-12-22 GMMTV LIVE HOUSE · Avocean 带大家逛首映后台 · 中文字幕分段播放（共 4 段）· 站内播放</p>
@@ -9922,6 +9951,7 @@ Object.assign(DICT,{"法政大学": {"en": "Thammasat University", "th": "มห
 Object.assign(DICT,{"Avocean 探班《小保护》首映后台 中字": {"en": "Avocean backstage at the I Will Always Save You premiere (Chinese subtitles)", "th": "Avocean พาบุกเบื้องหลังรอบปฐมทัศน์ โปรดอยู่ในความคุ้มครองของป้องปืน (ซับจีน)"}, "2026-12-22 GMMTV LIVE HOUSE · Avocean 带大家逛首映后台 · 中文字幕分段播放（共 4 段）· 站内播放": {"en": "2026-12-22 GMMTV LIVE HOUSE · Avocean tours the premiere backstage · Chinese subtitles in 4 parts · watch here", "th": "GMMTV LIVE HOUSE 2026-12-22 · Avocean พาชมเบื้องหลังรอบปฐมทัศน์ · ซับจีน 4 ตอน · ดูได้ที่นี่"}, "第 1 段 00:00–01:18": {"en": "Part 1 00:00–01:18", "th": "ตอนที่ 1 00:00–01:18"}, "第 2 段 01:18–02:33": {"en": "Part 2 01:18–02:33", "th": "ตอนที่ 2 01:18–02:33"}, "第 3 段 02:33–03:48": {"en": "Part 3 02:33–03:48", "th": "ตอนที่ 3 02:33–03:48"}, "第 4 段 03:48–05:04": {"en": "Part 4 03:48–05:04", "th": "ตอนที่ 4 03:48–05:04"}, "LiveHouse花絮分段切换": {"en": "Live House behind-the-scenes parts", "th": "เลือกตอนเบื้องหลัง LIVE HOUSE"}});
 Object.assign(DICT,{"本站部分采访及幕后花絮目前仅提供中文字幕，感谢理解与支持！":{"en":"Some interviews and behind-the-scenes clips on this site currently have Chinese subtitles only. Thank you for your understanding and support!","th":"คลิปสัมภาษณ์และเบื้องหลังบางส่วนบนเว็บไซต์นี้มีเฉพาะคำบรรยายภาษาจีนในขณะนี้ ขอบคุณที่เข้าใจและสนับสนุนนะคะ"}});
 Object.assign(DICT,{"《I Will Always Save You》Q26 拍戏":{"en":"I Will Always Save You Q26 filming","th":"ถ่ายทำ โปรดอยู่ในความคุ้มครองของป้องปืน Q26"},"剧照来源 @AlwaysSaveYouTH":{"en":"Still source @AlwaysSaveYouTH","th":"ที่มาภาพ @AlwaysSaveYouTH"},"2026-12-23|《I Will Always Save You》Q26 拍戏":{"en":"2026-12-23|I Will Always Save You Q26 filming","th":"2026-12-23|ถ่ายทำ โปรดอยู่ในความคุ้มครองของป้องปืน Q26"},"剧照":{"en":"Filming still","th":"ภาพจากกองถ่าย"},"《I Will Always Save You》Q27 拍戏":{"en":"I Will Always Save You Q27 filming","th":"ถ่ายทำ โปรดอยู่ในความคุ้มครองของป้องปืน Q27"},"2026-12-24|《I Will Always Save You》Q27 拍戏":{"en":"2026-12-24|I Will Always Save You Q27 filming","th":"2026-12-24|ถ่ายทำ โปรดอยู่ในความคุ้มครองของป้องปืน Q27"},"Jimmy/Sea 官方粉丝站今日餐食应援，Sea 站称今天出外景拍摄":{"en":"Food support from the official Jimmy/Sea fan clubs today; Sea's fan club says filming on location today","th":"แฟนคลับทางการ Jimmy/Sea ส่งอาหารสนับสนุนวันนี้ แฟนคลับ Sea แจ้งว่าออกกองถ่ายนอกสถานที่วันนี้"},"Jimmy 官方粉丝站原帖":{"en":"Jimmy official fan club post","th":"โพสต์แฟนคลับทางการของ Jimmy"}});
+Object.assign(DICT,{"one31《วันนี้》Avocean × POLCASAN 中字": {"en": "one31 Wan Ni: Avocean × POLCASAN (Chinese subtitles)", "th": "one31 รายการวันนี้ Avocean × POLCASAN (ซับจีน)"}, "2026-12-24 one31《วันนี้》· Avocean 与 POLCASAN 日本获奖后上节目 · 中文字幕分段播放（共 6 段）· 站内播放": {"en": "2026-12-24 one31 Wan Ni · Avocean and POLCASAN on the show after their Japan awards · Chinese subtitles in 6 parts · watch here", "th": "one31 รายการวันนี้ 2026-12-24 · Avocean กับ POLCASAN ออกรายการหลังคว้ารางวัลที่ญี่ปุ่น · ซับจีน 6 ตอน · ดูได้ที่นี่"}, "one31节目分段切换": {"en": "one31 show parts", "th": "เลือกตอนรายการ one31"}, "第 1 段 00:00–02:10": {"en": "Part 1 00:00–02:10", "th": "ตอนที่ 1 00:00–02:10"}, "第 2 段 02:10–04:20": {"en": "Part 2 02:10–04:20", "th": "ตอนที่ 2 02:10–04:20"}, "第 3 段 04:20–06:30": {"en": "Part 3 04:20–06:30", "th": "ตอนที่ 3 04:20–06:30"}, "第 4 段 06:30–08:40": {"en": "Part 4 06:30–08:40", "th": "ตอนที่ 4 06:30–08:40"}, "第 5 段 08:40–10:50": {"en": "Part 5 08:40–10:50", "th": "ตอนที่ 5 08:40–10:50"}, "第 6 段 10:50–13:01": {"en": "Part 6 10:50–13:01", "th": "ตอนที่ 6 10:50–13:01"}});
 var lang=(function(){try{var s=localStorage.getItem('jsa-lang');if(s==='zh'||s==='en'||s==='th')return s}catch(e){}var n=(navigator.language||'').toLowerCase();return n.indexOf('zh')===0?'zh':(n.indexOf('th')===0?'th':'en')})();
 var orig=new WeakMap();var attrOrig=new WeakMap();var lastSet=new WeakMap();var lastAttr=new WeakMap();
 function pat(s){
