@@ -34,30 +34,44 @@
   #pickCard{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;background:rgba(8,20,18,.92);
     border:1px solid rgba(255,217,138,.5);border-radius:14px;padding:22px 26px;text-align:center;font-size:15px}
   #cam{position:fixed;right:12px;bottom:calc(118px + env(safe-area-inset-bottom));width:120px;border-radius:10px;z-index:4;opacity:.85}
-  @media (max-width:600px) and (orientation:portrait){
-   header{top:calc(8px + env(safe-area-inset-top));left:14px;right:92px;text-align:left}
-   header .sub{font-size:9px;letter-spacing:.30em}
-   header h1{font-size:17px;white-space:nowrap;margin-top:2px}
-   #modeBar{top:calc(8px + env(safe-area-inset-top));right:10px;flex-direction:column;gap:5px}
-   #modeBar .mode{font-size:10px;letter-spacing:.18em;padding:6px 8px 6px 11px;min-height:32px}
-   #merry{top:10.5%;font-size:25px}
-   #hint{display:none}
-   #musicBar{left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));justify-content:center;max-width:none;gap:6px;padding:0 8px}
-   #musicBar button{font-size:12px;padding:8px 12px;min-height:38px}
-   footer{bottom:calc(10px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:6px;padding:0 8px}
-   footer button{flex:1 1 0;min-width:0;min-height:46px;font-size:12px;line-height:1.15;padding:8px 3px;white-space:normal}
-   footer #lightBtn{flex:1.55 1 0}footer #langBtn{font-size:11px}
-   #playerWrap{bottom:calc(112px + env(safe-area-inset-bottom));width:min(240px,58vw)}
-   #cam{bottom:calc(112px + env(safe-area-inset-bottom));width:96px}}
+  header .tagline{display:none}
+  .onlyMobile{display:none}
+  #source{display:none}
+  footer #galaxyBtn2,footer #memoryBtn{display:none}
   #hint{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#9fb8ad;opacity:.8;pointer-events:none;z-index:3}
+  /* Mobile portrait proportions measured from the reference (540x1171):
+     eyebrow ~4%, title 6-9%, subtitle ~10%, star 12-15%, tree tip 15%,
+     tree base 87-88% (body ~73% incl. star ~76%), base width ~85%,
+     aurora band 13-32%, 5 capsule buttons 91-95%, hint 96-97%, source 98%. */
+  @media (max-width:600px) and (orientation:portrait){
+   header{top:3.4%;left:0;right:0;text-align:center}
+   header .sub{font-size:10px;letter-spacing:.42em}
+   .onlyMobile{display:inline}.onlyDesktop{display:none}
+   header h1{font-size:5.6vw;white-space:nowrap;letter-spacing:.02em;margin-top:2%}
+   header .tagline{display:block;font-size:11px;letter-spacing:.18em;color:#cfe3d8;opacity:.8;margin-top:1.2%}
+   #modeBar{display:none}
+   #merry{top:88.2%;font-size:20px}
+   #star{font-size:30px}
+   #musicBar{left:6px;right:auto;top:auto;bottom:calc(3px + env(safe-area-inset-bottom));justify-content:flex-start;max-width:34vw;gap:4px;padding:0}
+   #musicBar button{font-size:12px;padding:4px 0;width:30px;min-height:26px;text-align:center}
+   footer{top:91%;bottom:auto;flex-wrap:nowrap;gap:5px;padding:0 2.5%}
+   footer button{flex:1 1 0;min-width:0;height:4.3vh;min-height:30px;font-size:12.5px;line-height:1;padding:0 2px;white-space:nowrap}
+   footer #galaxyBtn2,footer #memoryBtn{display:block}
+   footer #lightBtn{flex:1.35 1 0;background:#f3e9d2;color:#22301f;border-color:#f3e9d2;font-weight:600}
+   footer #langBtn{position:fixed;top:auto;bottom:calc(3px + env(safe-area-inset-bottom));right:6px;flex:none;height:26px;min-height:26px;font-size:10px;padding:0 7px}
+   #hint{top:96.1%;bottom:auto;font-size:11px}
+   #source{display:block;position:fixed;top:98.4%;left:27%;right:27%;text-align:center;font-size:8.5px;letter-spacing:.04em;color:#7d948a;opacity:.75;pointer-events:none;z-index:3;white-space:nowrap}
+   #playerWrap{bottom:calc(10% + env(safe-area-inset-bottom));width:min(240px,58vw)}
+   #cam{bottom:calc(10% + env(safe-area-inset-bottom));width:96px}}
 </style>
 </head>
 <body>
 <canvas id="scene"></canvas>
 <div id="star">✦</div>
-<header><div class="sub">JimmySea &amp; Avocean</div><h1>Christmas with Our Little Family</h1></header>
+<header><div class="sub"><span class="onlyMobile">JSA Universe</span><span class="onlyDesktop">JimmySea &amp; Avocean</span></div><h1>Christmas with Our Little Family</h1><div class="tagline">JimmySea &amp; Avocean</div></header>
 <div id="merry">Merry Christmas</div>
 <div id="hint"></div>
+<div id="source">Inspired by Aurora Noël · JSA Universe</div>
 <div id="modeBar">
   <button id="treeBtn" class="mode on">TREE</button>
   <button id="galaxyBtn" class="mode">GALAXY</button>
@@ -73,6 +87,8 @@
 <footer>
   <button id="lightBtn"></button>
   <button id="pauseBtn" class="ghost"></button>
+  <button id="galaxyBtn2" class="ghost"></button>
+  <button id="memoryBtn" class="ghost"></button>
   <button id="gestureBtn" class="ghost">✋ 手势</button>
   <button id="langBtn" class="ghost">中文 / EN / ไทย</button>
 </footer>
@@ -82,9 +98,9 @@
    approach (particle canopy, spiral light string, shader aurora).
    No code, music, or camera features reused. */
 const I18N={
- zh:{light:'✦ 点亮我们的圣诞',off:'熄灯',pause:'暂停旋转',resume:'继续旋转',hint:'拖动旋转 · 长按绽放星光 · 滚轮/双指缩放'},
- en:{light:'✦ Light up our Christmas',off:'Turn off',pause:'Pause',resume:'Resume',hint:'Drag to rotate · long-press to bloom · scroll/pinch to zoom'},
- th:{light:'✦ จุดไฟคริสต์มาสของเรา',off:'ปิดไฟ',pause:'หยุดหมุน',resume:'หมุนต่อ',hint:'ลากเพื่อหมุน · ซูมด้วยสองนิ้ว · แตะสองครั้งเพื่อจุดไฟ'}};
+ zh:{light:'点亮圣诞树',off:'熄灯',pause:'暂停旋转',resume:'继续旋转',galaxy:'散成星空',tree:'聚成圣诞树',memory:'回忆',gesture:'手势',hint:'拖动旋转 · 长按星光绽放 · 双指缩放'},
+ en:{light:'Light up',off:'Turn off',pause:'Pause',resume:'Resume',galaxy:'Galaxy',tree:'Tree',memory:'Memories',gesture:'Gesture',hint:'Drag to rotate · long-press to bloom · pinch to zoom'},
+ th:{light:'จุดไฟต้นคริสต์มาส',off:'ปิดไฟ',pause:'หยุดหมุน',resume:'หมุนต่อ',galaxy:'กระจายเป็นดาว',tree:'รวมเป็นต้นไม้',memory:'ความทรงจำ',gesture:'ท่าทาง',hint:'ลากเพื่อหมุน · กดค้างให้ดาวบาน · ซูมสองนิ้ว'}};
 let lang=(new URLSearchParams(location.search).get('lang'))||localStorage.getItem('jsa-lang')||'zh';
 if(!I18N[lang])lang='zh';
 const $=id=>document.getElementById(id);
@@ -94,7 +110,7 @@ const DPR=Math.min(devicePixelRatio||1,mobile?2:1.75);
 
 /* ---------- background: deep-blue sky, faint aurora, stars, ground glow ---------- */
 const BG_VS='attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
-const BG_FS=`precision highp float;varying vec2 v;uniform float uT,uLit,uAspect;
+const BG_FS=`precision highp float;varying vec2 v;uniform float uT,uLit,uAspect,uAuroraY;
 float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -111,7 +127,7 @@ void main(){
  /* aurora: two soft wavy curtains, upper sky only, no mountains */
  for(int i=0;i<2;i++){
    float fi=float(i);
-   float wave=.58-fi*.20+.20*sin(uv.x*2.0+uT*.07+fi*1.7)+.08*sin(uv.x*4.7-uT*.05+fi);
+   float wave=uAuroraY-fi*.20+.20*sin(uv.x*2.0+uT*.07+fi*1.7)+.08*sin(uv.x*4.7-uT*.05+fi);
    float d=uv.y-wave;
    float band=exp(-d*d*95.)*.9+exp(-max(d,0.)*max(d,0.)*7.)*.35*step(0.,d);
    float rays=.65+.35*noise(vec2(uv.x*26.+uT*.25,fi*9.));
@@ -226,12 +242,12 @@ function resize(){
  canvas.width=W*DPR;canvas.height=Hh*DPR;gl.viewport(0,0,canvas.width,canvas.height);
  const portrait=aspect<0.75;
  if(portrait){
-  /* Mobile portrait: canopy 87% of viewport height; widen xScale until the
-     spiral ring (profile+0.10) reaches ~90% of screen width, never cropped. */
-  const target=0.87;
+  /* Mobile portrait per reference: tree body ~73% of height (tip ~15%,
+     base ~87.5%, incl. star ~76%), base/ring width ~85% of screen. */
+  const target=0.73;
   dist=(H/2)*F/target;
-  xScale=Math.min(0.74,Math.max(0.50,0.90*dist*aspect/((R+0.10)*F)));
-  yOff=0.010;                                          /* lift slightly clear of bottom controls */
+  xScale=0.85*dist*aspect/((R+0.10)*F);
+  yOff=-0.030;                                         /* centre at ~51.5% of height */
  }else{
   xScale=Math.min(1,Math.max(0.42,aspect/1.05));
   const target=0.81;                                   /* desktop unchanged */
@@ -241,11 +257,11 @@ function resize(){
   if(widthFrac>0.54)dist=(R*xScale)*F/(0.54*aspect);
  }
 }
-addEventListener('resize',resize);resize();
+addEventListener('resize',()=>{resize();if(typeof applyLang==='function')applyLang();});resize();
 
 let yaw=0.5,pitch=0.06,lit=0,litTarget=0,paused=false,dragging=false;
 let zoom=1,yawVel=0;const pointers=new Map();let pinchD=0;
-let mouseNDC=[9,9];let scatter=0,scatterTarget=0,galaxyMode=false,holdTimer=0,holdActive=false,downAt=null;
+let mouseNDC=[9,9];let scatter=0,scatterTarget=0,galaxyMode=false,holdTimer=0,holdActive=false,downAt=null,gestureOn=false,track='a',playing=false;
 const qs=new URLSearchParams(location.search);
 if(qs.get('lit')==='1'){lit=1;litTarget=1;}
 if(qs.get('yaw'))yaw=parseFloat(qs.get('yaw'));
@@ -281,6 +297,14 @@ function applyLang(){
  const t=I18N[lang];
  $('lightBtn').textContent=litTarget>0.5?t.off:t.light;
  $('pauseBtn').textContent=paused?t.resume:t.pause;
+ $('galaxyBtn2').textContent=galaxyMode?t.tree:t.galaxy;
+ $('memoryBtn').textContent=t.memory;
+ if(!gestureOn)$('gestureBtn').textContent=t.gesture;
+ const portrait=matchMedia('(max-width:600px) and (orientation:portrait)').matches;
+ $('langBtn').textContent=portrait?'中/EN/ไทย':'中文 / EN / ไทย';
+ $('trackA').textContent=portrait?'🎄':'🎄 娃娃歌';
+ $('trackB').textContent=portrait?'🌊':'🌊 Teach Me';
+ $('musicBtn').textContent=portrait?(playing?'⏸':'▶'):(playing?'⏸ 暂停':'▶ 播放');
  $('hint').textContent=t.hint;
  document.documentElement.lang=lang==='th'?'th':lang;
 }
@@ -317,6 +341,7 @@ function frame(now){
  gl.uniform1f(gl.getUniformLocation(bgP,'uT'),t);
  gl.uniform1f(gl.getUniformLocation(bgP,'uLit'),eased);
  gl.uniform1f(gl.getUniformLocation(bgP,'uAspect'),aspect);
+ gl.uniform1f(gl.getUniformLocation(bgP,'uAuroraY'),aspect<0.75?0.72:0.58); /* mobile aurora band ~13-32% */
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  /* particles: additive, fine points, no bloom pass */
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
@@ -342,9 +367,10 @@ requestAnimationFrame(frame);
 
 /* ---- TREE / GALAXY modes ---- */
 function setMode(galaxy){galaxyMode=galaxy;scatterTarget=galaxy?1:0;
- $('treeBtn').classList.toggle('on',!galaxy);$('galaxyBtn').classList.toggle('on',galaxy);}
+ $('treeBtn').classList.toggle('on',!galaxy);$('galaxyBtn').classList.toggle('on',galaxy);applyLang();}
 $('treeBtn').onclick=()=>setMode(false);
 $('galaxyBtn').onclick=()=>setMode(true);
+$('galaxyBtn2').onclick=()=>setMode(!galaxyMode);
 /* ---- placeholder selectable star points (stage-2 photos mount here) ---- */
 const PICKS=[];
 for(let i=0;i<8;i++){const y=0.14+i*0.105,ang=i*2.4+0.8;
@@ -366,19 +392,20 @@ function placePicks(){
   pk.el.style.opacity=(rz>0.4&&scatter<0.4)?1:0.25;
   pk.el.style.pointerEvents=scatter<0.4?'auto':'none';}}
 setInterval(placePicks,50);placePicks();
+let memoryIdx=0;
+$('memoryBtn').onclick=()=>{const vis=PICKS.filter(p=>p.el.style.opacity==='1');
+ const pk=(vis.length?vis:PICKS)[memoryIdx++%(vis.length||PICKS.length)];pk.el.click();};
 /* ---- music: two official MVs via YouTube embed, click to play, never autoplay ---- */
 const TRACKS={a:'9AYVrnj8Thc',b:'Hp4Y9pJerOg'}; /* Say Merry Christmas & Happy New Year / Teach Me, GMMTV RECORDS */
-let track='a',playing=false;
 function setTrack(t){track=t;$('trackA').classList.toggle('on',t==='a');$('trackB').classList.toggle('on',t==='b');
  if(playing)loadPlayer();}
 function loadPlayer(){$('playerWrap').hidden=false;
  $('ytPlayer').src='https://www.youtube-nocookie.com/embed/'+TRACKS[track]+'?autoplay=1&rel=0';}
 $('trackA').onclick=()=>setTrack('a');$('trackB').onclick=()=>setTrack('b');
-$('musicBtn').onclick=()=>{playing=!playing;
- $('musicBtn').textContent=playing?'⏸ 暂停':'▶ 播放';
+$('musicBtn').onclick=()=>{playing=!playing;applyLang();
  if(playing)loadPlayer();else{$('ytPlayer').src='';$('playerWrap').hidden=true;}};
 /* ---- optional gesture mode: off by default, camera only after explicit click ---- */
-let gestureOn=false,camStream=null,gestureState='off';
+let camStream=null,gestureState='off';
 $('gestureBtn').onclick=async()=>{
  if(gestureOn){gestureOn=false;gestureState='off';
   if(camStream)camStream.getTracks().forEach(t=>t.stop());
