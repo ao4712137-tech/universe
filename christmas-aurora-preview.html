@@ -125,6 +125,13 @@
   #lightbox .cap a{color:#ffd98a}
   #gestureStatus{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;font-size:12px;color:#ffe9b8;background:rgba(8,20,18,.75);border:1px solid rgba(255,217,138,.4);border-radius:999px;padding:6px 12px}
   #cam{display:none!important} /* camera feed NEVER shown: no face on screen */
+  #handCursor{position:fixed;z-index:7;width:26px;height:26px;margin:-13px;border-radius:50%;
+    border:1.5px solid rgba(232,200,122,.9);pointer-events:none;
+    box-shadow:0 0 10px rgba(232,200,122,.45),inset 0 0 6px rgba(232,200,122,.35)}
+  #handCursor::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;
+    border-radius:50%;background:#ffe9b8}
+  #handCursor.hit{width:34px;height:34px;margin:-17px;border-color:#ffe9b8;
+    box-shadow:0 0 16px rgba(255,217,138,.75),inset 0 0 8px rgba(255,217,138,.5)}
   @media (max-width:600px) and (orientation:portrait){#gift{bottom:10.6%;left:71%;width:36px;height:32px;transform:scale(.86);transform-origin:bottom left}#gestureStatus{bottom:calc(10% + 8px)}}
 </style>
 </head>
@@ -505,49 +512,135 @@ function loadPlayer(){$('playerWrap').hidden=false;
 $('trackA').onclick=()=>setTrack('a');$('trackB').onclick=()=>setTrack('b');
 $('musicBtn').onclick=()=>{playing=!playing;applyLang();
  if(playing)loadPlayer();else{$('ytPlayer').src='';$('playerWrap').hidden=true;}};
-/* ---- optional gesture mode: off by default, camera only after explicit click.
-   The camera feed is NEVER displayed (no face on screen); only a status pill. ---- */
-let camStream=null,gestureState='off';
+/* ---- optional gesture mode (奶盖版 logic): MediaPipe Hand Landmarker,
+   mirrored index-finger cursor, palm-normalized pinch with hit-test,
+   4-frame stable palm/fist. Camera feed NEVER displayed (no face). ---- */
+let camStream=null,gestureState='off',landmarker=null,legacyHands=null;
+const handCursor=document.createElement('div');handCursor.id='handCursor';handCursor.hidden=true;
+document.body.appendChild(handCursor);
 function setGestureStatus(txt){const el=$('gestureStatus');el.hidden=!txt;el.textContent=txt||'';}
+const GL={
+ dist:(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),
+ palmSize:lm=>Math.max(1e-6,GL.dist(lm[0],lm[9])),
+ pinchNorm:lm=>GL.dist(lm[4],lm[8])/GL.palmSize(lm),
+ cursor:(lm,w,h)=>({x:(1-lm[8].x)*w,y:lm[8].y*h}), /* mirrored index tip */
+ extended:lm=>[[8,6],[12,10],[16,14],[20,18]].filter(([t,p])=>lm[t].y<lm[p].y).length,
+ classify(lm){const pn=GL.pinchNorm(lm);
+  if(pn<0.55)return'pinch';                 /* pinch wins: never read as fist */
+  const ext=GL.extended(lm);
+  if(ext>=4)return'open-palm';
+  if(ext<=1)return'fist';
+  return'neutral';},
+ /* stateful recognizer: pinch edge + 4-frame stable palm/fist */
+ makeRecognizer(onEvent){
+  let pinchClosed=false,stableCls=null,stableN=0,firedCls=null;
+  return{reset(){pinchClosed=false;stableCls=null;stableN=0;firedCls=null;},
+   feed(lm){
+    const cls=GL.classify(lm),pn=GL.pinchNorm(lm);
+    /* pinch: fire once on open->closed edge, re-arm only after reopening */
+    if(!pinchClosed&&pn<0.38){pinchClosed=true;onEvent('pinch',lm);}
+    else if(pinchClosed&&pn>0.55){pinchClosed=false;}
+    /* palm/fist: need 4 consecutive frames, fire once per episode */
+    if(cls==='open-palm'||cls==='fist'){
+     if(cls===stableCls)stableN++;else{stableCls=cls;stableN=1;}
+     if(stableN>=4&&firedCls!==cls){firedCls=cls;onEvent(cls,lm);}
+    }else{stableCls=null;stableN=0;if(cls==='neutral')firedCls=null;}
+    return cls;}};},
+ hitOrnament(x,y,orns){
+  let best=null,bestArea=1e18;
+  for(const o of orns){if(!o.visible)continue;
+   const r=o.el.getBoundingClientRect();
+   if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){
+    const a=r.width*r.height;if(a<bestArea){bestArea=a;best=o;}}}
+  return best;}
+};
+window.__gestureLogic=GL;
+window.__gestureFeed=lm=>{gestureOn=true;onLandmarks(lm);}; /* simulated-landmark test hook */
+const recognizer=GL.makeRecognizer((type,lm)=>{
+ if(type==='pinch'){
+  const c=GL.cursor(lm,innerWidth,innerHeight);
+  const hit=GL.hitOrnament(c.x,c.y,ORNS);
+  gestureState='pinch';
+  if(hit){setGestureStatus('🤏 '+hit.name);hit.el.click();}
+  else setGestureStatus('🤏 未指向挂件');
+ }else if(type==='open-palm'){gestureState='open-palm';setGestureStatus('🖐 张掌散开');setMode(true);}
+ else if(type==='fist'){gestureState='fist';setGestureStatus('✊ 握拳聚树');setMode(false);}
+});
+function onLandmarks(lm){
+ if(!gestureOn)return;
+ if(!lm){handCursor.hidden=true;setGestureStatus('✋ 把手放进画面');recognizer.reset();return;}
+ const c=GL.cursor(lm,innerWidth,innerHeight);
+ handCursor.hidden=false;
+ handCursor.style.left=c.x+'px';handCursor.style.top=c.y+'px';
+ const hit=GL.hitOrnament(c.x,c.y,ORNS);
+ handCursor.classList.toggle('hit',!!hit);
+ recognizer.feed(lm);
+}
+function stopGesture(){
+ gestureOn=false;gestureState='off';setGestureStatus('');
+ handCursor.hidden=true;recognizer.reset();
+ if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
+ $('cam').srcObject=null;
+ if(landmarker&&landmarker.close)try{landmarker.close();}catch(e){}
+ landmarker=null;legacyHands=null;applyLang();
+}
 $('gestureBtn').onclick=async()=>{
- if(gestureOn){gestureOn=false;gestureState='off';setGestureStatus('');
-  if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
-  $('cam').srcObject=null;applyLang();return;}
+ if(gestureOn){stopGesture();return;}
  try{
   $('gestureBtn').textContent='…';setGestureStatus('手势加载中…');
-  const load=src=>new Promise((res,rej)=>{const sc=document.createElement('script');
-   sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error('cdn'));document.head.appendChild(sc);});
-  window.__handsBase='https://registry.npmmirror.com/@mediapipe/hands/0.4.1675469240/files/';
-  if(!window.Hands){try{await load(window.__handsBase+'hands.js');}
-   catch(e){window.__handsBase='https://cdn.jsdelivr.net/npm/@mediapipe/hands/';
-    await load(window.__handsBase+'hands.js');}}
-  camStream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240,facingMode:'user'}});
-  const video=$('cam');video.srcObject=camStream; /* stays display:none */
+  camStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'}});
+  const video=$('cam');video.srcObject=camStream; /* stays display:none: no face */
   await video.play();
-  const hands=new Hands({locateFile:f=>window.__handsBase+f});
-  hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.6,minTrackingConfidence:0.6});
-  let pinchCool=0;
-  hands.onResults(res=>{
-   if(!gestureOn)return;
-   if(!res.multiHandLandmarks||!res.multiHandLandmarks.length){setGestureStatus('✋ 把手放进画面');return;}
-   const lm=res.multiHandLandmarks[0];
-   const ext=[[8,6],[12,10],[16,14],[20,18]].filter(([tip,pip])=>lm[tip].y<lm[pip].y).length;
-   const pinch=Math.hypot(lm[4].x-lm[8].x,lm[4].y-lm[8].y);
-   if(pinch<0.05&&performance.now()>pinchCool){pinchCool=performance.now()+1200;
-    gestureState='pinch';setGestureStatus('🤏 捏合');
-    const vis=ORNS.find(o=>o.visible)||ORNS[0];vis.el.click();}
-   else if(ext>=4){gestureState='open-palm';setGestureStatus('🖐 张掌散开');scatterTarget=1;}
-   else if(ext<=1){gestureState='fist';setGestureStatus('✊ 握拳聚树');scatterTarget=galaxyMode?1:0;}
-  });
+  let mode=null;
+  try{ /* primary: MediaPipe Hand Landmarker (tasks-vision) */
+   const bases=['https://registry.npmmirror.com/@mediapipe/tasks-vision/0.10.14/files/',
+                'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/'];
+   let vision=null,lastErr=null;
+   for(const base of bases){
+    try{vision=await import(base+'vision_bundle.mjs');
+     const fileset=await vision.FilesetResolver.forVisionTasks(base+'wasm');
+     landmarker=await vision.HandLandmarker.createFromOptions(fileset,{
+      baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'},
+      runningMode:'VIDEO',numHands:1,minHandDetectionConfidence:0.6,minTrackingConfidence:0.6});
+     mode='hand-landmarker';break;
+    }catch(e){lastErr=e;landmarker=null;}}
+   if(!landmarker)throw lastErr||new Error('landmarker load failed');
+  }catch(e1){ /* fallback: legacy Hands, same landmark logic */
+   const load=src=>new Promise((res,rej)=>{const sc=document.createElement('script');
+    sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error('cdn'));document.head.appendChild(sc);});
+   window.__handsBase='https://registry.npmmirror.com/@mediapipe/hands/0.4.1675469240/files/';
+   if(!window.Hands){try{await load(window.__handsBase+'hands.js');}
+    catch(e){window.__handsBase='https://cdn.jsdelivr.net/npm/@mediapipe/hands/';
+     await load(window.__handsBase+'hands.js');}}
+   legacyHands=new Hands({locateFile:f=>window.__handsBase+f});
+   legacyHands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:0.6,minTrackingConfidence:0.6});
+   legacyHands.onResults(res=>onLandmarks(
+    res.multiHandLandmarks&&res.multiHandLandmarks.length?res.multiHandLandmarks[0]:null));
+   mode='legacy-hands';
+  }
+  window.__gestureMode=mode;
   gestureOn=true;gestureState='on';$('gestureBtn').textContent='手势开';
   setGestureStatus('✋ 把手放进画面');
-  (async function loop(){while(gestureOn){try{await hands.send({image:video});}catch(e){}
-   await new Promise(r=>setTimeout(r,90));}})();
- }catch(err){gestureOn=false;gestureState='error';window.__gestureError=String(err&&err.message||err);
+  (async function loop(){
+   while(gestureOn){
+    try{
+     if(landmarker){
+      const res=landmarker.detectForVideo(video,performance.now());
+      onLandmarks(res.landmarks&&res.landmarks.length?res.landmarks[0]:null);
+     }else if(legacyHands){await legacyHands.send({image:video});}
+    }catch(e){}
+    await new Promise(r=>setTimeout(r,66));
+   }})();
+ }catch(err){ /* permission denied / load failure: touch & mouse unaffected */
+  const wasOn=gestureOn;gestureOn=false;gestureState='error';
+  window.__gestureError=String(err&&err.message||err);
   if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
-  $('gestureBtn').textContent='手势不可用';setGestureStatus('手势不可用，触屏/鼠标可完整操作');
+  handCursor.hidden=true;
+  $('gestureBtn').textContent='手势不可用';
+  setGestureStatus('手势不可用，触屏/鼠标可完整操作');
   setTimeout(()=>setGestureStatus(''),3500);}
 };
+
 
 window.__tree={counts:{green:N_GREEN,spiral:N_SPIRAL,gold:N_GOLD,total:N},
  progress:()=>lit,yaw:()=>yaw,fps:()=>Math.round(fpsEMA),
