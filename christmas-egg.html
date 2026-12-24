@@ -621,6 +621,7 @@ function openInvite(){
 function closeInvite(){$('invite').hidden=true;invitePaused=false;aimLock=false;}
 $('gift').onclick=openInvite;
 $('inviteClose').onclick=closeInvite;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){lb.hidden=true;closeInvite();}});
 $('invite').onclick=e=>{if(e.target===$('invite'))closeInvite();};
 $('langBtn').addEventListener('click',renderInviteText);
 renderInviteText();
@@ -682,7 +683,7 @@ const GL={
     if(cls==='open-palm'||cls==='fist'){
      if(cls===stableCls)stableN++;else{stableCls=cls;stableN=1;}
      if(stableN>=2&&firedCls!==cls){firedCls=cls;onEvent(cls,lm);} /* 2-frame stable, debounced by episode */
-    }else{stableCls=null;stableN=0;if(cls==='neutral')firedCls=null;}
+    }else{stableCls=null;stableN=0;firedCls=null;} /* any release pose re-arms palm/fist */
     return cls;}};},
  hitOrnament(x,y,orns,tol=18){ /* only the visible photo/card <img> counts,
    never the ribbon or plush button; modest tolerance, nearest centre wins */
@@ -698,8 +699,17 @@ const GL={
 };
 window.__gestureLogic=GL;
 window.__gestureFeed=lm=>{gestureOn=true;onLandmarks(lm);}; /* simulated-landmark test hook */
-let dwellTarget=null,dwellStart=0,dwellLocked=null;
+let dwellTarget=null,dwellStart=0,dwellLocked=null,needRelease=false,awaySince=0;
+const popupIsOpen=()=>!lb.hidden||!$('invite').hidden;
+function closePopup(){lb.hidden=true;if(!$('invite').hidden)closeInvite();}
 const recognizer=GL.makeRecognizer((type,lm)=>{
+ if(needRelease)return; /* must release the fist before the next gesture */
+ if(popupIsOpen()){
+  if(type==='fist'){ /* fist closes the popup first: no regroup, keep TREE/GALAXY */
+   gestureState='fist-close';setGestureStatus('✊ 已关闭 · 松手后继续');
+   closePopup();needRelease=true;resetDwell();}
+  return; /* palm does not scatter behind an open popup either */
+ }
  if(type==='open-palm'){gestureState='open-palm';setGestureStatus('🖐 张掌散开');setMode(true);}
  else if(type==='fist'){gestureState='fist';setGestureStatus('✊ 握拳聚树');setMode(false);}
 });
@@ -709,7 +719,7 @@ function resetDwell(){dwellTarget=null;aimLock=false;
  ORNS.forEach(o=>o.el.classList.remove('aimed'));}
 function onLandmarks(lm){
  if(!gestureOn)return;
- if(!lm){handCursor.hidden=true;smoothC=null;resetDwell();
+ if(!lm){handCursor.hidden=true;smoothC=null;resetDwell();needRelease=false;
   setGestureStatus('✋ 把手放进画面');recognizer.reset();return;}
  const raw=GL.cursor(lm,innerWidth,innerHeight);
  /* exponential smoothing: steady aim without laggy trailing */
@@ -717,8 +727,9 @@ function onLandmarks(lm){
                   y:smoothC.y+(raw.y-smoothC.y)*0.6}:raw;
  const c=smoothC;
  const cls=GL.classify(lm,camAspect);
- const pointing=cls==='point';
- const popupOpen=!lb.hidden||!$('invite').hidden;
+ if(needRelease&&cls!=='fist')needRelease=false; /* released: next gesture may act */
+ const pointing=cls==='point'&&!needRelease;
+ const popupOpen=popupIsOpen();
  let hit=(pointing&&!popupOpen)?GL.hitOrnament(c.x,c.y,ORNS):null;
  if(!hit&&dwellTarget&&pointing&&!popupOpen){
   const r=dwellTarget.el.querySelector('img').getBoundingClientRect();
@@ -729,7 +740,15 @@ function onLandmarks(lm){
     while aiming, auto-rotation freezes so the target cannot drift away;
     an open popup blocks further selection until closed + target left. */
  const now=performance.now();
- if(dwellLocked&&hit!==dwellLocked)dwellLocked=null;
+ /* unlock only by aiming another photo, or pointing well away from the
+    locked one for >600ms: popup/fist hit=null and cursor travel must not */
+ if(dwellLocked&&!popupOpen&&pointing&&hit&&hit!==dwellLocked){dwellLocked=null;awaySince=0;}
+ else if(dwellLocked&&!popupOpen&&pointing&&!hit){
+  const r=dwellLocked.el.querySelector('img').getBoundingClientRect();
+  const far=Math.hypot(c.x-(r.left+r.right)/2,c.y-(r.top+r.bottom)/2)>140;
+  if(far){if(!awaySince)awaySince=now;else if(now-awaySince>600){dwellLocked=null;awaySince=0;}}
+  else awaySince=0;
+ }else awaySince=0;
  if(hit&&hit!==dwellLocked){
   if(dwellTarget!==hit){dwellTarget=hit;dwellStart=now;}
   aimLock=true;
@@ -750,7 +769,7 @@ function onLandmarks(lm){
 }
 function stopGesture(){
  gestureOn=false;gestureState='off';setGestureStatus('');
- handCursor.hidden=true;recognizer.reset();dwellTarget=null;dwellLocked=null;smoothC=null;aimLock=false;
+ handCursor.hidden=true;recognizer.reset();dwellTarget=null;dwellLocked=null;needRelease=false;smoothC=null;aimLock=false;
  ORNS.forEach(o=>o.el.classList.remove('aimed'));
  DPR=DPR_FULL;resize();
  if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
@@ -826,7 +845,7 @@ window.__tree={counts:{green:N_GREEN,spiral:N_SPIRAL,gold:N_GOLD,total:N},
    p=[0,p[1]*cp,p[1]*sp];const d=dist*zoom-p[2];
    const bot=(0.5-(p[1]*F/d+yOff)*0.5)*Hh;return (bot-top)/Hh;},
  snap:v=>{litTarget=v?1:0;lit=v?1:0;applyLang();},
- scatter:()=>scatter,setMode,gestureState:()=>gestureState,
+ scatter:()=>scatter,galaxy:()=>galaxyMode,popupOpen:popupIsOpen,needRelease:()=>needRelease,dwellLocked:()=>dwellLocked&&dwellLocked.el.dataset.key,setMode,gestureState:()=>gestureState,
  music:()=>({track,playing,src:$('ytPlayer').src})};
 if(qs.get('test')==='1'){
  setTimeout(()=>{const r={counts:window.__tree.counts,frac:window.__tree.screenFraction()};
