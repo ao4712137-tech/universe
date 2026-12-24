@@ -6773,14 +6773,18 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
       var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
       function syncDots(){
         ticking = false;
+        var cur = Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
         var w = track.clientWidth || 1;
-        var idx = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / w)));
-        dots.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
-        if (countEl) countEl.textContent = (idx + 1) + " / " + cards.length;
+        var idx = Math.max(0, Math.min(cur.length - 1, Math.round(track.scrollLeft / w)));
+        cur.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
+        if (countEl) countEl.textContent = (idx + 1) + " / " + cur.length;
       }
+      track.__jsaSyncDots = syncDots;
       if (!track.dataset.jsaStatsBound){ track.dataset.jsaStatsBound = "1";
         track.addEventListener("scroll", function(){
-          if (!ticking){ ticking = true; requestAnimationFrame(syncDots); }
+          if (!track.__jsaDotsTicking){ track.__jsaDotsTicking = true;
+            requestAnimationFrame(function(){ track.__jsaDotsTicking = false;
+              if (track.__jsaSyncDots) track.__jsaSyncDots(); }); }
         }, { passive: true });
         dragScroll(track);
       }
@@ -10375,15 +10379,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(window.__jsaApplyLang) window.__jsaApplyLang();
     return changed;
   }
-  function dataUrl(){
-    var u = window.__JSA_SCHEDULE_DATA_URL__;
-    try { var q = new URLSearchParams(location.search).get("scheduleData"); if(q) u = q; } catch(e){}
-    u = u || DEFAULT_URL;
-    var parsed = new URL(u, location.href);
-    var local = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
-    if(parsed.protocol !== "https:" && !(local && parsed.protocol === "http:")) throw new Error("url protocol");
-    return parsed.href;
-  }
+  /* Official data source is locked: no URL-parameter or page-global override.
+     To move to the Apps Script endpoint, change DEFAULT_URL above only. */
+  function dataUrl(){ return DEFAULT_URL; }
   function fetchData(){
     var controller = ("AbortController" in window) ? new AbortController() : null;
     var timer = controller ? setTimeout(function(){ controller.abort(); }, 8000) : null;
@@ -10421,6 +10419,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   window.__jsaScheduleValidate = validate;
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) refresh(false); });
   window.addEventListener("focus", function(){ refresh(false); });
+  /* Foreground auto-refresh: poll every minute; refresh(false) throttles to
+     5 minutes (longer after failures), hidden tabs skip entirely. */
+  setInterval(function(){ if(!document.hidden) refresh(false); }, 60000);
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ refresh(true); });
   else refresh(true);
 })();
