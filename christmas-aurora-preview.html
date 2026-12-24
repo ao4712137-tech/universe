@@ -16,18 +16,33 @@
     text-shadow:0 0 24px rgba(255,190,90,.55),0 2px 10px rgba(0,0,0,.6);opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:3}
   #star{position:fixed;z-index:2;pointer-events:none;color:#ffd98a;font-size:34px;line-height:1;transform:translate(-50%,-50%);
     text-shadow:0 0 6px #ffcf7a,0 0 22px rgba(255,180,70,.8);opacity:.18;transition:opacity .6s}
-  footer{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:3;flex-wrap:wrap;padding:0 12px}
-  button{font-family:inherit;font-size:14px;letter-spacing:.04em;color:#ffe9b8;background:rgba(10,24,20,.55);
-    border:1px solid rgba(255,217,138,.45);border-radius:999px;padding:10px 20px;cursor:pointer;backdrop-filter:blur(6px)}
-  button:hover{background:rgba(40,60,40,.65)}
-  button.ghost{color:#cfe3d8;border-color:rgba(207,227,216,.3);padding:10px 14px}
-  #modeBar{position:fixed;top:calc(16px + env(safe-area-inset-top));right:14px;display:flex;gap:8px;z-index:3}
-  #modeBar .mode{font-size:12px;letter-spacing:.3em;padding:7px 16px 7px 20px;opacity:.65}
-  #modeBar .mode.on{opacity:1;background:rgba(90,70,30,.55)}
-  #musicBar{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:3;flex-wrap:wrap;max-width:78vw}
-  #musicBar button{font-size:12px;padding:7px 11px}
-  #musicBar button.on{border-color:#ffd98a;color:#fff3d6;background:rgba(90,70,30,.55)}
-  #playerWrap{position:fixed;left:12px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:4;width:min(280px,62vw);aspect-ratio:16/9;border:1px solid rgba(255,217,138,.4);border-radius:10px;overflow:hidden}
+  footer{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+    display:flex;gap:2px;align-items:center;z-index:6;padding:5px;border-radius:16px;max-width:96vw;
+    background:rgba(6,13,18,.52);border:1px solid rgba(232,200,122,.28);
+    backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+    box-shadow:0 10px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,233,184,.08)}
+  #moreMenu{display:contents}
+  #moreBtn{display:none}
+  button{font-family:inherit;font-size:13.5px;letter-spacing:.03em;color:#f3e9d2;background:transparent;
+    border:1px solid transparent;border-radius:11px;padding:8px 13px;cursor:pointer;white-space:nowrap;
+    transition:background .2s,color .2s,border-color .2s}
+  footer button::before{color:#e8c87a;font-size:12px;margin-right:6px;vertical-align:-1px}
+  #lightBtn::before{content:'✦'}#pauseBtn::before{content:'❚❚';font-size:10px}
+  #galaxyBtn2::before{content:'✧'}#memoryBtn::before{content:'▱'}
+  #gestureBtn::before{content:'✋';filter:sepia(1) saturate(.6)}
+  #trackA::before{content:'♪'}#trackB::before{content:'♫'}#musicBtn::before{content:'';margin:0}
+  #langBtn::before{content:'◎'}#moreBtn::before{content:'···';letter-spacing:1px}
+  button:hover{background:rgba(232,200,122,.12)}
+  button.on,#lightBtn{background:rgba(232,200,122,.18);border-color:rgba(232,200,122,.45);color:#fff3d6}
+  button.ghost{color:#d8e6dc}
+  #modeBar{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;display:flex;gap:2px;z-index:6;
+    padding:4px;border-radius:14px;background:rgba(6,13,18,.5);border:1px solid rgba(232,200,122,.26);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #modeBar .mode{font-size:11.5px;letter-spacing:.28em;padding:7px 12px 7px 16px;opacity:.7;border-radius:10px}
+  #modeBar .mode.on{opacity:1;background:rgba(232,200,122,.18);border-color:rgba(232,200,122,.45)}
+  #musicBar{display:contents}
+  #musicBar button{font-size:12.5px;padding:8px 10px}
+  #playerWrap{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;width:min(280px,62vw);aspect-ratio:16/9;border:1px solid rgba(255,217,138,.4);border-radius:10px;overflow:hidden}
   #playerWrap iframe{width:100%;height:100%;border:0}
   .pick{position:fixed;z-index:2;width:15px;height:15px;margin:-7.5px;border-radius:50%;padding:0;
     background:radial-gradient(circle,#fff3d6 0 18%,rgba(255,205,110,.85) 32%,rgba(255,205,110,0) 70%);border:0;cursor:pointer}
@@ -38,7 +53,7 @@
   .onlyMobile{display:none}
   #source{display:none}
   footer #galaxyBtn2,footer #memoryBtn{display:none}
-  #hint{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#9fb8ad;opacity:.8;pointer-events:none;z-index:3}
+  #hint{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:12px;color:#9fb8ad;opacity:.8;pointer-events:none;z-index:3}
   /* Mobile portrait proportions measured from the reference (540x1171):
      eyebrow ~4%, title 6-9%, subtitle ~10%, star 12-15%, tree tip 15%,
      tree base 87-88% (body ~73% incl. star ~76%), base width ~85%,
@@ -52,37 +67,65 @@
    #modeBar{display:none}
    #merry{top:88.2%;font-size:20px}
    #star{font-size:30px}
-   #musicBar{left:6px;right:auto;top:auto;bottom:calc(3px + env(safe-area-inset-bottom));justify-content:flex-start;max-width:34vw;gap:4px;padding:0}
-   #musicBar button{font-size:12px;padding:4px 0;width:30px;min-height:26px;text-align:center}
-   footer{top:91%;bottom:auto;flex-wrap:nowrap;gap:5px;padding:0 2.5%}
-   footer button{flex:1 1 0;min-width:0;height:4.3vh;min-height:30px;font-size:12.5px;line-height:1;padding:0 2px;white-space:nowrap}
+   footer{left:10px;right:10px;transform:none;bottom:calc(30px + env(safe-area-inset-bottom));
+     flex-wrap:nowrap;justify-content:space-between;padding:4px;border-radius:15px}
+   footer>button{flex:1 1 0;min-width:0;height:42px;font-size:12.5px;line-height:1;padding:0 2px}
+   footer button::before{display:block;margin:0 0 2px;font-size:13px}
    footer #galaxyBtn2,footer #memoryBtn{display:block}
-   footer #lightBtn{flex:1.35 1 0;background:#f3e9d2;color:#22301f;border-color:#f3e9d2;font-weight:600}
-   footer #langBtn{position:fixed;top:auto;bottom:calc(3px + env(safe-area-inset-bottom));right:6px;flex:none;height:26px;min-height:26px;font-size:10px;padding:0 7px}
-   #hint{top:96.1%;bottom:auto;font-size:11px}
-   #source{display:block;position:fixed;top:98.4%;left:27%;right:27%;text-align:center;font-size:8.5px;letter-spacing:.04em;color:#7d948a;opacity:.75;pointer-events:none;z-index:3;white-space:nowrap}
+   footer #lightBtn{flex:1.25 1 0}
+   #moreBtn{display:block;flex:.7 1 0}
+   #moreMenu{display:none;position:fixed;right:10px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:7;
+     flex-direction:column;gap:2px;padding:6px;border-radius:15px;min-width:168px;
+     background:rgba(6,13,18,.72);border:1px solid rgba(232,200,122,.3);
+     backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+   body.more-open #moreMenu{display:flex}
+   #moreMenu button{text-align:left;height:40px;font-size:13px}
+   #moreMenu button::before{display:inline-block;margin:0 7px 0 2px}
+   #musicBar{display:contents}
+   #hint{top:auto;bottom:calc(7px + env(safe-area-inset-bottom));font-size:10.5px}
+   #source{display:none}
    #playerWrap{bottom:calc(10% + env(safe-area-inset-bottom));width:min(240px,58vw)}
    #cam{bottom:calc(10% + env(safe-area-inset-bottom));width:96px}}
 
   /* stage2 ornaments: physical hangers, branch->ribbon/ring->top */
-  .orn{position:fixed;z-index:2;background:none;border:0;padding:0;cursor:pointer;transform-origin:50% 0;will-change:transform,left,top}
-  .orn .ribbon{display:block;width:2px;margin:0 auto;background:linear-gradient(rgba(255,217,138,.15),rgba(255,217,138,.95));box-shadow:0 0 4px rgba(255,200,100,.6)}
-  .orn .ring{display:block;width:9px;height:9px;margin:-2px auto -4px;border:2px solid #e8c87a;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.6)}
-  .orn img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55)) brightness(1.04)}
-  .orn .cshadow{display:block;height:10px;margin:-6px 8% 0;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%);border-radius:50%}
-  .orn.photo img{border:3px solid #f6ecd7;border-bottom-width:10px;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.6)}
-  .orn.card img{border:2px solid rgba(232,200,122,.9);outline:3px solid rgba(255,255,255,.14);border-radius:6px}
+  /* ornaments are <button>s: generic glass style must NOT paint behind them */
+  .orn,.orn:hover,.orn:focus,.orn:active{background:transparent!important;backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+    outline:none;padding:0}
+  .orn{position:fixed;z-index:2;cursor:pointer;transform-origin:50% 0;will-change:transform,left,top;overflow:visible}
+  .orn .ribbon{display:block;width:1.5px;margin:0 auto;
+    background:linear-gradient(rgba(232,200,122,.05),rgba(232,200,122,.85))}
+  .orn .ring{display:block;width:7px;height:7px;margin:-1px auto -3px;border:1.5px solid rgba(232,200,122,.9);
+    border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.55)}
+  .orn img{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5)) brightness(1.03)}
+  .orn.photo img{border:2px solid #f8f1de;border-bottom-width:8px;border-radius:2px;
+    box-shadow:0 5px 12px rgba(0,0,0,.55)}
+  .orn.card img{border:1.5px solid rgba(232,200,122,.85);border-radius:5px;
+    box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.10)}
   .orn.swing{animation:swing 1.6s ease-in-out}
   @keyframes swing{0%,100%{rotate:0deg}25%{rotate:7deg}55%{rotate:-5deg}80%{rotate:2.5deg}}
-  #gift{position:fixed;left:50%;bottom:11.5%;transform:translateX(-50%);z-index:3;background:none;border:0;font-size:46px;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(0,0,0,.65))}
+  #gift{position:fixed;left:59%;bottom:11%;z-index:3;width:46px;height:40px;background:transparent!important;
+    border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;cursor:pointer;padding:0}
+  #gift .gbody{position:absolute;left:3px;right:3px;bottom:4px;height:26px;border-radius:3px;
+    background:linear-gradient(160deg,#6e1423,#4a0d18 70%);box-shadow:inset 0 1px 0 rgba(255,210,200,.18)}
+  #gift .glid{position:absolute;left:0;right:0;bottom:28px;height:9px;border-radius:3px;
+    background:linear-gradient(160deg,#7d1a2b,#55101e);box-shadow:inset 0 1px 0 rgba(255,210,200,.22)}
+  #gift .grib{position:absolute;left:50%;bottom:4px;width:6px;height:33px;transform:translateX(-50%);
+    background:linear-gradient(90deg,#b98f3e,#ecd28f,#b98f3e)}
+  #gift .gbow{position:absolute;left:50%;bottom:36px;width:16px;height:8px;transform:translateX(-50%)}
+  #gift .gbow::before,#gift .gbow::after{content:'';position:absolute;top:0;width:8px;height:8px;
+    border:2px solid #e8c87a;border-radius:50% 50% 50% 0}
+  #gift .gbow::before{left:0;transform:rotate(-38deg)}#gift .gbow::after{right:0;transform:rotate(128deg)}
+  #gift::after{content:'';position:absolute;left:2px;right:2px;bottom:0;height:7px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%)}
   #lightbox{position:fixed;inset:0;z-index:8;background:rgba(2,6,14,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center}
   #lightbox[hidden]{display:none}
   #lightbox img{max-width:min(88vw,520px);max-height:62vh;border-radius:10px;border:1px solid rgba(255,217,138,.5)}
   #lightbox .cap{font-size:15px;line-height:1.7;max-width:560px}
   #lightbox .cap a{color:#ffd98a}
-  #gestureStatus{position:fixed;right:12px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:4;font-size:12px;color:#ffe9b8;background:rgba(8,20,18,.75);border:1px solid rgba(255,217,138,.4);border-radius:999px;padding:6px 12px}
+  #gestureStatus{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:4;font-size:12px;color:#ffe9b8;background:rgba(8,20,18,.75);border:1px solid rgba(255,217,138,.4);border-radius:999px;padding:6px 12px}
   #cam{display:none!important} /* camera feed NEVER shown: no face on screen */
-  @media (max-width:600px) and (orientation:portrait){#gift{bottom:9.4%;left:74%;font-size:32px}#gestureStatus{bottom:calc(10% + 8px)}}
+  @media (max-width:600px) and (orientation:portrait){#gift{bottom:10.6%;left:71%;width:36px;height:32px;transform:scale(.86);transform-origin:bottom left}#gestureStatus{bottom:calc(10% + 8px)}}
 </style>
 </head>
 <body>
@@ -96,14 +139,9 @@
   <button id="treeBtn" class="mode on">TREE</button>
   <button id="galaxyBtn" class="mode">GALAXY</button>
 </div>
-<div id="musicBar">
-  <button id="trackA" class="ghost on">🎄 娃娃歌</button>
-  <button id="trackB" class="ghost">🌊 Teach Me</button>
-  <button id="musicBtn" class="ghost">▶ 播放</button>
-</div>
 <div id="playerWrap" hidden><iframe id="ytPlayer" title="Official MV" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div id="lightbox" hidden><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><button class="ghost" id="lbClose">✕</button></div>
-<button id="gift" aria-label="gift">🎁</button>
+<button id="gift" aria-label="gift"><span class="gbody"></span><span class="glid"></span><span class="grib"></span><span class="gbow"></span></button>
 <div id="gestureStatus" hidden></div>
 <video id="cam" playsinline muted hidden></video>
 <footer>
@@ -111,8 +149,16 @@
   <button id="pauseBtn" class="ghost"></button>
   <button id="galaxyBtn2" class="ghost"></button>
   <button id="memoryBtn" class="ghost"></button>
-  <button id="gestureBtn" class="ghost">✋ 手势</button>
-  <button id="langBtn" class="ghost">中文 / EN / ไทย</button>
+  <button id="moreBtn" class="ghost" aria-label="more">更多</button>
+  <div id="moreMenu">
+    <button id="gestureBtn" class="ghost">手势</button>
+    <span id="musicBar">
+      <button id="trackA" class="ghost on">娃娃歌</button>
+      <button id="trackB" class="ghost">Teach Me</button>
+      <button id="musicBtn" class="ghost">▶ 播放</button>
+    </span>
+    <button id="langBtn" class="ghost">中文 / EN / ไทย</button>
+  </div>
 </footer>
 <script>
 'use strict';
@@ -323,10 +369,10 @@ function applyLang(){
  $('memoryBtn').textContent=t.memory;
  if(!gestureOn)$('gestureBtn').textContent=t.gesture;
  const portrait=matchMedia('(max-width:600px) and (orientation:portrait)').matches;
- $('langBtn').textContent=portrait?'中/EN/ไทย':'中文 / EN / ไทย';
- $('trackA').textContent=portrait?'🎄':'🎄 娃娃歌';
- $('trackB').textContent=portrait?'🌊':'🌊 Teach Me';
- $('musicBtn').textContent=portrait?(playing?'⏸':'▶'):(playing?'⏸ 暂停':'▶ 播放');
+ $('langBtn').textContent='中文 / EN / ไทย';
+ $('trackA').textContent='娃娃歌';
+ $('trackB').textContent='Teach Me';
+ $('musicBtn').textContent=playing?'⏸ 暂停':'▶ 播放';
  $('hint').textContent=t.hint;
  document.documentElement.lang=lang==='th'?'th':lang;
 }
@@ -335,6 +381,8 @@ $('pauseBtn').onclick=()=>{paused=!paused;applyLang();};
 $('langBtn').onclick=()=>{lang=lang==='zh'?'en':lang==='en'?'th':'zh';
  localStorage.setItem('jsa-lang',lang);applyLang();};
 applyLang();
+$('moreBtn').onclick=e=>{e.stopPropagation();document.body.classList.toggle('more-open');};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('footer'))document.body.classList.remove('more-open');});
 
 function projectTop(){
  /* star sits just above canopy tip */
@@ -413,7 +461,7 @@ $('lbClose').onclick=()=>lb.hidden=true;lb.onclick=e=>{if(e.target===lb)lb.hidde
 for(const [key,kind,name,y,ang,size] of ORN_DEFS){
  const el=document.createElement('button');el.className='orn '+kind;el.dataset.key=key;el.setAttribute('aria-label',name);
  const rib=10+((ang*7)%14);
- el.innerHTML='<span class="ribbon" style="height:'+rib+'px"></span><span class="ring"></span><img alt="" src="'+ASSETS[key]+'"><span class="cshadow"></span>';
+ el.innerHTML='<span class="ribbon" style="height:'+rib+'px"></span><span class="ring"></span><img alt="" src="'+ASSETS[key]+'">';
  el.onclick=()=>{if(kind==='plush'){el.classList.remove('swing');void el.offsetWidth;el.classList.add('swing');
    openLB(ASSETS[key],name);}
   else openLB(ASSETS[key],name);};
@@ -466,7 +514,7 @@ $('gestureBtn').onclick=async()=>{
   if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
   $('cam').srcObject=null;applyLang();return;}
  try{
-  $('gestureBtn').textContent='✋ …';setGestureStatus('手势加载中…');
+  $('gestureBtn').textContent='…';setGestureStatus('手势加载中…');
   const load=src=>new Promise((res,rej)=>{const sc=document.createElement('script');
    sc.src=src;sc.onload=res;sc.onerror=()=>rej(new Error('cdn'));document.head.appendChild(sc);});
   window.__handsBase='https://registry.npmmirror.com/@mediapipe/hands/0.4.1675469240/files/';
@@ -491,13 +539,13 @@ $('gestureBtn').onclick=async()=>{
    else if(ext>=4){gestureState='open-palm';setGestureStatus('🖐 张掌散开');scatterTarget=1;}
    else if(ext<=1){gestureState='fist';setGestureStatus('✊ 握拳聚树');scatterTarget=galaxyMode?1:0;}
   });
-  gestureOn=true;gestureState='on';$('gestureBtn').textContent='✋ 手势开';
+  gestureOn=true;gestureState='on';$('gestureBtn').textContent='手势开';
   setGestureStatus('✋ 把手放进画面');
   (async function loop(){while(gestureOn){try{await hands.send({image:video});}catch(e){}
    await new Promise(r=>setTimeout(r,90));}})();
  }catch(err){gestureOn=false;gestureState='error';window.__gestureError=String(err&&err.message||err);
   if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
-  $('gestureBtn').textContent='✋ 手势不可用';setGestureStatus('手势不可用，触屏/鼠标可完整操作');
+  $('gestureBtn').textContent='手势不可用';setGestureStatus('手势不可用，触屏/鼠标可完整操作');
   setTimeout(()=>setGestureStatus(''),3500);}
 };
 
