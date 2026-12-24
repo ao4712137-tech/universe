@@ -24,8 +24,9 @@ self.addEventListener('fetch', e => {
   if (/\.(mp4|mp3|m4a|mov|webm|ogg|wav)(\?|$)/i.test(req.url)) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  const isData = url.pathname.endsWith('/schedule-data.json');
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('.webmanifest') || url.pathname.endsWith('/sw.js');
-  if (isPage) {
+  if (isPage || isData) {
     e.respondWith(
       fetch(req).then(res => {
         if (res.status === 200) {
@@ -33,7 +34,7 @@ self.addEventListener('fetch', e => {
           caches.open(CACHE).then(c => c.put(req, copy));
         }
         return res;
-      }).catch(() => caches.match(req).then(r => r || caches.match('./')))
+      }).catch(() => caches.match(req).then(r => r || (isData ? new Response('{"error":"offline"}', {status: 503, headers: {'Content-Type': 'application/json'}}) : caches.match('./'))))
     );
   } else {
     e.respondWith(

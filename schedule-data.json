@@ -1,0 +1,2926 @@
+{
+  "schemaVersion": 1,
+  "baseline": "2026-12-24 Q27",
+  "events": [
+    {
+      "d": "01-12",
+      "m": 1,
+      "t": "Y Universe Awards 2025",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "01-13",
+      "m": 1,
+      "t": "DREAMSCAPE 写真书发售",
+      "x": "GMMTV SHOP 上架",
+      "cat": "duo"
+    },
+    {
+      "d": "01-21",
+      "m": 1,
+      "t": "DREAMSCAPE 写真书签售会",
+      "x": "GMM Grammy Place",
+      "cat": "duo"
+    },
+    {
+      "d": "01-23",
+      "m": 1,
+      "t": "GMMTV 周边签售会",
+      "x": "Samyan Mitrtown 5楼 · 19:00",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "02-09",
+      "m": 2,
+      "t": "SF Friends 放映《HUMAN RESOURCE》",
+      "x": "SFW Cinema 15",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "02-10",
+      "m": 2,
+      "t": "Bestie Tasty by AJINOMOTO 第3季",
+      "x": "GMMTV YouTube",
+      "cat": "duo"
+    },
+    {
+      "d": "02-13",
+      "m": 2,
+      "t": "Maybelline Love at First Glaze",
+      "x": "Central Ladprao · 19:00",
+      "cat": "duo"
+    },
+    {
+      "d": "02-16",
+      "m": 2,
+      "t": "新春 Joy Luck Love",
+      "x": "The Mall Ngamwongwan",
+      "cat": "duo"
+    },
+    {
+      "d": "03-11",
+      "m": 3,
+      "t": "ARM SHARE EP.199",
+      "x": "GMMTV YouTube",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "03-14",
+      "m": 3,
+      "t": "La Roche-Posay 网球会",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "03-15",
+      "m": 3,
+      "t": "THE MALL SUMMER",
+      "x": "The Mall Lifestore Bangkapi",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "03-17",
+      "m": 3,
+      "t": "CentralwOrld The Summer Club",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "03-19",
+      "m": 3,
+      "t": "LOL Fan Fest 2026 Press Tour",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "03-21",
+      "m": 3,
+      "t": "GMMTV FANDAY 30 IN TOKYO",
+      "x": "东京 Nissho Hall · 14:30",
+      "cat": "duo"
+    },
+    {
+      "d": "03-28",
+      "m": 3,
+      "t": "THE MALL SUMMER 第二场",
+      "x": "The Mall Korat",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "04-05",
+      "m": 4,
+      "t": "GMMTV FANIVAL 2026",
+      "x": "centralwOrld",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "04-09",
+      "m": 4,
+      "t": "King Power 宋干节巡游 / 见面会",
+      "x": "King Power Rangnam",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "04-18",
+      "m": 4,
+      "t": "Garnier Top Spenders 旅行",
+      "x": "清莱 · 4/18–19",
+      "cat": "duo"
+    },
+    {
+      "d": "04-24",
+      "m": 4,
+      "t": "“Back With You” Fan Meeting · 中国台湾台北",
+      "x": "中国台湾·台北 Legacy TERA · 18:00",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "05-01",
+      "m": 5,
+      "t": "SFxCOKE《穿普拉达的女王 2》放映",
+      "x": "SF World Cinema centralwOrld · 15:00",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "05-10",
+      "m": 5,
+      "t": "Fineline Care to be Closer with JIMMYSEA",
+      "x": "Lotus's Bang Kapi 2楼",
+      "cat": "duo"
+    },
+    {
+      "d": "05-16",
+      "m": 5,
+      "t": "HUAWEI FANFIT DAY（WATCH FIT 5）",
+      "x": "ICONSIAM River Park · 18:00",
+      "cat": "duo"
+    },
+    {
+      "d": "05-20",
+      "m": 5,
+      "t": "LOL FAN FEST 2026: HEART RACE LIVE",
+      "x": "GMMTV 多平台",
+      "cat": "duo"
+    },
+    {
+      "d": "05-22",
+      "m": 5,
+      "t": "LOL Fan Fest 2026（JIMMY-SEA RACING）",
+      "x": "曼谷 IMPACT ARENA · 5/22–24",
+      "cat": "duo"
+    },
+    {
+      "d": "06-11",
+      "m": 6,
+      "t": "Meiji Bulgaria 品牌视频",
+      "x": "GMMTV YouTube",
+      "cat": "duo"
+    },
+    {
+      "d": "06-16",
+      "m": 6,
+      "t": "GMMTV Outing 2026",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "06-21",
+      "m": 6,
+      "t": "DREAMSCAPE Fancon 新加坡",
+      "x": "新加坡 Mediacorp",
+      "cat": "duo"
+    },
+    {
+      "d": "06-23",
+      "m": 6,
+      "t": "SF Friends 放映《Toy Story 5》",
+      "x": "",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "07-02",
+      "m": 7,
+      "t": "The World in One Bite",
+      "x": "Central Embassy",
+      "cat": "duo"
+    },
+    {
+      "d": "07-06",
+      "m": 7,
+      "t": "Sunsilk Bouncy Big Hair x JimmySea",
+      "x": "TikTok Sunsilk Thailand · 20:00",
+      "cat": "duo"
+    },
+    {
+      "d": "07-12",
+      "m": 7,
+      "t": "แก้เกมโกง NEXT GEN EP.4",
+      "x": "GMM25 节目",
+      "cat": "duo"
+    },
+    {
+      "d": "07-17",
+      "m": 7,
+      "t": "DREAMSCAPE Fancon 中国香港 Day 1 / Day 2",
+      "x": "中国香港 · 7/17–18",
+      "cat": "duo",
+      "dl": [
+        17,
+        18
+      ]
+    },
+    {
+      "d": "07-30",
+      "m": 7,
+      "t": "《STAY AWAKE》EP.3",
+      "x": "GMMTV YouTube",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "08-08",
+      "m": 8,
+      "t": "GMMTV FANFEST 中国澳门",
+      "x": "中国澳门威尼斯人 · 17:00(TH)",
+      "cat": "duo"
+    },
+    {
+      "d": "08-21",
+      "m": 8,
+      "t": "《I Will Always Save You》试装 Fitting",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "09-01",
+      "m": 9,
+      "t": "Blackmores FiZZZERS 发布会",
+      "x": "Siam Paragon Fashion Hall",
+      "cat": "duo"
+    },
+    {
+      "d": "09-05",
+      "m": 9,
+      "t": "“Written in the Stars” Fan Meeting in Vietnam",
+      "x": "胡志明市 C30 Hoa Binh · 13:30",
+      "cat": "duo"
+    },
+    {
+      "d": "09-06",
+      "m": 9,
+      "t": "NEKKO Pick a Cat Card",
+      "x": "Big C Ratchada · 16:00",
+      "cat": "duo",
+      "trio": true,
+      "avoTag": true
+    },
+    {
+      "d": "09-16",
+      "m": 9,
+      "t": "《I Will Always Save You》Q1 开拍",
+      "x": "",
+      "cat": "duo",
+      "shoot": true,
+      "counted": true
+    },
+    {
+      "d": "09-19",
+      "m": 9,
+      "t": "GMMTV FANDAY 33 大阪",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "10-01",
+      "m": 10,
+      "t": "7-Eleven Thailand 直播",
+      "x": "19:00",
+      "cat": "duo"
+    },
+    {
+      "d": "10-04",
+      "m": 10,
+      "t": "《I Will Always Save You》小说发售会",
+      "x": "",
+      "cat": "duo"
+    },
+    {
+      "d": "10-04",
+      "m": 10,
+      "t": "GMMTV FANIVAL 2026 Happy Family 签售会",
+      "x": "",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "10-25",
+      "m": 10,
+      "t": "GMMTV FANDAY 38 IN SAN ANTONIO",
+      "x": "美国·圣安东尼奥 Woodlawn Theatre",
+      "cat": "duo"
+    },
+    {
+      "d": "10-28",
+      "m": 10,
+      "t": "JimmySea & Avocean Fanmeeting in Mexico",
+      "x": "墨西哥·墨西哥城 Teatro Metropólitan",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "11-03",
+      "m": 11,
+      "t": "GMMTVNEXT: GENERATION HAPPY",
+      "x": "Union Hall",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "11-15",
+      "m": 11,
+      "t": "Dnee Thailand x JimmySea Avocean",
+      "x": "Lotus's Rattanathibet · 16:00–17:30",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "11-21",
+      "m": 11,
+      "t": "JimmySea Fanmeeting in Korea",
+      "x": "首尔 Xcala · 韩国时间 15:00",
+      "cat": "duo"
+    },
+    {
+      "d": "11-26",
+      "m": 11,
+      "t": "oneD Exclusive LIVE",
+      "x": "TikTok @oneDofficialTH · 19:00",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "11-26",
+      "m": 11,
+      "t": "LINE Stickers x AVOCEAN ver.2 上线",
+      "x": "",
+      "cat": "duo",
+      "avoTag": true
+    },
+    {
+      "d": "11-28",
+      "m": 11,
+      "t": "GMMTV STARLYMPIC 2026",
+      "x": "IMPACT Arena",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "01-16",
+      "m": 1,
+      "t": "GPO Pharmaceutical Summit 2026",
+      "x": "Icon Siam Hall · 15:00",
+      "cat": "jim"
+    },
+    {
+      "d": "01-18",
+      "m": 1,
+      "t": "Jimmy 毕业典礼",
+      "x": "法政大学兰实校区 Kittiyakan 大楼",
+      "cat": "jim"
+    },
+    {
+      "d": "01-28",
+      "m": 1,
+      "t": "NU FORMULA Grand Opening with Jimmy",
+      "x": "Siam Center",
+      "cat": "jim"
+    },
+    {
+      "d": "02-01",
+      "m": 2,
+      "t": "Ralph Lauren × 澳网决赛",
+      "x": "墨尔本",
+      "cat": "jim"
+    },
+    {
+      "d": "02-14",
+      "m": 2,
+      "t": "Secret Date · L'Oréal Professionnel",
+      "x": "19:00",
+      "cat": "jim"
+    },
+    {
+      "d": "02-22",
+      "m": 2,
+      "t": "Avocean 生日",
+      "x": "",
+      "cat": "jim",
+      "bday": true,
+      "both": true
+    },
+    {
+      "d": "02-27",
+      "m": 2,
+      "t": "GO HAIR Double Shine Day with Jimmy",
+      "x": "EVEANDBOY Siam Square One · 14:00",
+      "cat": "jim"
+    },
+    {
+      "d": "03-09",
+      "m": 3,
+      "t": "Barenbliss Lip Treatment x Jimmy",
+      "x": "TikTok Shop 直播 @barenbliss_th · 20:30–22:00",
+      "cat": "jim"
+    },
+    {
+      "d": "03-29",
+      "m": 3,
+      "t": "REMY Crafty Workshop with JIMMY",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "04-11",
+      "m": 4,
+      "t": "广州见面会",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "05-05",
+      "m": 5,
+      "t": "CeraVe Sun x Jimmy",
+      "x": "TikTok CeraVe Thailand 直播 · 16:00",
+      "cat": "jim"
+    },
+    {
+      "d": "05-27",
+      "m": 5,
+      "t": "BEAUTRIUM Midyear Sale × NU FORMULA",
+      "x": "",
+      "cat": "jim",
+      "avoTag": true
+    },
+    {
+      "d": "05-28",
+      "m": 5,
+      "t": "Kiss Me Heroine Make 睫毛膏活动",
+      "x": "Eveandboy Mega Bangna · 16:00",
+      "cat": "jim"
+    },
+    {
+      "d": "06-06",
+      "m": 6,
+      "t": "City of Pets Fun Fair",
+      "x": "Robinson Lifestyle Saraburi",
+      "cat": "jim",
+      "avoTag": true
+    },
+    {
+      "d": "07-02",
+      "m": 7,
+      "t": "《STAY AWAKE》EP.1",
+      "x": "GMMTV YouTube",
+      "cat": "jim"
+    },
+    {
+      "d": "07-16",
+      "m": 7,
+      "t": "《STAY AWAKE》EP.2",
+      "x": "GMMTV YouTube",
+      "cat": "jim"
+    },
+    {
+      "d": "08-13",
+      "m": 8,
+      "t": "《STAY AWAKE》EP.4",
+      "x": "GMMTV YouTube",
+      "cat": "jim",
+      "avoTag": true
+    },
+    {
+      "d": "08-27",
+      "m": 8,
+      "t": "《STAY AWAKE》EP.5",
+      "x": "GMMTV YouTube",
+      "cat": "jim"
+    },
+    {
+      "d": "07-05",
+      "m": 7,
+      "t": "COKE ZERO TikTok 直播",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "07-11",
+      "m": 7,
+      "t": "NU FORMULA “Jimmy's Secret” 专属活动",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "09-23",
+      "m": 9,
+      "t": "Ralph Lauren 吉隆坡开业",
+      "x": "Suria KLCC",
+      "cat": "jim"
+    },
+    {
+      "d": "09-24",
+      "m": 9,
+      "t": "华为 WATCH GT 7 发布会",
+      "x": "EMSPHERE",
+      "cat": "duo"
+    },
+    {
+      "d": "09-25",
+      "m": 9,
+      "t": "3เกลอชวน EAT BY PEPSI EP.4",
+      "x": "GMMTV YouTube",
+      "cat": "jim"
+    },
+    {
+      "d": "10-09",
+      "m": 10,
+      "t": "VCare 直播",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "10-10",
+      "m": 10,
+      "t": "BSC 直播",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "10-15",
+      "m": 10,
+      "t": "CIBIO'2 新唇部产品代言人官宣",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "11-07",
+      "m": 11,
+      "t": "Biore UV x Jimmy",
+      "x": "ONES Tower · 14:00–17:00",
+      "cat": "jim"
+    },
+    {
+      "d": "11-12",
+      "m": 11,
+      "t": "CIBIO'2 Sweet Glow Sweet Kiss",
+      "x": "Union Mall",
+      "cat": "jim"
+    },
+    {
+      "d": "11-19",
+      "m": 11,
+      "t": "NU FORMULA 直播",
+      "x": "Konvy App · 泰时 19:00–20:00",
+      "cat": "jim"
+    },
+    {
+      "d": "11-27",
+      "m": 11,
+      "t": "DNA Soy Milk x Jimmy 直播",
+      "x": "TikTok @DutchMillDelivery · 泰时 19:10–20:10（北京 20:10–21:10）",
+      "cat": "jim"
+    },
+    {
+      "d": "11-27",
+      "m": 11,
+      "t": "TOSHIBA OriginTech",
+      "x": "SCB Next Tech，Siam Paragon 4楼",
+      "cat": "jim"
+    },
+    {
+      "d": "01-24",
+      "m": 1,
+      "t": "Friendly Me: Riverlight Symphony with Sea",
+      "x": "17:00",
+      "cat": "sea"
+    },
+    {
+      "d": "01-31",
+      "m": 1,
+      "t": "GMMTV MUSICON 2026",
+      "x": "15:00",
+      "cat": "sea"
+    },
+    {
+      "d": "02-02",
+      "m": 2,
+      "t": "L'Oréal Paris 直播",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "02-03",
+      "m": 2,
+      "t": "《FACE OFF แฝดคนละฝา》出演",
+      "x": "Workpoint 23",
+      "cat": "sea"
+    },
+    {
+      "d": "02-14",
+      "m": 2,
+      "t": "Sea You My Valentine",
+      "x": "Rise by Nur",
+      "cat": "sea"
+    },
+    {
+      "d": "02-22",
+      "m": 2,
+      "t": "ESTÉE LAUDER x Sea",
+      "x": "Central World",
+      "cat": "sea"
+    },
+    {
+      "d": "02-27",
+      "m": 2,
+      "t": "L'Oréal Paris Glycolic Universe",
+      "x": "Central Ladprao · 18:00",
+      "cat": "sea"
+    },
+    {
+      "d": "03-03",
+      "m": 3,
+      "t": "GMMTV เทยแฟร์ Inthi W69 演唱会嘉宾",
+      "x": "Union Hall",
+      "cat": "sea"
+    },
+    {
+      "d": "03-04",
+      "m": 3,
+      "t": "SRICHAND GLOWolution",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "03-08",
+      "m": 3,
+      "t": "Dream Moment with SEA",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "03-22",
+      "m": 3,
+      "t": "Trend to ร่างทอง EP.1",
+      "x": "GMMTV YouTube",
+      "cat": "sea"
+    },
+    {
+      "d": "03-25",
+      "m": 3,
+      "t": "ARM SHARE EP.200",
+      "x": "GMMTV YouTube",
+      "cat": "sea"
+    },
+    {
+      "d": "04-02",
+      "m": 4,
+      "t": "MOO Bangkok",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "04-04",
+      "m": 4,
+      "t": "ART OF BEAUTY × ALLERGAN",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "04-12",
+      "m": 4,
+      "t": "广州见面会",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "04-26",
+      "m": 4,
+      "t": "The Ultimate Starry Spotlight",
+      "x": "Fashion Island Island Hall 3F",
+      "cat": "sea"
+    },
+    {
+      "d": "05-03",
+      "m": 5,
+      "t": "3CE 生日直播",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "05-05",
+      "m": 5,
+      "t": "La Roche-Posay Bright Unlocked",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "05-06",
+      "m": 5,
+      "t": "ARM SHARE EP.203",
+      "x": "GMMTV YouTube",
+      "cat": "sea"
+    },
+    {
+      "d": "05-07",
+      "m": 5,
+      "t": "Friendly Me 直播",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "05-30",
+      "m": 5,
+      "t": "《Ticket To Heaven》播出",
+      "x": "GMM25 / Viu · 5/30–6/27",
+      "cat": "sea"
+    },
+    {
+      "d": "05-31",
+      "m": 5,
+      "t": "Dr.Choice x SEA",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "06-06",
+      "m": 6,
+      "t": "Friendly Me Beauty Black Carpet",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "06-11",
+      "m": 6,
+      "t": "Secret of Joseon",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "06-15",
+      "m": 6,
+      "t": "Narciso Rodriguez Musc Santal",
+      "x": "Central Ladprao 1楼 · 15:00",
+      "cat": "sea"
+    },
+    {
+      "d": "06-18",
+      "m": 6,
+      "t": "Chang U Champion Cup 4",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "06-25",
+      "m": 6,
+      "t": "Matin Kim 旗舰店开业",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "06-26",
+      "m": 6,
+      "t": "GO HAIR The Magic of Hair Fortune",
+      "x": "GO HAIR · Central Westgate",
+      "cat": "sea"
+    },
+    {
+      "d": "06-27",
+      "m": 6,
+      "t": "Dutch Mill × 7-Eleven 直播",
+      "x": "",
+      "cat": "sea",
+      "avoTag": true
+    },
+    {
+      "d": "07-05",
+      "m": 7,
+      "t": "La Roche-Posay Effaclar Supramolecular 发布活动",
+      "x": "One Bangkok Parade Square（G 层）· 泰时 14:00（北京 15:00）",
+      "cat": "sea",
+      "avoTag": true,
+      "links": [
+        [
+          "https://www.facebook.com/LaRochePosayThailand/posts/pfbid0oW5cK8cWVhcrb5XtuJmFd3AHwbL4PCZr92FJEHUid89zRa25rXSAbPDK1z4yNo9cl",
+          "La Roche-Posay Thailand 官方官宣帖"
+        ],
+        [
+          "https://www.facebook.com/LaRochePosayThailand/posts/pfbid026tRVqf33tGiCrACr1z858WE69aYjUzrgmY9Nk3ivQfMT9hcPM9Xavfe8ugvjr8ifl",
+          "La Roche-Posay Thailand 官方回顾帖"
+        ],
+        [
+          "https://www.instagram.com/reel/DaaaP2NyMzb/",
+          "Parade at One Bangkok 官方 Reel"
+        ]
+      ]
+    },
+    {
+      "d": "07-07",
+      "m": 7,
+      "t": "L'Oréal Paris Shopee 直播",
+      "x": "12:00–13:00",
+      "cat": "sea"
+    },
+    {
+      "d": "07-12",
+      "m": 7,
+      "t": "PROTEN × 7-Eleven Milk Run",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "07-24",
+      "m": 7,
+      "t": "MOANA · SF Friends 放映",
+      "x": "SF World Cinema centralwOrld",
+      "cat": "sea",
+      "avoTag": true
+    },
+    {
+      "d": "08-15",
+      "m": 8,
+      "t": "MAMI x Sea",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "08-20",
+      "m": 8,
+      "t": "Lifestyle Asia 50 ICONS 2026",
+      "x": "EmSphere Sphere Hall 5F",
+      "cat": "sea"
+    },
+    {
+      "d": "09-01",
+      "m": 9,
+      "t": "Garnier Witty Academy S2 EP.2",
+      "x": "GMMTV YouTube",
+      "cat": "sea"
+    },
+    {
+      "d": "09-11",
+      "m": 9,
+      "t": "Calvin Klein Collection 2027 春夏大秀",
+      "x": "纽约",
+      "cat": "sea"
+    },
+    {
+      "d": "09-18",
+      "m": 9,
+      "t": "《WEIRDO 101》第 6 集出演",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "10-03",
+      "m": 10,
+      "t": "IT'S SKIN x Sea",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "10-09",
+      "m": 10,
+      "t": "VISTRA",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "10-10",
+      "m": 10,
+      "t": "Polident Pro Retainer 代言人活动",
+      "x": "Parkside Hall, Central Park · 14:00",
+      "cat": "sea"
+    },
+    {
+      "d": "10-18",
+      "m": 10,
+      "t": "Infinity Medical Clinic",
+      "x": "清迈",
+      "cat": "sea"
+    },
+    {
+      "d": "11-01",
+      "m": 11,
+      "t": "Head and Shoulders x SEA",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "11-04",
+      "m": 11,
+      "t": "Thailand Anker Day × Sea",
+      "x": "Eden Zone, centralwOrld 1F · 17:00",
+      "cat": "sea"
+    },
+    {
+      "d": "11-07",
+      "m": 11,
+      "t": "马来西亚 Pop Up 店活动",
+      "x": "Sea 签名会 14:00–15:30 · Avocean 拍照会 16:00–17:00（马来西亚时间）",
+      "cat": "sea",
+      "avoTag": true
+    },
+    {
+      "d": "11-11",
+      "m": 11,
+      "t": "MOON SERUM MOMENT WITH SEA & AVOCEAN（欧莱雅）",
+      "x": "TikTok Shop 线上直播 · 泰时 18:00–19:00（北京 19:00–20:00）",
+      "cat": "sea",
+      "avoTag": true
+    },
+    {
+      "d": "11-20",
+      "m": 11,
+      "t": "Maybelline Tanghulu Live Festival",
+      "x": "TikTok Shop 直播 · 12:00",
+      "cat": "sea"
+    },
+    {
+      "d": "02-08",
+      "m": 2,
+      "t": "Mascot Games",
+      "x": "Japan Expo Thailand",
+      "cat": "avo"
+    },
+    {
+      "d": "03-06",
+      "m": 3,
+      "t": "THE MALL SUMMER-CATION 开幕巡游",
+      "x": "The Mall Lifestore Bangkapi",
+      "cat": "avo"
+    },
+    {
+      "d": "03-07",
+      "m": 3,
+      "t": "THE MALL SUMMER-CATION 吉祥物巡游",
+      "x": "The Mall Lifestore Bangkapi",
+      "cat": "avo"
+    },
+    {
+      "d": "03-21",
+      "m": 3,
+      "t": "THE MALL SUMMER-CATION 吉祥物巡游",
+      "x": "The Mall Lifestore Bangkae",
+      "cat": "avo"
+    },
+    {
+      "d": "03-26",
+      "m": 3,
+      "t": "GMMTV FANIVAL 2026 FUNDAY1",
+      "x": "centralwOrld PULSE 7F",
+      "cat": "avo"
+    },
+    {
+      "d": "03-29",
+      "m": 3,
+      "t": "GMMTV FANIVAL 2026 FUNDAY2",
+      "x": "centralwOrld PULSE 7F",
+      "cat": "avo"
+    },
+    {
+      "d": "03-31",
+      "m": 3,
+      "t": "GMMTV FANIVAL 2026 FUNDAY3",
+      "x": "centralwOrld PULSE 7F",
+      "cat": "avo"
+    },
+    {
+      "d": "04-03",
+      "m": 4,
+      "t": "GMMTV FANIVAL 2026 FUNDAY4",
+      "x": "centralwOrld PULSE 7F",
+      "cat": "avo"
+    },
+    {
+      "d": "04-04",
+      "m": 4,
+      "t": "Force-Book Funtopia Fancon（Day 2）",
+      "x": "Union Hall, Union Mall",
+      "cat": "jim"
+    },
+    {
+      "d": "04-14",
+      "m": 4,
+      "t": "GMMTV Summer Funival",
+      "x": "Fashion Island",
+      "cat": "avo"
+    },
+    {
+      "d": "04-19",
+      "m": 4,
+      "t": "FWD Music Live Fest 5",
+      "x": "centralwOrld",
+      "cat": "avo"
+    },
+    {
+      "d": "04-27",
+      "m": 4,
+      "t": "L'Oréal Paris Glycolic-Bright Matte Luminizing Cream 活动",
+      "x": "",
+      "cat": "avo"
+    },
+    {
+      "d": "05-06",
+      "m": 5,
+      "t": "Thailand Golf & Dive Expo + Outdoor Fest 2026（TGDO）新闻发布会",
+      "x": "Queen Sirikit National Convention Center（QSNCC）",
+      "cat": "avo"
+    },
+    {
+      "d": "05-31",
+      "m": 5,
+      "t": "SHEEP x Polcasan: Doodle the Confidence",
+      "x": "M Fashion Hall 1, The Mall Lifestore Bangkapi · 16:00",
+      "cat": "avo"
+    },
+    {
+      "d": "06-01",
+      "m": 6,
+      "t": "Shopee Live 6.1 直播",
+      "x": "Shopee Thailand",
+      "cat": "avo"
+    },
+    {
+      "d": "06-13",
+      "m": 6,
+      "t": "The M.O.V.E. by Honda: Happy Paw Month",
+      "x": "Em Glass G 层，Emsphere · 14:00",
+      "cat": "avo"
+    },
+    {
+      "d": "07-09",
+      "m": 7,
+      "t": "TCEX 2026（Thailand Character & Content Expo）",
+      "x": "Paragon Hall 5 层，Siam Paragon",
+      "cat": "avo"
+    },
+    {
+      "d": "07-11",
+      "m": 7,
+      "t": "TCEX 2026（Thailand Character & Content Expo）",
+      "x": "Paragon Hall 5 层，Siam Paragon",
+      "cat": "avo"
+    },
+    {
+      "d": "07-12",
+      "m": 7,
+      "t": "TCEX 2026（Thailand Character & Content Expo）",
+      "x": "Paragon Hall 5 层，Siam Paragon",
+      "cat": "avo"
+    },
+    {
+      "d": "07-25",
+      "m": 7,
+      "t": "NESCAFÉ Blend & Brew 有氧操活动",
+      "x": "",
+      "cat": "avo"
+    },
+    {
+      "d": "08-03",
+      "m": 8,
+      "t": "Happy Family 官方 MV 发布",
+      "x": "",
+      "cat": "avo"
+    },
+    {
+      "d": "08-15",
+      "m": 8,
+      "t": "Character Fest Thailand 第2届 POP STAR PARTY",
+      "x": "Eden Zone centralwOrld · Parade 13:30 & 18:00 · On Stage 18:45 · Private Photo 19:30",
+      "cat": "avo"
+    },
+    {
+      "d": "08-17",
+      "m": 8,
+      "t": "Character Fest Thailand 第2届 POP STAR PARTY",
+      "x": "Eden Zone centralwOrld · Parade 13:30 & 18:00 · On Stage 18:45 · Private Photo 19:30",
+      "cat": "avo"
+    },
+    {
+      "d": "08-20",
+      "m": 8,
+      "t": "T-POP STAGE: Happy Family",
+      "x": "Workpoint23 / YouTube · 21:45",
+      "cat": "avo"
+    },
+    {
+      "d": "08-24",
+      "m": 8,
+      "t": "GEMM HOUSE PRESS OPEN HOUSE",
+      "x": "15:00",
+      "cat": "avo"
+    },
+    {
+      "d": "09-04",
+      "m": 9,
+      "t": "Praew Awards 2026",
+      "x": "NEX HALL Siam Paragon · 17:00",
+      "cat": "avo"
+    },
+    {
+      "d": "09-26",
+      "m": 9,
+      "t": "Local Character Carnival in Gunma 2026 第1天",
+      "x": "日本群马县政府 · 11:00",
+      "cat": "avo"
+    },
+    {
+      "d": "09-27",
+      "m": 9,
+      "t": "Local Character Carnival in Gunma 2026 第2天",
+      "x": "日本群马县政府 · 14:00",
+      "cat": "avo"
+    },
+    {
+      "d": "09-30",
+      "m": 9,
+      "t": "ARM SHARE EP.214 出演",
+      "x": "GMMTV YouTube",
+      "cat": "avo"
+    },
+    {
+      "d": "10-01",
+      "m": 10,
+      "t": "GMMTV Fanival 2026 Happy Family 出场",
+      "x": "Union Hall · 12:00",
+      "cat": "avo"
+    },
+    {
+      "d": "10-06",
+      "m": 10,
+      "t": "GMMTV Fanival 2026 Happy Family 出场",
+      "x": "Union Hall · 12:00",
+      "cat": "avo"
+    },
+    {
+      "d": "10-08",
+      "m": 10,
+      "t": "GMMTV Fanival 2026 Happy Family 出场",
+      "x": "Union Hall · 12:00",
+      "cat": "avo"
+    },
+    {
+      "d": "10-10",
+      "m": 10,
+      "t": "GMMTV Fanival 2026 Happy Family 出场",
+      "x": "Union Hall · 12:00",
+      "cat": "avo"
+    },
+    {
+      "d": "10-13",
+      "m": 10,
+      "t": "GMMTV Fanival 2026 Happy Family 出场",
+      "x": "Union Hall · 12:00",
+      "cat": "avo"
+    },
+    {
+      "d": "10-20",
+      "m": 10,
+      "t": "HOWE 14th Awards Anniversary",
+      "x": "BITEC Bangna · 16:00",
+      "cat": "avo"
+    },
+    {
+      "d": "11-12",
+      "m": 11,
+      "t": "House of TEA+",
+      "x": "Empire Tower · 泰时 12:00–13:00（北京 13:00–14:00）",
+      "cat": "avo"
+    },
+    {
+      "d": "11-18",
+      "m": 11,
+      "t": "GrabFood Mega Gale",
+      "x": "Central Bangna · 泰时 19:30–20:30（北京 20:30–21:30）",
+      "cat": "avo"
+    },
+    {
+      "d": "11-18",
+      "m": 11,
+      "t": "Adman Awards & Symposium 2026",
+      "x": "Samyan Mitrtown Hall",
+      "cat": "avo"
+    },
+    {
+      "d": "11-21",
+      "m": 11,
+      "t": "World Character Summit in Hanyu 2026",
+      "x": "日本埼玉县羽生市",
+      "cat": "avo"
+    },
+    {
+      "d": "11-22",
+      "m": 11,
+      "t": "World Character Summit in Hanyu 2026",
+      "x": "日本埼玉县羽生市",
+      "cat": "avo"
+    },
+    {
+      "d": "11-29",
+      "m": 11,
+      "t": "BSC Unfilter 直播",
+      "x": "TikTok @bsc_cosmetology",
+      "cat": "avo"
+    },
+    {
+      "d": "12-02",
+      "m": 12,
+      "t": "DNA 新年礼盒推广 Reel",
+      "x": "@avocean.gmmtv Reel",
+      "cat": "avo"
+    },
+    {
+      "d": "12-02",
+      "m": 12,
+      "t": "与 Babii 跳舞 Reel",
+      "x": "@avocean.gmmtv Reel",
+      "cat": "avo"
+    },
+    {
+      "d": "12-03",
+      "m": 12,
+      "t": "SmartHeart 直播",
+      "x": "TikTok SmartHeart Gold Thailand · 泰时 19:30–21:30（北京 20:30–22:30）",
+      "cat": "jim"
+    },
+    {
+      "d": "12-04",
+      "m": 12,
+      "t": "NESCAFÉ 直播",
+      "x": "TikTok @NESCAFE.TH · 泰时 18:30（北京 19:30）",
+      "cat": "duo"
+    },
+    {
+      "d": "12-05",
+      "m": 12,
+      "t": "NU FORMULA Bounce with Jimmy",
+      "x": "",
+      "cat": "jim"
+    },
+    {
+      "d": "12-06",
+      "m": 12,
+      "t": "MEDIHEAL",
+      "x": "Siam Square Block I · 舞台泰时 19:35–20:35（北京 20:35–21:35）",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "12-07",
+      "m": 12,
+      "t": "THE MALL LIFESTORE POP CUTIES",
+      "x": "The Mall Lifestore Ngamwongwan Dining Garden 5楼 · 泰时 18:00（北京 19:00）",
+      "cat": "avo"
+    },
+    {
+      "d": "12-07",
+      "m": 12,
+      "t": "men's uno 中国香港 12 月号封面",
+      "x": "",
+      "cat": "sea"
+    },
+    {
+      "d": "12-09",
+      "m": 12,
+      "t": "SEA LIFE Bangkok「Ocean of Wonders」",
+      "x": "Siam Paragon 地下层 · 泰时 11:00 起（北京 12:00）",
+      "cat": "avo",
+      "link": "https://www.instagram.com/reel/Dgt9HsNErSC/",
+      "linkLabel": "Siam Paragon 官方现场帖（IG reel）"
+    },
+    {
+      "d": "12-11",
+      "m": 12,
+      "t": "GMMTV 快闪店 · 大阪（Avocean到场日）",
+      "x": "心斋桥 Organic Building · 日本时间 14:00–15:00",
+      "cat": "avo"
+    },
+    {
+      "d": "12-12",
+      "m": 12,
+      "t": "CHARACTER EXPO IN RINKU 2026",
+      "x": "大阪泉佐野 Asahi Chintai Rinku Stage + Rinku Ice Park · 舞台日本时间 11:00–11:05（北京 10:00–10:05）",
+      "cat": "avo"
+    },
+    {
+      "d": "12-13",
+      "m": 12,
+      "t": "CHARACTER EXPO IN RINKU 2026",
+      "x": "大阪泉佐野 Asahi Chintai Rinku Stage + Rinku Ice Park · 舞台日本时间 11:00–11:05（北京 10:00–10:05）",
+      "cat": "avo"
+    },
+    {
+      "d": "12-17",
+      "m": 12,
+      "t": "Say ‘Merry Christmas & Happy New Year’ Official MV",
+      "x": "YouTube GMMTV RECORDS 已上线",
+      "cat": "avo",
+      "mv": true,
+      "link": "https://www.youtube.com/watch?v=9AYVrnj8Thc",
+      "linkLabel": "YouTube 原片"
+    },
+    {
+      "d": "12-17",
+      "m": 12,
+      "t": "สอนรัก (Teach Me) OST Official MV",
+      "x": "YouTube · GMMTV RECORDS 已上线",
+      "cat": "sea",
+      "mv": true,
+      "link": "https://www.youtube.com/watch?v=Hp4Y9pJerOg",
+      "linkLabel": "YouTube 原片"
+    },
+    {
+      "d": "12-17",
+      "m": 12,
+      "t": "HUAWEI Pura X Max 双人推广",
+      "x": "Jimmy Reel + Sea 帖 · #HUAWEIPuraXMax #WidenTheWow · 泰国 12/23 正式发布",
+      "cat": "duo",
+      "link": "https://www.instagram.com/reel/DhC5WeDzG2i/",
+      "linkLabel": "Jimmy 推广 Reel（IG）"
+    },
+    {
+      "d": "12-12",
+      "m": 12,
+      "t": "White Christmas 2026: Jimmy Sea Madrid Fan Meeting",
+      "x": "Paul VI Foundation auditorium · 当地时间 16:30 CET（北京 23:30）",
+      "cat": "duo"
+    },
+    {
+      "d": "12-18",
+      "m": 12,
+      "t": "Based on 2 Stories EP.16",
+      "x": "YouTube GMMTV Official · 泰时 16:00（北京 17:00）· Jimmy 与 Tu Tontawan",
+      "cat": "jim",
+      "link": "https://www.instagram.com/p/DhCpsgwk5BY/",
+      "linkLabel": "GMMTV 官方 IG"
+    },
+    {
+      "d": "12-18",
+      "m": 12,
+      "t": "CHASIN' RABBITS",
+      "x": "Instagram · 泰时 12:00（北京 13:00）· 官宣 Sea 为新 Presenter，主推 Bunny Line Smoother",
+      "cat": "sea",
+      "link": "https://www.instagram.com/p/DhE88cWpDd5/",
+      "linkLabel": "品牌官方 IG @chasinrabbits.th.official"
+    },
+    {
+      "d": "12-19",
+      "m": 12,
+      "t": "《小保护》首映活动 Save the First Date",
+      "x": "BHIRAJ HALL BITEC BANGNA · 泰时 19:30（北京 20:30）",
+      "cat": "duo"
+    },
+    {
+      "d": "12-19",
+      "m": 12,
+      "t": "《小保护》EP1 播出",
+      "x": "GMM25 泰时 20:30（北京 21:30）· OneD 泰时 21:30（北京 22:30）",
+      "cat": "air",
+      "air": true
+    },
+    {
+      "d": "12-20",
+      "m": 12,
+      "t": "Infinity Medical Clinic · 普吉",
+      "x": "Central Phuket Festival Grand Hall 1 楼 · 泰时 17:00（北京 18:00）",
+      "cat": "sea"
+    },
+    {
+      "d": "12-22",
+      "m": 12,
+      "t": "SÚNDALO",
+      "x": "Instagram · 泰时 19:10（北京 20:10）· 官宣 Sea 为首位官方 Presenter，诠释 Exclusive Collection",
+      "cat": "sea",
+      "link": "https://www.instagram.com/p/DhQBVARjSgz/",
+      "linkLabel": "GMMTV 官方 IG"
+    },
+    {
+      "d": "12-22",
+      "m": 12,
+      "t": "GrabFood Exclusive Live",
+      "x": "地点未公布 · 泰时 18:00–19:00（北京 19:00–20:00）",
+      "cat": "avo",
+      "link": "https://www.instagram.com/p/DhA4LmNzaX3/",
+      "linkLabel": "Grab Thailand 官方 IG"
+    },
+    {
+      "d": "12-24",
+      "m": 12,
+      "t": "lavojoy TikTok LIVE · Santa's Little Glow Gang",
+      "x": "TikTok LIVE · 泰时 20:00–21:00（北京 21:00–22:00）· 应援 Keyword：lavojoy Little GANG AVOCEANJUMMO，泰时 19:50（北京 20:50）起跑",
+      "cat": "avo",
+      "link": "https://www.instagram.com/p/Dg4PqovAWJb/",
+      "linkLabel": "lavojoy 官方帖"
+    },
+    {
+      "d": "12-25",
+      "m": 12,
+      "t": "SF Friends Screening《复仇者联盟：毁灭日》观影",
+      "x": "SF World Cinema, CentralWorld · 实际泰时 12:00（北京 13:00，SF官方已由17:30改至12:00）",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "12-25",
+      "m": 12,
+      "t": "minor+ 直播",
+      "x": "MinorPlus × anello SANTA SEA’CRET GIFT For CHRISTMAS DAY · TikTok @minorplus_ · 泰时 19:00–20:00（北京 20:00–21:00）",
+      "cat": "sea",
+      "link": "https://www.instagram.com/p/Dg-Pbg6mALQ/",
+      "linkLabel": "Sea 官方 fanpage @seatawinan_fc 12月行程表"
+    },
+    {
+      "d": "12-26",
+      "m": 12,
+      "t": "《小保护》EP2 直播 LIVE",
+      "x": "GMMTV YouTube / Facebook / TikTok · 泰时 17:00（北京 18:00）· MC Leo",
+      "cat": "duo",
+      "trio": true
+    },
+    {
+      "d": "12-26",
+      "m": 12,
+      "t": "《小保护》EP2 播出",
+      "x": "GMM25 泰时 20:30（北京 21:30）· OneD 泰时 21:30（北京 22:30）",
+      "cat": "air",
+      "air": true
+    },
+    {
+      "d": "12-31",
+      "m": 12,
+      "t": "ROAD TO EM DISTRICT BANGKOK EXTRAVAGANZA COUNTDOWN 2027",
+      "x": "曼谷 Emquartier Quartier Parc MF · 泰时 22:00（北京 23:00）",
+      "cat": "duo"
+    },
+    {
+      "d": "12-31",
+      "m": 12,
+      "t": "Siam Paragon 跨年 · Giggle Gang",
+      "x": "Parc Paragon MF · 泰时 21:00（北京 22:00）",
+      "cat": "avo"
+    },
+    {
+      "d": "09-30",
+      "m": 9,
+      "t": "《I Will Always Save You》Q2 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "10-02",
+      "m": 10,
+      "t": "《I Will Always Save You》Q3 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "10-05",
+      "m": 10,
+      "t": "《I Will Always Save You》Q4 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "10-07",
+      "m": 10,
+      "t": "《I Will Always Save You》Q5 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "10-12",
+      "m": 10,
+      "t": "《I Will Always Save You》Q6 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "10-14",
+      "m": 10,
+      "t": "《I Will Always Save You》Q7 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "10-19",
+      "m": 10,
+      "t": "《I Will Always Save You》Q8 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "10-20",
+      "m": 10,
+      "t": "《I Will Always Save You》Q9 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-02",
+      "m": 11,
+      "t": "《I Will Always Save You》Q10 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-04",
+      "m": 11,
+      "t": "《I Will Always Save You》Q11 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-10",
+      "m": 11,
+      "t": "《I Will Always Save You》Q12 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-16",
+      "m": 11,
+      "t": "《I Will Always Save You》Q13 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-17",
+      "m": 11,
+      "t": "《I Will Always Save You》Q14 拍戏",
+      "x": "夜戏 · 11/17 晚–11/18 凌晨",
+      "cat": "duo",
+      "shoot": true,
+      "dl": [
+        17,
+        18
+      ]
+    },
+    {
+      "d": "11-23",
+      "m": 11,
+      "t": "《I Will Always Save You》Q15 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-24",
+      "m": 11,
+      "t": "《I Will Always Save You》Q16 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-25",
+      "m": 11,
+      "t": "《I Will Always Save You》Q17 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "11-30",
+      "m": 11,
+      "t": "《I Will Always Save You》Q18 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-01",
+      "m": 12,
+      "t": "《I Will Always Save You》Q19 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-04",
+      "m": 12,
+      "t": "《I Will Always Save You》Q20 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-07",
+      "m": 12,
+      "t": "《I Will Always Save You》Q21 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-08",
+      "m": 12,
+      "t": "《I Will Always Save You》Q22 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true,
+      "unconf": true
+    },
+    {
+      "d": "12-09",
+      "m": 12,
+      "t": "《I Will Always Save You》Q23 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-21",
+      "m": 12,
+      "t": "《I Will Always Save You》Q24 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-22",
+      "m": 12,
+      "t": "《I Will Always Save You》Q25 拍戏",
+      "x": "",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-23",
+      "m": 12,
+      "t": "《I Will Always Save You》Q26 拍戏",
+      "x": "剧照来源 @AlwaysSaveYouTH",
+      "cat": "duo",
+      "shoot": true
+    },
+    {
+      "d": "12-24",
+      "m": 12,
+      "t": "《I Will Always Save You》Q27 拍戏",
+      "x": "Jimmy/Sea 官方粉丝站今日餐食应援，Sea 站称今天出外景拍摄",
+      "cat": "duo",
+      "shoot": true,
+      "link": "https://x.com/JimmyyjpHome/status/2135952355195855114",
+      "linkLabel": "Jimmy 官方粉丝站原帖"
+    },
+    {
+      "d": "01-10",
+      "m": 1,
+      "y": 2027,
+      "t": "MAMI",
+      "x": "泰时 15:00–17:00（北京 16:00–18:00）· 地点待公布 · 参加方式：12/9–12/23 购买 MAMI Criollo Blocko Set（1,580 泰铢）抽选，Top Spender 前 20 + Lucky Fan 10 名 · 12/28 泰时 18:00 公布名单",
+      "cat": "jim",
+      "link": "https://www.instagram.com/p/Dgt4qVDiG3G/",
+      "linkLabel": "@mamicosofficial 官方帖"
+    },
+    {
+      "d": "01-16",
+      "m": 1,
+      "y": 2027,
+      "t": "香港见面会",
+      "x": "香港 AXA Dreamland, GO Park · 周六 17:00 · 一家三口 · 票价 HK$788–2,288 · 12/18 开售",
+      "cat": "duo",
+      "trio": true,
+      "link": "https://www.instagram.com/p/Dg7S9hHlPmN/",
+      "linkLabel": "GMMTV 官方帖"
+    }
+  ],
+  "qList": [
+    [
+      "Q1",
+      "9/16"
+    ],
+    [
+      "Q2",
+      "9/30"
+    ],
+    [
+      "Q3",
+      "10/2"
+    ],
+    [
+      "Q4",
+      "10/5"
+    ],
+    [
+      "Q5",
+      "10/7"
+    ],
+    [
+      "Q6",
+      "10/12"
+    ],
+    [
+      "Q7",
+      "10/14"
+    ],
+    [
+      "Q8",
+      "10/19"
+    ],
+    [
+      "Q9",
+      "10/20"
+    ],
+    [
+      "Q10",
+      "11/2"
+    ],
+    [
+      "Q11",
+      "11/4"
+    ],
+    [
+      "Q12",
+      "11/10"
+    ],
+    [
+      "Q13",
+      "11/16"
+    ],
+    [
+      "Q14",
+      "11/17–18"
+    ],
+    [
+      "Q15",
+      "11/23"
+    ],
+    [
+      "Q16",
+      "11/24"
+    ],
+    [
+      "Q17",
+      "11/25"
+    ],
+    [
+      "Q18",
+      "11/30"
+    ],
+    [
+      "Q19",
+      "12/1"
+    ],
+    [
+      "Q20",
+      "12/4"
+    ],
+    [
+      "Q21",
+      "12/7"
+    ],
+    [
+      "Q22",
+      "12/8",
+      true
+    ],
+    [
+      "Q23",
+      "12/9"
+    ],
+    [
+      "Q24",
+      "12/21"
+    ],
+    [
+      "Q25",
+      "12/22"
+    ],
+    [
+      "Q26",
+      "12/23"
+    ],
+    [
+      "Q27",
+      "12/24"
+    ]
+  ],
+  "eventTags": [
+    {
+      "date": "2026-01-12",
+      "title": "Y Universe Awards 2025",
+      "match": "Y Universe Awards",
+      "tags": [
+        "#YUniverseAwards2025"
+      ]
+    },
+    {
+      "date": "2026-01-13",
+      "title": "DREAMSCAPE 写真书发售",
+      "match": "DREAMSCAPE 写真书发售",
+      "tags": [
+        "#DREAMSCAPExJimmySea"
+      ]
+    },
+    {
+      "date": "2026-01-16",
+      "title": "GPO Pharmaceutical Summit 2026",
+      "match": "GPO Pharmaceutical Summit",
+      "tags": [
+        "#GPOPharmaceuticalSummit2026"
+      ]
+    },
+    {
+      "date": "2026-01-18",
+      "title": "Jimmy 毕业典礼",
+      "match": "Jimmy 毕业典礼",
+      "tags": [
+        "#JimmyGraduationDay"
+      ]
+    },
+    {
+      "date": "2026-01-21",
+      "title": "DREAMSCAPE 写真书签售会",
+      "match": "DREAMSCAPE 写真书签售会",
+      "tags": [
+        "#DREAMSCAPExJimmySea"
+      ]
+    },
+    {
+      "date": "2026-01-28",
+      "title": "NU FORMULA Grand Opening with Jimmy",
+      "match": "NU FORMULA Grand Opening",
+      "tags": [
+        "#EverydayStrongSkinWithJimmy"
+      ]
+    },
+    {
+      "date": "2026-02-01",
+      "title": "Ralph Lauren × 澳网决赛",
+      "match": "Ralph Lauren",
+      "tags": [
+        "#AO2026xJimmy",
+        "#JimmyxRalphLauren"
+      ]
+    },
+    {
+      "date": "2026-02-08",
+      "title": "Mascot Games",
+      "match": "Mascot Games",
+      "tags": [
+        "#MASCOTGAMES2026",
+        "#JapanExpoThailand2026"
+      ]
+    },
+    {
+      "date": "2026-02-09",
+      "title": "SF Friends 放映《HUMAN RESOURCE》",
+      "match": "HUMAN RESOURCE",
+      "tags": [
+        "#SFxJimmySeaAvocean"
+      ]
+    },
+    {
+      "date": "2026-02-10",
+      "title": "Bestie Tasty by AJINOMOTO 第3季",
+      "match": "Bestie Tasty",
+      "tags": [
+        "#BestieTastybyAJINOMOTOss3"
+      ]
+    },
+    {
+      "date": "2026-02-13",
+      "match": "Maybelline Love at First Glaze",
+      "tags": [
+        "#SeaxMaybelline"
+      ],
+      "title": "Maybelline Love at First Glaze"
+    },
+    {
+      "date": "2026-02-14",
+      "title": "Sea You My Valentine",
+      "match": "Sea You My Valentine",
+      "tags": [
+        "#SeayoumyValentinexRisebynur"
+      ]
+    },
+    {
+      "date": "2026-02-16",
+      "title": "新春 Joy Luck Love",
+      "match": "Joy Luck Love",
+      "tags": [
+        "#JimmySeaXTheMallLifestoreCNY2026"
+      ]
+    },
+    {
+      "date": "2026-02-22",
+      "title": "Avocean 生日",
+      "match": "Avocean 生日",
+      "tags": [
+        "#2ndAvoceanGrowUp"
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "title": "GO HAIR Double Shine Day with Jimmy",
+      "match": "GO HAIR",
+      "tags": [
+        "#GOHAIRXJIMMY"
+      ]
+    },
+    {
+      "date": "2026-02-27",
+      "title": "L'Oréal Paris Glycolic Universe",
+      "match": "Glycolic Universe",
+      "tags": [
+        "#LOrealGlycolicBrightxSea"
+      ]
+    },
+    {
+      "date": "2026-03-06",
+      "title": "THE MALL SUMMER-CATION 开幕巡游",
+      "match": "SUMMER-CATION 开幕",
+      "tags": [
+        "#Summercation2026",
+        "#THEMALLSUMMER2026xAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-03-07",
+      "title": "THE MALL SUMMER-CATION 吉祥物巡游",
+      "match": "SUMMER-CATION 吉祥物",
+      "tags": [
+        "#Summercation2026",
+        "#THEMALLSUMMER2026xAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-03-14",
+      "title": "La Roche-Posay 网球会",
+      "match": "La Roche-Posay 网球会",
+      "tags": [
+        "#TennisclubwithJIMMYSEA"
+      ]
+    },
+    {
+      "date": "2026-03-15",
+      "title": "THE MALL SUMMER",
+      "match": "THE MALL SUMMER",
+      "tags": [
+        "#THEMALLSUMMER2026xJIMMYSEA"
+      ]
+    },
+    {
+      "date": "2026-03-17",
+      "title": "CentralwOrld The Summer Club",
+      "match": "CentralwOrld",
+      "tags": [
+        "#CTWSummerXJimmySea"
+      ]
+    },
+    {
+      "date": "2026-03-19",
+      "title": "LOL Fan Fest 2026 Press Tour",
+      "match": "LOL Fan Fest 2026 Press Tour",
+      "tags": [
+        "#LOLFanFest2026LIVED4"
+      ]
+    },
+    {
+      "date": "2026-03-21",
+      "match": "FANDAY 30 IN TOKYO",
+      "tags": [
+        "#JSFANDAY30XTOKYO"
+      ],
+      "title": "GMMTV FANDAY 30 · 东京"
+    },
+    {
+      "date": "2026-03-21",
+      "title": "THE MALL SUMMER-CATION 吉祥物巡游",
+      "match": "SUMMER-CATION 吉祥物",
+      "tags": [
+        "#Summercation2026",
+        "#THEMALLSUMMER2026xAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-03-26",
+      "title": "GMMTV FANIVAL 2026 FUNDAY",
+      "match": "GMMTV FANIVAL 2026 FUNDAY1",
+      "tags": [
+        "#GMMTVFANIVAL2026"
+      ]
+    },
+    {
+      "date": "2026-03-28",
+      "title": "THE MALL SUMMER 第二场",
+      "match": "THE MALL SUMMER 第二场",
+      "tags": [
+        "#THEMALLSUMMER2026xJIMMYSEA"
+      ]
+    },
+    {
+      "date": "2026-03-29",
+      "title": "REMY Crafty Workshop with JIMMY",
+      "match": "REMY",
+      "tags": [
+        "#REMYxJIMMY"
+      ]
+    },
+    {
+      "date": "2026-03-29",
+      "title": "GMMTV FANIVAL 2026 FUNDAY2",
+      "match": "FUNDAY2",
+      "tags": [
+        "#GMMTVFANIVAL2026"
+      ]
+    },
+    {
+      "date": "2026-03-31",
+      "title": "GMMTV FANIVAL 2026 FUNDAY3",
+      "match": "FUNDAY3",
+      "tags": [
+        "#GMMTVFANIVAL2026"
+      ]
+    },
+    {
+      "date": "2026-04-02",
+      "title": "MOO Bangkok",
+      "match": "MOO Bangkok",
+      "tags": [
+        "#MOOBangkok"
+      ]
+    },
+    {
+      "date": "2026-04-03",
+      "title": "GMMTV FANIVAL 2026 FUNDAY4",
+      "match": "FUNDAY4",
+      "tags": [
+        "#GMMTVFANIVAL2026"
+      ]
+    },
+    {
+      "date": "2026-04-04",
+      "title": "Force-Book Funtopia Fancon（Day 2）",
+      "match": "Funtopia",
+      "tags": [
+        "#ForceBookFancon"
+      ]
+    },
+    {
+      "date": "2026-04-05",
+      "title": "GMMTV FANIVAL 2026",
+      "match": "GMMTV FANIVAL 2026",
+      "tags": [
+        "#GMMTVFANIVAL2026xJimmySea"
+      ]
+    },
+    {
+      "date": "2026-04-09",
+      "title": "King Power 宋干节巡游 / 见面会",
+      "match": "King Power",
+      "tags": [
+        "#KingPowerSongkran2026xJSAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-04-11",
+      "match": "广州见面会",
+      "tags": [
+        "#JimmyFMinGuangzhou"
+      ],
+      "title": "广州见面会 · Jimmy"
+    },
+    {
+      "date": "2026-04-12",
+      "match": "广州见面会",
+      "tags": [
+        "#SeaFMinGuangzhou"
+      ],
+      "title": "广州见面会 · Sea"
+    },
+    {
+      "date": "2026-04-14",
+      "title": "GMMTV Summer Funival",
+      "match": "Summer Funival",
+      "tags": [
+        "#FashionislandxAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-04-18",
+      "title": "Garnier Top Spenders 旅行",
+      "match": "Garnier Top Spenders",
+      "tags": [
+        "#MicellarHybridTripxJimmySeaD1"
+      ]
+    },
+    {
+      "date": "2026-04-19",
+      "title": "FWD Music Live Fest 5",
+      "match": "FWD Music Live Fest",
+      "tags": [
+        "#FWDMLF5xAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-04-24",
+      "match": "Back With You",
+      "tags": [
+        "#JimmySeaBackWithYouinTaipei"
+      ],
+      "title": "“Back With You” Fan Meeting · 台北"
+    },
+    {
+      "date": "2026-04-26",
+      "title": "The Ultimate Starry Spotlight",
+      "match": "Ultimate Starry",
+      "tags": [
+        "#UltimateStarrySEA27th"
+      ]
+    },
+    {
+      "date": "2026-05-01",
+      "title": "SFxCOKE《穿普拉达的女王 2》放映",
+      "match": "SFxCOKE",
+      "tags": [
+        "#SFxJimmySea"
+      ]
+    },
+    {
+      "date": "2026-05-06",
+      "title": "Thailand Golf & Dive Expo + Outdoor Fest 2026（TGDO）新闻发布会",
+      "match": "TGDO",
+      "tags": [
+        "#AVOCEANxTGDO2026"
+      ]
+    },
+    {
+      "date": "2026-05-07",
+      "title": "Friendly Me 直播",
+      "match": "Friendly Me 直播",
+      "tags": [
+        "#FriendlymeLivexSEA"
+      ]
+    },
+    {
+      "date": "2026-05-16",
+      "title": "HUAWEI FANFIT DAY（WATCH FIT 5）",
+      "match": "HUAWEI FANFIT",
+      "tags": [
+        "#ReadyToFitWithJimmySea",
+        "#HUAWEIWATCHFIT5xJimmySea"
+      ]
+    },
+    {
+      "date": "2026-05-20",
+      "title": "LOL FAN FEST 2026: HEART RACE LIVE",
+      "match": "HEART RACE LIVE",
+      "tags": [
+        "#LOLFanFest2026LIVE"
+      ]
+    },
+    {
+      "date": "2026-05-22",
+      "match": "LOL Fan Fest 2026（",
+      "tags": [
+        "#LOLFanFest2026",
+        "#LOLFanFest2026D1",
+        "#LOLFanFest2026D3"
+      ],
+      "title": "LOL Fan Fest 2026"
+    },
+    {
+      "date": "2026-05-28",
+      "title": "Kiss Me Heroine Make 睫毛膏活动",
+      "match": "Kiss Me",
+      "tags": [
+        "#KissmeXJimmy"
+      ]
+    },
+    {
+      "date": "2026-05-30",
+      "title": "《Ticket To Heaven》播出",
+      "match": "Ticket To Heaven",
+      "tags": [
+        "#TicketToHeavenEP1"
+      ]
+    },
+    {
+      "date": "2026-05-31",
+      "title": "SHEEP x Polcasan: Doodle the Confidence",
+      "match": "SHEEP x Polcasan",
+      "tags": [
+        "#DoodleTheConfidence",
+        "#SHEEPxPOLCASAN"
+      ]
+    },
+    {
+      "date": "2026-06-01",
+      "title": "Shopee Live 6.1 直播",
+      "match": "Shopee Live",
+      "tags": [
+        "#ShopeeLivexBabiiAvocean"
+      ]
+    },
+    {
+      "date": "2026-06-06",
+      "match": "Friendly Me Beauty Black Carpet",
+      "tags": [
+        "#FriendlyMexSeatawinan"
+      ],
+      "title": "Friendly Me Beauty Black Carpet"
+    },
+    {
+      "date": "2026-06-06",
+      "title": "City of Pets Fun Fair",
+      "match": "City of Pets",
+      "tags": [
+        "#NekkoxJimmyAvocean"
+      ]
+    },
+    {
+      "date": "2026-06-13",
+      "title": "The M.O.V.E. by Honda: Happy Paw Month",
+      "match": "Honda",
+      "tags": [
+        "#TheMOVEbyHondaxAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-06-16",
+      "title": "GMMTV Outing 2026",
+      "match": "GMMTV Outing",
+      "tags": [
+        "#GMMTVOuting2026"
+      ]
+    },
+    {
+      "date": "2026-06-21",
+      "match": "DREAMSCAPE Fancon 新加坡",
+      "tags": [
+        "#JimmySeaDreamScapeInSG"
+      ],
+      "title": "DREAMSCAPE Fancon 新加坡"
+    },
+    {
+      "date": "2026-06-23",
+      "title": "SF Friends 放映《Toy Story 5》",
+      "match": "Toy Story 5",
+      "tags": [
+        "#SFxJimmySeaAvocean"
+      ]
+    },
+    {
+      "date": "2026-07-02",
+      "title": "The World in One Bite",
+      "match": "World in One Bite",
+      "tags": [
+        "#TheWorldinOneBite2026xJimmySea"
+      ]
+    },
+    {
+      "date": "2026-07-06",
+      "title": "Sunsilk Bouncy Big Hair x JimmySea",
+      "match": "Sunsilk",
+      "tags": [
+        "#SunsilkxJimmySea"
+      ]
+    },
+    {
+      "date": "2026-07-09",
+      "title": "TCEX 2026",
+      "match": "TCEX 2026",
+      "tags": [
+        "#SiamParagonxTCEX2026xGMMTV"
+      ]
+    },
+    {
+      "date": "2026-07-11",
+      "title": "TCEX 2026（Thailand Character & Content Expo）",
+      "match": "TCEX 2026",
+      "tags": [
+        "#SiamParagonxTCEX2026xGMMTV"
+      ]
+    },
+    {
+      "date": "2026-07-12",
+      "title": "TCEX 2026（Thailand Character & Content Expo）",
+      "match": "TCEX 2026",
+      "tags": [
+        "#SiamParagonxTCEX2026xGMMTV"
+      ]
+    },
+    {
+      "date": "2026-07-17",
+      "match": "DREAMSCAPE Fancon 中国香港",
+      "tags": [
+        "#JimmySeaDreamScapeInHKD2"
+      ],
+      "title": "DREAMSCAPE Fancon · 中国香港 Day 2"
+    },
+    {
+      "date": "2026-07-24",
+      "title": "MOANA · SF Friends 放映",
+      "match": "MOANA",
+      "tags": [
+        "#SFxSkySeaSatang"
+      ]
+    },
+    {
+      "date": "2026-07-30",
+      "title": "《STAY AWAKE》EP.3",
+      "match": "STAY AWAKE》EP.3",
+      "tags": [
+        "#STAYAWAKEEP3"
+      ]
+    },
+    {
+      "date": "2026-08-03",
+      "title": "Happy Family 官方 MV 发布",
+      "match": "Happy Family 官方 MV",
+      "tags": [
+        "#HappyFamilyMV"
+      ]
+    },
+    {
+      "date": "2026-08-08",
+      "match": "GMMTV FANFEST 中国澳门",
+      "tags": [
+        "#GMMTVFanFestinMacau2026"
+      ],
+      "title": "GMMTV FANFEST · 中国澳门"
+    },
+    {
+      "date": "2026-08-15",
+      "title": "Character Fest Thailand 第2届 POP STAR PARTY",
+      "match": "Character Fest Thailand",
+      "tags": [
+        "#CharacterFestThailand2xGMMTV"
+      ]
+    },
+    {
+      "date": "2026-08-17",
+      "title": "Character Fest Thailand 第2届 POP STAR PARTY",
+      "match": "Character Fest Thailand",
+      "tags": [
+        "#CharacterFestThailand2xGMMTV"
+      ]
+    },
+    {
+      "date": "2026-08-20",
+      "title": "T-POP STAGE: Happy Family",
+      "match": "T-POP STAGE",
+      "tags": [
+        "#TpopStagepresentedbyPEPSIweek33"
+      ]
+    },
+    {
+      "date": "2026-08-24",
+      "title": "GEMM HOUSE PRESS OPEN HOUSE",
+      "match": "GEMM HOUSE",
+      "tags": [
+        "#GEMMHOUSEopenhouse"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Blackmores FiZZZERS 发布会",
+      "match": "Blackmores",
+      "tags": [
+        "#BlackmoresFizzersxJimmySeaNamtan"
+      ]
+    },
+    {
+      "date": "2026-09-04",
+      "title": "Praew Awards 2026",
+      "match": "Praew Awards",
+      "tags": [
+        "#PraewAwards2026"
+      ]
+    },
+    {
+      "date": "2026-09-05",
+      "match": "Fan Meeting in Vietnam",
+      "tags": [
+        "#JimmySeaFMinVietnam"
+      ],
+      "title": "“Written in the Stars” Fan Meeting · 越南"
+    },
+    {
+      "date": "2026-09-06",
+      "title": "NEKKO Pick a Cat Card",
+      "match": "NEKKO",
+      "tags": [
+        "#NekkoxJimmySeaAvocean"
+      ]
+    },
+    {
+      "date": "2026-09-11",
+      "title": "Calvin Klein Collection 2027 春夏大秀",
+      "match": "Calvin Klein Collection",
+      "tags": [
+        "#calvinkleinxsea"
+      ]
+    },
+    {
+      "date": "2026-09-19",
+      "title": "GMMTV FANDAY 33 大阪",
+      "match": "FANDAY 33",
+      "tags": [
+        "#JimmySeaXFanday33inOSAKA"
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "title": "华为 WATCH GT 7 发布会",
+      "match": "WATCH GT 7",
+      "tags": [
+        "#HUAWEIWATCHGT7xJimmySea"
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "title": "Local Character Carnival in Gunma 2026 第1天",
+      "match": "Gunma",
+      "tags": [
+        "#ご当地キャラカーニバル"
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "title": "Local Character Carnival in Gunma 2026 第2天",
+      "match": "Gunma",
+      "tags": [
+        "#ご当地キャラカーニバル"
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "title": "ARM SHARE EP.214 出演",
+      "match": "ARM SHARE EP.214",
+      "tags": [
+        "#ARMSHAREEP214"
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "title": "7-Eleven Thailand 直播",
+      "match": "7-Eleven Thailand",
+      "tags": [
+        "#DNAxJimmySeawithAllOnline"
+      ]
+    },
+    {
+      "date": "2026-10-01",
+      "title": "GMMTV Fanival 2026 Happy Family 出场",
+      "match": "Fanival 2026 Happy Family",
+      "tags": [
+        "#GMMTVFANIVAL2026HappyFamily"
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "title": "IT'S SKIN x Sea",
+      "match": "IT'S SKIN",
+      "tags": [
+        "#ITSSKINxSeaCafe"
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "title": "GMMTV FANIVAL 2026 Happy Family 签售会",
+      "match": "Happy Family 签售会",
+      "tags": [
+        "#GMMTVFANIVAL2026HappyFamilyxJS"
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "title": "《I Will Always Save You》小说发售会",
+      "match": "小说发售会",
+      "tags": [
+        "#IWillAlwaysSaveYou"
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "title": "GMMTV Fanival 2026 Happy Family 出场",
+      "match": "Happy Family 出场",
+      "tags": [
+        "#GMMTVFANIVAL2026HappyFamily"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "title": "GMMTV Fanival 2026 Happy Family 出场",
+      "match": "Happy Family 出场",
+      "tags": [
+        "#GMMTVFANIVAL2026HappyFamily"
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "title": "GMMTV Fanival 2026 Happy Family 出场",
+      "match": "Happy Family 出场",
+      "tags": [
+        "#GMMTVFANIVAL2026HappyFamily"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "title": "GMMTV Fanival 2026 Happy Family 出场",
+      "match": "Happy Family 出场",
+      "tags": [
+        "#GMMTVFANIVAL2026HappyFamily"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "match": "CIBIO'2 新唇部产品代言人官宣",
+      "tags": [
+        "#CIBIO2xJIMMY"
+      ],
+      "title": "CIBIO'2 代言人官宣"
+    },
+    {
+      "date": "2026-10-18",
+      "title": "Infinity Medical Clinic · 清迈",
+      "match": "Infinity Medical Clinic",
+      "tags": [
+        "#InfinityMedicalClinicxSea"
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "title": "HOWE 14th Awards Anniversary",
+      "match": "HOWE",
+      "tags": [
+        "#HOWEAWARDS2026"
+      ]
+    },
+    {
+      "date": "2026-10-25",
+      "match": "FANDAY 38",
+      "tags": [
+        "#JIMMYSEAxFANDAY38SANANTONIO",
+        "#GMMTVFANDAY38USA"
+      ],
+      "title": "GMMTV FANDAY 38 · 圣安东尼奥"
+    },
+    {
+      "date": "2026-10-28",
+      "match": "Fanmeeting in Mexico",
+      "tags": [
+        "#JSWITHAVOCEANINMEXICO"
+      ],
+      "title": "JimmySea & Avocean Fanmeeting · 墨西哥"
+    },
+    {
+      "date": "2026-11-03",
+      "title": "GMMTVNEXT: GENERATION HAPPY",
+      "match": "GMMTVNEXT",
+      "tags": [
+        "#GMMTVNEXT"
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "title": "Thailand Anker Day × Sea",
+      "match": "Anker Day",
+      "tags": [
+        "#AnkerxSeaTawinan"
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "match": "马来西亚 Pop Up 店活动",
+      "tags": [
+        "#GMMTVPOPUPSTOREINMALAYSIA"
+      ],
+      "title": "马来西亚 Pop Up 店活动"
+    },
+    {
+      "date": "2026-11-11",
+      "match": "MOON SERUM MOMENT",
+      "tags": [
+        "#LOrealGlycolicBrightxSea"
+      ],
+      "title": "MOON SERUM MOMENT WITH SEA & AVOCEAN（欧莱雅）"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "CIBIO'2 Sweet Glow Sweet Kiss",
+      "match": "Sweet Glow",
+      "tags": [
+        "#SweetGlowSweetKissWithJimmy",
+        "#CIBIO2xJIMMY"
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "title": "House of TEA+",
+      "match": "House of TEA+",
+      "tags": [
+        "#TeaplusxAvocean"
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "match": "Dnee Thailand",
+      "tags": [
+        "#DneexJimmySeaAvocean"
+      ],
+      "title": "Dnee Thailand x JimmySea Avocean"
+    },
+    {
+      "date": "2026-11-18",
+      "title": "Adman Awards & Symposium 2026",
+      "match": "Adman",
+      "tags": [
+        "#Adman2026"
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "title": "NU FORMULA 直播",
+      "match": "NU FORMULA 直播",
+      "tags": [
+        "#KonvyxNuformulaWithJIMMY"
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "title": "Maybelline Tanghulu Live Festival",
+      "match": "Maybelline Tanghulu",
+      "tags": [
+        "#SeaxMaybelline"
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "match": "Fanmeeting in Korea",
+      "tags": [
+        "#JimmySeaFminSeoul"
+      ],
+      "title": "JimmySea Fanmeeting · 首尔"
+    },
+    {
+      "date": "2026-11-26",
+      "title": "oneD Exclusive LIVE",
+      "match": "oneD Exclusive LIVE",
+      "tags": [
+        "#OneDxJimmySeaAvocean"
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "title": "TOSHIBA OriginTech",
+      "match": "TOSHIBA OriginTech",
+      "tags": [
+        "#ToshibaxJimmy"
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "title": "GMMTV STARLYMPIC 2026",
+      "match": "STARLYMPIC",
+      "tags": [
+        "#GMMTVStarlympics2026"
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "title": "BSC Unfilter 直播",
+      "match": "BSC Unfilter",
+      "tags": [
+        "#BSCUNFILTERxAVOCEAN"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "match": "SmartHeart 直播",
+      "tags": [
+        "#SmartHeartGoldCatLivexJimmyLunar"
+      ],
+      "title": "SmartHeart 直播"
+    },
+    {
+      "date": "2026-12-04",
+      "match": "NESCAFÉ 直播",
+      "tags": [
+        "#NESCAFEDripcoffeeXJimmySea"
+      ],
+      "title": "NESCAFÉ 直播"
+    },
+    {
+      "date": "2026-12-05",
+      "match": "NU FORMULA Bounce with Jimmy",
+      "tags": [
+        "#NUFORMULABounceWithJimmy"
+      ],
+      "title": "NU FORMULA Bounce with Jimmy"
+    },
+    {
+      "date": "2026-12-06",
+      "match": "MEDIHEAL",
+      "tags": [
+        "#MEDIHEALxJimmySeaAvocean"
+      ],
+      "title": "MEDIHEAL Pink Holiday"
+    },
+    {
+      "date": "2026-12-07",
+      "match": "THE MALL LIFESTORE POP CUTIES",
+      "tags": [
+        "#TheMallNgamwongwanXAVOCEAN"
+      ],
+      "title": "THE MALL LIFESTORE POP CUTIES · Ngamwongwan"
+    },
+    {
+      "date": "2026-12-09",
+      "match": "SEA LIFE",
+      "tags": [
+        "#SEALIFEParagonxAVOCEAN"
+      ],
+      "title": "SEA LIFE Bangkok「Ocean of Wonders」"
+    },
+    {
+      "date": "2026-12-11",
+      "match": "快闪店 · 大阪",
+      "tags": [
+        "#GMMTVPOPUPSTOREINOSAKA2026"
+      ],
+      "title": "GMMTV 快闪店 · 大阪"
+    },
+    {
+      "date": "2026-12-12",
+      "match": "Madrid Fan Meeting",
+      "tags": [
+        "#jimmyseafminmadrid"
+      ],
+      "title": "White Christmas 2026 · 马德里见面会"
+    },
+    {
+      "date": "2026-12-12",
+      "match": "CHARACTER EXPO IN RINKU",
+      "tags": [
+        "#CharacterExpoinRinku2026"
+      ],
+      "title": "CHARACTER EXPO IN RINKU 2026"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "CHARACTER EXPO IN RINKU 2026",
+      "match": "CHARACTER EXPO",
+      "tags": [
+        "#CharacterExpoinRinku2026"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Teach Me",
+      "tags": [
+        "#TeachMeMV",
+        "#IWillAlwaysSaveYou"
+      ],
+      "title": "สอนรัก (Teach Me) OST MV"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "Merry Christmas",
+      "tags": [
+        "#SayMerryXmasHNYmv"
+      ],
+      "title": "Say ‘Merry Christmas & Happy New Year’ MV"
+    },
+    {
+      "date": "2026-12-17",
+      "match": "HUAWEI Pura X Max",
+      "tags": [
+        "#HUAWEIPuraXMax"
+      ],
+      "title": "HUAWEI Pura X Max 双人推广"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "CHASIN' RABBITS",
+      "tags": [
+        "#CHASINRABBITSxSeaTawinan"
+      ],
+      "title": "CHASIN' RABBITS Presenter 官宣"
+    },
+    {
+      "date": "2026-12-18",
+      "match": "Based on 2 Stories EP.16",
+      "tags": [
+        "#Basedon2StoriesEP16"
+      ],
+      "title": "Based on 2 Stories EP.16"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "首映活动",
+      "tags": [
+        "#IWillAlwaysSaveYouEP1",
+        "#IWillAlwaysSaveYou"
+      ],
+      "title": "《小保护》首映 Save the First Date"
+    },
+    {
+      "date": "2026-12-19",
+      "match": "EP1 播出",
+      "tags": [
+        "#IWillAlwaysSaveYouEP1"
+      ],
+      "title": "《小保护》EP1 播出"
+    },
+    {
+      "date": "2026-12-20",
+      "match": "Infinity Medical Clinic · 普吉",
+      "tags": [
+        "#InfinityMedicalClinicxSeaTawinan"
+      ],
+      "title": "Infinity Medical Clinic · 普吉"
+    },
+    {
+      "date": "2026-12-22",
+      "match": "SÚNDALO",
+      "tags": [
+        "#SEAxSUNDALO"
+      ],
+      "title": "SÚNDALO Presenter 官宣"
+    },
+    {
+      "date": "2026-12-22",
+      "match": "GrabFood Exclusive Live",
+      "tags": [
+        "#GFถูกกว่าชัวร์xHappyFamily"
+      ],
+      "keyword": "GRABFOOD X HAPPY FAM",
+      "title": "GrabFood Exclusive Live"
+    },
+    {
+      "date": "2026-12-24",
+      "match": "lavojoy TikTok LIVE",
+      "tags": [
+        "#lavojoyxAVOCEANJUMMO",
+        "#lavojoySantaLittleGlowGANG"
+      ],
+      "keyword": "lavojoy Little GANG AVOCEANJUMMO",
+      "title": "lavojoy TikTok LIVE · Santa's Little Glow Gang"
+    },
+    {
+      "date": "2026-12-25",
+      "match": "minor+ 直播",
+      "tags": [
+        "#MinorPlusxSea",
+        "#anelloxSea",
+        "#MinorPlusSantaSEAcret"
+      ],
+      "title": "MinorPlus × anello SANTA SEA’CRET GIFT For CHRISTMAS DAY"
+    },
+    {
+      "date": "2026-12-26",
+      "match": "EP2 直播",
+      "tags": [
+        "#IWillAlwaysSaveYouEP2"
+      ],
+      "title": "《小保护》EP2 直播 LIVE"
+    },
+    {
+      "date": "2026-12-31",
+      "match": "ROAD TO EM DISTRICT",
+      "tags": [
+        "#EMWINTERWONDERLAND2026",
+        "#Countdown2027"
+      ],
+      "title": "跨年 EmQuartier Countdown 2027"
+    }
+  ],
+  "dataVersion": "2026-12-24-q27",
+  "updatedAt": "2026-12-24T14:42:00+08:00",
+  "locale": {}
+}
