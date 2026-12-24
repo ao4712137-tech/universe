@@ -9,9 +9,11 @@
   html,body{height:100%;overflow:hidden;background:#040a18;font-family:Georgia,'Times New Roman',serif;color:#f3e9d2}
   #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
   #scene:active{cursor:grabbing}
-  header{position:fixed;top:calc(14px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;z-index:3}
-  header .sub{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#cfe3d8;opacity:.75}
-  header h1{font-size:clamp(19px,3.4vw,30px);font-weight:400;letter-spacing:.06em;margin-top:4px;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+  header{position:fixed;top:calc(18px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none;z-index:3;padding:0 18px}
+  header .sub{font-size:10.5px;font-weight:300;letter-spacing:.34em;text-transform:uppercase;color:#d9c9a3;opacity:.55}
+  header h1{font-family:'Cormorant Garamond','EB Garamond',Georgia,'Times New Roman',serif;
+    font-size:clamp(30px,2.8vw,34px);font-weight:300;letter-spacing:.015em;line-height:1.18;
+    color:#f2e3c2;margin-top:8px;text-shadow:0 1px 10px rgba(0,0,0,.55)}
   #merry{position:fixed;top:13.5%;left:0;right:0;text-align:center;font-size:clamp(26px,5.5vw,52px);font-style:italic;color:#ffe9b8;
     text-shadow:0 0 24px rgba(255,190,90,.55),0 2px 10px rgba(0,0,0,.6);opacity:0;transition:opacity 1.2s ease;pointer-events:none;z-index:3}
   #star{position:fixed;z-index:2;pointer-events:none;color:#ffd98a;font-size:34px;line-height:1;transform:translate(-50%,-50%);
@@ -60,11 +62,11 @@
      tree base 87-88% (body ~73% incl. star ~76%), base width ~85%,
      aurora band 13-32%, 5 capsule buttons 91-95%, hint 96-97%, source 98%. */
   @media (max-width:600px) and (orientation:portrait){
-   header{top:3.4%;left:0;right:0;text-align:center}
-   header .sub{font-size:10px;letter-spacing:.42em}
+   header{top:calc(16px + env(safe-area-inset-top));left:0;right:0;text-align:center;padding:0 22px}
+   header .sub{font-size:9.5px;letter-spacing:.30em}
    .onlyMobile{display:inline}.onlyDesktop{display:none}
-   header h1{font-size:5.6vw;white-space:nowrap;letter-spacing:.02em;margin-top:2%}
-   header .tagline{display:block;font-size:11px;letter-spacing:.18em;color:#cfe3d8;opacity:.8;margin-top:1.2%}
+   header h1{font-size:clamp(23px,7vw,28px);white-space:normal;letter-spacing:.01em;margin-top:8px}
+   header .tagline{display:none}
    #modeBar{display:none}
    #merry{top:88.2%;font-size:20px}
    #star{font-size:30px}
@@ -106,7 +108,7 @@
     box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.10)}
   .orn.swing{animation:swing 1.6s ease-in-out}
   @keyframes swing{0%,100%{rotate:0deg}25%{rotate:7deg}55%{rotate:-5deg}80%{rotate:2.5deg}}
-  #gift{position:fixed;left:calc(50% + 252px);bottom:12.5%;z-index:3;width:42px;height:37px;background:transparent!important;
+  #gift{position:fixed;left:0;top:0;z-index:3;width:42px;height:37px;will-change:left,top;background:transparent!important;
     border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;cursor:pointer;padding:0}
   #gift .gbody{position:absolute;left:3px;right:3px;bottom:4px;height:26px;border-radius:3px;
     background:linear-gradient(160deg,#6e1423,#4a0d18 70%);box-shadow:inset 0 1px 0 rgba(255,210,200,.18)}
@@ -139,13 +141,50 @@
   .orn.aimed img{filter:drop-shadow(0 0 10px rgba(255,217,138,.85)) brightness(1.12)}
   #handCursor.hit{width:34px;height:34px;margin:-17px;border-color:#ffe9b8;
     box-shadow:0 0 16px rgba(255,217,138,.75),inset 0 0 8px rgba(255,217,138,.5)}
-  @media (max-width:600px) and (orientation:portrait){#gift{bottom:calc(98px + env(safe-area-inset-bottom));left:auto;right:14px;width:34px;height:30px;transform:scale(.8);transform-origin:bottom right}#gestureStatus{bottom:calc(10% + 8px)}}
+  @media (max-width:600px) and (orientation:portrait){#gift{width:30px;height:27px}#gestureStatus{bottom:calc(10% + 8px)}}
+  #giftHint{position:fixed;z-index:3;pointer-events:none;color:#e8d5a8;font-size:11.5px;
+    letter-spacing:.04em;line-height:1.45;text-shadow:0 1px 8px rgba(0,0,0,.8);
+    animation:giftBreath 3.2s ease-in-out infinite}
+  @keyframes giftBreath{0%,100%{opacity:.55}50%{opacity:.95}}
+  #invite{position:fixed;inset:0;z-index:9;background:rgba(2,6,14,.72);
+    display:flex;align-items:center;justify-content:center;padding:18px}
+  #invite[hidden]{display:none}
+  #inviteCard{position:relative;width:min(760px,94vw);max-height:92dvh;
+    background:linear-gradient(165deg,rgba(16,26,34,.97),rgba(8,14,24,.97));
+    border:1px solid rgba(232,200,122,.38);border-radius:18px;
+    box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden}
+  #inviteClose{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;
+    border-radius:50%;border:1px solid rgba(232,200,122,.45);color:#f2e3c2;
+    background:rgba(6,13,18,.72);font-size:15px;line-height:1;cursor:pointer;padding:0}
+  #inviteBody{display:grid;grid-template-columns:300px 1fr;max-height:92dvh;overflow-y:auto}
+  #invitePoster{width:100%;height:100%;object-fit:cover;display:block;min-height:340px}
+  #inviteInfo{padding:30px 30px 26px;text-align:left;color:#e9e2d2;
+    font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans Thai',sans-serif;
+    font-size:15px;font-weight:400;line-height:1.65}
+  #inviteInfo .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#c9b586;opacity:.8}
+  #inviteInfo h2{font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-weight:300;
+    font-size:31px;line-height:1.2;color:#f2e3c2;margin:8px 0 4px;letter-spacing:.01em}
+  #inviteInfo .tag{color:#e8c87a;font-size:14.5px;margin-bottom:18px}
+  #inviteInfo .row{display:flex;justify-content:space-between;gap:14px;
+    padding:9px 0;border-top:1px solid rgba(232,200,122,.16)}
+  #inviteInfo .row b{font-weight:500;color:#f5edd8;white-space:nowrap}
+  #inviteInfo .row span{color:#c8cfc4;text-align:right}
+  #inviteBtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  #inviteBtns a{text-decoration:none;font-size:14.5px;border-radius:999px;padding:9px 18px}
+  #inviteBtns .primary{background:linear-gradient(160deg,#e8c87a,#c9a24f);color:#241a05;font-weight:500}
+  #inviteBtns .ghost2{border:1px solid rgba(232,200,122,.45);color:#f2e3c2}
+  @media (max-width:600px) and (orientation:portrait){
+    #invite{padding:12px}
+    #inviteBody{grid-template-columns:1fr}
+    #invitePoster{min-height:0;max-height:38dvh;object-position:top}
+    #inviteInfo{padding:20px 20px 22px;font-size:14.5px}
+    #inviteInfo h2{font-size:26px}}
 </style>
 </head>
 <body>
 <canvas id="scene"></canvas>
 <div id="star">✦</div>
-<header><div class="sub"><span class="onlyMobile">JSA Universe</span><span class="onlyDesktop">JimmySea &amp; Avocean</span></div><h1>Christmas with Our Little Family</h1><div class="tagline">JimmySea &amp; Avocean</div></header>
+<header><div class="sub">JimmySea &amp; Avocean</div><h1>Christmas with Our Little Family</h1></header>
 <div id="merry">Merry Christmas</div>
 <div id="hint"></div>
 <div id="source">Inspired by Aurora Noël · JSA Universe</div>
@@ -156,6 +195,25 @@
 <div id="playerWrap" hidden><iframe id="ytPlayer" title="Official MV" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div id="lightbox" hidden><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><a id="lbUniverse" href="https://ao4712137-tech.github.io/universe/" target="_blank" rel="noopener"></a><button class="ghost" id="lbClose">✕</button></div>
 <button id="gift" aria-label="gift"><span class="gbody"></span><span class="glid"></span><span class="grib"></span><span class="gbow"></span></button>
+<div id="giftHint"></div>
+<div id="invite" hidden><div id="inviteCard">
+  <button id="inviteClose" aria-label="close">✕</button>
+  <div id="inviteBody">
+    <img id="invitePoster" alt="I Will Always Save You EP.2">
+    <div id="inviteInfo">
+      <div class="eyebrow">I Will Always Save You · EP.2</div>
+      <h2>Join JimmySea &amp; Avocean</h2>
+      <div class="tag">#IWillAlwaysSaveYouEP2</div>
+      <div class="row"><b data-inv="live"></b><span>12/26 · 17:00 TH / 18:00 Beijing</span></div>
+      <div class="row"><b data-inv="ep"></b><span>12/26 · 20:30 TH / 21:30 Beijing · GMM25</span></div>
+      <div class="row"><b data-inv="replay"></b><span>12/26 · 21:30 TH / 22:30 Beijing · oneD</span></div>
+      <div id="inviteBtns">
+        <a class="primary" href="https://www.youtube.com/@GMMTV" target="_blank" rel="noopener" data-inv="watch"></a>
+        <a class="ghost2" href="https://www.iq.com/album/sbqfz121up?lang=en_us" target="_blank" rel="noopener">iQIYI / iQ.com</a>
+      </div>
+    </div>
+  </div>
+</div></div>
 <div id="gestureStatus" hidden></div>
 <video id="cam" playsinline muted hidden></video>
 <footer>
@@ -329,12 +387,12 @@ function resize(){
   const target=0.73;
   dist=(H/2)*F/target;
   xScale=0.85*dist*aspect/((R+0.10)*F);
-  yOff=-0.030;                                         /* centre at ~51.5% of height */
+  yOff=-0.052;                                         /* clear of title/star */
  }else{
   xScale=Math.min(1,Math.max(0.42,aspect/1.05));
   const target=0.81;                                   /* desktop unchanged */
   dist=(H/2)*F/target;
-  yOff=-0.045;
+  yOff=-0.075;
   const widthFrac=(R*xScale)*F/(dist*aspect);
   if(widthFrac>0.54)dist=(R*xScale)*F/(0.54*aspect);
  }
@@ -343,7 +401,7 @@ addEventListener('resize',()=>{resize();if(typeof applyLang==='function')applyLa
 
 let yaw=0.5,pitch=0.06,lit=0,litTarget=0,paused=false,dragging=false;
 let zoom=1,yawVel=0;const pointers=new Map();let pinchD=0;
-let mouseNDC=[9,9];let scatter=0,scatterTarget=0,galaxyMode=false,holdTimer=0,holdActive=false,downAt=null,gestureOn=false,track='a',playing=false;
+let mouseNDC=[9,9];let aimLock=false;let scatter=0,scatterTarget=0,galaxyMode=false,holdTimer=0,holdActive=false,downAt=null,gestureOn=false,track='a',playing=false;
 const qs=new URLSearchParams(location.search);
 if(qs.get('lit')==='1'){lit=1;litTarget=1;}
 if(qs.get('yaw'))yaw=parseFloat(qs.get('yaw'));
@@ -416,7 +474,7 @@ function frame(now){
  scatter+=Math.sign(scatterTarget-scatter)*Math.min(Math.abs(scatterTarget-scatter),dt/1.4);
  const eased=lit*lit*(3-2*lit);
  if(!dragging&&Math.abs(yawVel)>0.001){yaw+=yawVel*dt;yawVel*=Math.pow(0.12,dt);} /* inertia */
- if(!paused&&!dragging&&lit>0.6)yaw+=dt*0.07;   /* slow turn once lit */
+ if(!paused&&!dragging&&!aimLock&&!invitePaused&&lit>0.6)yaw+=dt*0.07;   /* slow turn once lit; frozen while aiming */
  const t=now/1000;
  /* background */
  gl.disable(gl.BLEND);gl.useProgram(bgP);
@@ -482,13 +540,16 @@ for(const [key,kind,name,y,ang,size] of ORN_DEFS){
   else openLB(ASSETS[key],name);};
  document.body.appendChild(el);
  const rr=profile(y)*0.97;
- ORNS.push({el,kind,name,x:Math.cos(ang)*rr,y:(y-0.5)*H,z:Math.sin(ang)*rr,ang,size,phase:ang*3});}
+ const ga=ang*2.35+0.7,gr=1.5+((ang*13)%10)/10*3.1; /* nebula slot when scattered */
+ ORNS.push({el,kind,name,x:Math.cos(ang)*rr,y:(y-0.5)*H,z:Math.sin(ang)*rr,ang,size,phase:ang*3,
+  gx:Math.cos(ga)*gr,gy:Math.sin(gr*1.2)*0.9+((ang*7)%10)/10*1.6-0.8,gz:Math.sin(ga)*gr*0.66});}
 function placeOrns(t){
  const portrait=aspect<0.75,base=portrait?0.78:1;
+ const sc=scatter*scatter*(3-2*scatter); /* photos expand with the nebula, stay selectable */
  for(const o of ORNS){
-  let x=o.x*xScale,z=o.z*xScale;
+  let x=(o.x+(o.gx-o.x)*sc)*(xScale+(1-xScale)*sc),z=(o.z+(o.gz-o.z)*sc)*(xScale+(1-xScale)*sc);
   const cy=Math.cos(yaw),sy=Math.sin(yaw);
-  let px=x*cy+z*sy,pz=-x*sy+z*cy,py=o.y;
+  let px=x*cy+z*sy,pz=-x*sy+z*cy,py=o.y+(o.gy-o.y)*sc;
   const cp=Math.cos(pitch),sp=Math.sin(pitch);
   const ry=py*cp-pz*sp,rz=py*sp+pz*cp,depth=dist*zoom-rz;
   const sx=((px*F/(depth*aspect))*0.5+0.5)*W,syy=(0.5-(ry*F/depth+yOff)*0.5)*Hh;
@@ -499,18 +560,78 @@ function placeOrns(t){
   o.el.style.width=w+'px';o.el.style.left=(sx-w/2)+'px';o.el.style.top=syy+'px';
   o.el.style.transform='rotate('+sway+'deg) scaleX('+(0.35+0.65*Math.abs(facing)).toFixed(3)+')';
   const front=rz>0;
-  o.el.style.opacity=scatter>0.4?0:(front?1:0.16);
+  o.el.style.opacity=front?1:Math.max(0.16,sc*0.92);
   o.el.style.filter=front?'':'brightness(.65) blur(.6px)'; /* branch occlusion on far side */
   o.el.style.zIndex=front?3:1;
-  o.el.style.pointerEvents=(front&&scatter<0.4)?'auto':'none';
-  o.visible=front&&scatter<0.4;}}
+  o.visible=front||sc>0.35; /* in GALAXY every photo rides the nebula and stays hittable */
+  o.el.style.pointerEvents=o.visible?'auto':'none';}
+ placeGift();}
+/* gift sits just outside the canopy's actual projected right edge:
+   project the widest ring (base radius R) through the same camera math,
+   then park the box 24-40px to its right, base level with the tree root. */
+function treeRightEdge(){
+ const cp=Math.cos(pitch);
+ let right=0;
+ for(let i=0;i<72;i++){
+  const a=i/72*Math.PI*2;
+  let px=Math.cos(a)*R*xScale,pz=Math.sin(a)*R*xScale;
+  const cy=Math.cos(yaw),sy=Math.sin(yaw);
+  const rx=px*cy+pz*sy,rz=(-px*sy+pz*cy)*cp;
+  const depth=dist*zoom-rz;
+  const sx=((rx*F/(depth*aspect))*0.5+0.5)*W;
+  if(sx>right)right=sx;
+ }
+ /* root (tree base centre) projected y */
+ const ry=(-H/2)*cp,rz2=(-H/2)*Math.sin(pitch),d2=dist*zoom-rz2;
+ const rootY=(0.5-(ry*F/d2+yOff)*0.5)*Hh;
+ return{right,rootY};
+}
+function placeGift(){
+ const g=$('gift'),gw=g.offsetWidth||42,gh=g.offsetHeight||37;
+ const{right,rootY}=treeRightEdge();
+ const gap=Math.max(24,Math.min(40,W*0.028));
+ let left=right+gap;
+ const maxLeft=W-gw-14;                 /* never hug the screen edge */
+ if(left>maxLeft)left=maxLeft;          /* narrow screens: clamp inside safe area */
+ const footerTop=Hh-(aspect<0.75?92:78); /* stay clear of hint + control bar */
+ let top=Math.min(rootY-gh,footerTop-gh-8);
+ top=Math.max(90,top);
+ g.style.left=left+'px';g.style.top=top+'px';
+ g.dataset.gap=Math.round(left-right);
+ const hint=$('giftHint');
+ if(W>600){ /* desktop: hint to the right of the gift */
+  hint.style.width='150px';hint.style.textAlign='left';
+  hint.style.left=Math.min(left+gw+12,W-162)+'px';
+  hint.style.top=(top+2)+'px';
+ }else{ /* mobile: hint left of gift, clear of tree centre + footer */
+  hint.style.width='118px';hint.style.textAlign='right';
+  hint.style.left=Math.max(8,left-128)+'px';
+  hint.style.top=(top-4)+'px';
+ }
+}
 let memoryIdx=0;
 $('memoryBtn').onclick=()=>{const vis=ORNS.filter(o=>o.visible&&o.kind!=='plush');
  const o=(vis.length?vis:ORNS)[memoryIdx++%(vis.length||ORNS.length)];o.el.click();};
-$('gift').onclick=()=>openLB(ASSETS['poster'],
- '🎁 《I Will Always Save You》EP.2<br>12/26 泰时 20:30 GMM25（北京 21:30）· 泰时 21:30 OneD<br>17:00 前直播 · 海外 iQIYI（地区以平台为准）<br>'+
- '<a href="https://www.youtube.com/@GMMTV" target="_blank" rel="noopener">GMMTV YouTube</a> · '+
- '<a href="https://www.iq.com/album/sbqfz121up?lang=en_us" target="_blank" rel="noopener">iQ.com</a><br>Merry Christmas，请多多支持小保护！');
+/* ---- gift invite card: EP.2 official material, pause rotation while open ---- */
+const INV_I18N={
+ zh:{hint:'给你留了一份圣诞礼物，打开看看吧！',live:'EP.2 直播',ep:'EP.2 正片',replay:'oneD 回看',watch:'GMMTV 官方观看'},
+ en:{hint:'A little Christmas gift for you. Open me!',live:'EP.2 Live',ep:'EP.2 Episode',replay:'oneD Replay',watch:'Watch on GMMTV'},
+ th:{hint:'ของขวัญคริสต์มาสเล็ก ๆ สำหรับคุณ ลองเปิดดูสิ!',live:'ไลฟ์ EP.2',ep:'EP.2 ตัวเต็ม',replay:'ดูย้อนหลัง oneD',watch:'ดูที่ GMMTV'}};
+function renderInviteText(){const t=INV_I18N[lang]||INV_I18N.zh;
+ $('giftHint').textContent=t.hint;
+ document.querySelectorAll('[data-inv]').forEach(el=>el.textContent=t[el.dataset.inv]||'');}
+let invitePaused=false;
+function openInvite(){
+ const img=$('invitePoster');
+ img.onerror=()=>{img.onerror=null;img.src=ASSETS['poster'];};
+ img.src='https://pbs.twimg.com/media/HaNOT5lbwAAyulc.jpg';
+ $('invite').hidden=false;invitePaused=true;aimLock=true;}
+function closeInvite(){$('invite').hidden=true;invitePaused=false;aimLock=false;}
+$('gift').onclick=openInvite;
+$('inviteClose').onclick=closeInvite;
+$('invite').onclick=e=>{if(e.target===$('invite'))closeInvite();};
+$('langBtn').addEventListener('click',renderInviteText);
+renderInviteText();
 /* ---- music: two official MVs via YouTube embed, click to play, never autoplay ---- */
 const TRACKS={a:'9AYVrnj8Thc',b:'Hp4Y9pJerOg'}; /* Say Merry Christmas & Happy New Year / Teach Me, GMMTV RECORDS */
 function setTrack(t){track=t;$('trackA').classList.toggle('on',t==='a');$('trackB').classList.toggle('on',t==='b');
@@ -520,9 +641,9 @@ function loadPlayer(){$('playerWrap').hidden=false;
 $('trackA').onclick=()=>setTrack('a');$('trackB').onclick=()=>setTrack('b');
 $('musicBtn').onclick=()=>{playing=!playing;applyLang();
  if(playing)loadPlayer();else{$('ytPlayer').src='';$('playerWrap').hidden=true;}};
-/* ---- optional gesture mode (奶盖版 logic): MediaPipe Hand Landmarker,
-   mirrored index-finger cursor, palm-normalized pinch with hit-test,
-   4-frame stable palm/fist. Camera feed NEVER displayed (no face). ---- */
+/* ---- optional gesture mode: MediaPipe Hand Landmarker, mirrored index
+   cursor, 700ms dwell select (no pinch), 2-frame stable palm/fist.
+   Camera feed NEVER displayed (no face). ---- */
 let camStream=null,gestureState='off',landmarker=null,legacyHands=null,camAspect=4/3;
 const handCursor=document.createElement('div');handCursor.id='handCursor';handCursor.hidden=true;
 document.body.appendChild(handCursor);
@@ -531,36 +652,53 @@ const GL={
  /* distances in camera-aspect-corrected space (x scaled by video aspect) */
  dist:(a,b,asp=4/3)=>Math.hypot((a.x-b.x)*asp,a.y-b.y),
  palmSize:(lm,asp)=>Math.max(1e-6,GL.dist(lm[0],lm[9],asp)),
- pinchNorm:(lm,asp)=>GL.dist(lm[4],lm[8],asp)/GL.palmSize(lm,asp),
  cursor:(lm,w,h)=>{ /* mirrored index tip, amplified travel on desktop */
   const gainX=w>h?1.4:1.15,gainY=w>h?1.25:1.1;
   return{x:Math.max(0,Math.min(w,w/2+((1-lm[8].x)-.5)*w*gainX)),
          y:Math.max(0,Math.min(h,h/2+(lm[8].y-.5)*h*gainY))};},
- extended:lm=>[[8,6],[12,10],[16,14],[20,18]].filter(([t,p])=>lm[t].y<lm[p].y).length,
+ /* finger extension from joint angle + wrist distance, palm-normalized:
+    tilt-invariant, no raw-y comparison. Straight finger: PIP angle ~180deg
+    and tip much farther from wrist than its MCP; curled: angle collapses. */
+ fingerExt(lm,mcp,pip,tip,asp){
+  const palm=GL.palmSize(lm,asp);
+  const v1=[(lm[mcp].x-lm[pip].x)*asp,lm[mcp].y-lm[pip].y];
+  const v2=[(lm[tip].x-lm[pip].x)*asp,lm[tip].y-lm[pip].y];
+  const cos=(v1[0]*v2[0]+v1[1]*v2[1])/
+    (Math.hypot(v1[0],v1[1])*Math.hypot(v2[0],v2[1])+1e-9);
+  const ang=Math.acos(Math.max(-1,Math.min(1,cos)))*180/Math.PI;
+  const reach=(GL.dist(lm[tip],lm[0],asp)-GL.dist(lm[mcp],lm[0],asp))/palm;
+  return ang>148&&reach>0.42;
+ },
+ fingers(lm,asp){return{
+  index:GL.fingerExt(lm,5,6,8,asp),middle:GL.fingerExt(lm,9,10,12,asp),
+  ring:GL.fingerExt(lm,13,14,16,asp),pinky:GL.fingerExt(lm,17,18,20,asp)};},
  classify(lm,asp){
-  const idx=lm[8].y<lm[6].y;
-  const others=[[12,10],[16,14],[20,18]].filter(([t,q])=>lm[t].y<lm[q].y).length;
-  if(idx&&others===0)return'point';        /* only index out: select mode */
-  const ext=GL.extended(lm);
+  const f=GL.fingers(lm,asp);
+  const others=(f.middle?1:0)+(f.ring?1:0)+(f.pinky?1:0);
+  if(f.index&&others===0)return'point';   /* only index out: select mode */
+  const ext=others+(f.index?1:0);
   if(ext>=4)return'open-palm';
   if(ext<=1)return'fist';
   return'neutral';},
- /* stateful recognizer: pinch edge + 4-frame stable palm/fist */
+ /* stateful recognizer: 2-frame stable palm/fist, no pinch logic at all */
  makeRecognizer(onEvent){
-  let pinchClosed=false,stableCls=null,stableN=0,firedCls=null;
-  return{reset(){pinchClosed=false;stableCls=null;stableN=0;firedCls=null;},
+  let stableCls=null,stableN=0,firedCls=null;
+  return{reset(){stableCls=null;stableN=0;firedCls=null;},
    feed(lm,asp){
     const cls=GL.classify(lm,asp);
-    /* palm/fist: need 4 consecutive frames, fire once per episode */
+    /* palm/fist: need 2 consecutive frames, fire once per episode */
     if(cls==='open-palm'||cls==='fist'){
      if(cls===stableCls)stableN++;else{stableCls=cls;stableN=1;}
      if(stableN>=2&&firedCls!==cls){firedCls=cls;onEvent(cls,lm);} /* 2-frame stable, debounced by episode */
     }else{stableCls=null;stableN=0;if(cls==='neutral')firedCls=null;}
     return cls;}};},
- hitOrnament(x,y,orns,tol=28){ /* 28px aim tolerance, nearest centre wins */
+ hitOrnament(x,y,orns,tol=18){ /* only the visible photo/card <img> counts,
+   never the ribbon or plush button; modest tolerance, nearest centre wins */
   let best=null,bestD=1e18;
-  for(const o of orns){if(!o.visible)continue;
-   const r=o.el.getBoundingClientRect();
+  for(const o of orns){if(!o.visible||o.kind==='plush')continue;
+   const img=o.el.querySelector('img');if(!img)continue;
+   const r=img.getBoundingClientRect();
+   if(r.width<4||r.height<4)continue;
    if(x>=r.left-tol&&x<=r.right+tol&&y>=r.top-tol&&y<=r.bottom+tol){
     const d=Math.hypot(x-(r.left+r.right)/2,y-(r.top+r.bottom)/2);
     if(d<bestD){bestD=d;best=o;}}}
@@ -573,37 +711,54 @@ const recognizer=GL.makeRecognizer((type,lm)=>{
  if(type==='open-palm'){gestureState='open-palm';setGestureStatus('🖐 张掌散开');setMode(true);}
  else if(type==='fist'){gestureState='fist';setGestureStatus('✊ 握拳聚树');setMode(false);}
 });
+let smoothC=null;
+function resetDwell(){dwellTarget=null;aimLock=false;
+ handCursor.style.background='transparent';
+ ORNS.forEach(o=>o.el.classList.remove('aimed'));}
 function onLandmarks(lm){
  if(!gestureOn)return;
- if(!lm){handCursor.hidden=true;setGestureStatus('✋ 把手放进画面');recognizer.reset();return;}
- const c=GL.cursor(lm,innerWidth,innerHeight);
- const pointing=GL.classify(lm,camAspect)==='point';
- const hit=pointing?GL.hitOrnament(c.x,c.y,ORNS):null;
- /* dwell select: hover 700ms on a photo to open; move away cancels;
-    after opening, must leave the target (or close + leave) to re-select */
+ if(!lm){handCursor.hidden=true;smoothC=null;resetDwell();
+  setGestureStatus('✋ 把手放进画面');recognizer.reset();return;}
+ const raw=GL.cursor(lm,innerWidth,innerHeight);
+ /* exponential smoothing: steady aim without laggy trailing */
+ smoothC=smoothC?{x:smoothC.x+(raw.x-smoothC.x)*0.6,
+                  y:smoothC.y+(raw.y-smoothC.y)*0.6}:raw;
+ const c=smoothC;
+ const cls=GL.classify(lm,camAspect);
+ const pointing=cls==='point';
+ const popupOpen=!lb.hidden||!$('invite').hidden;
+ let hit=(pointing&&!popupOpen)?GL.hitOrnament(c.x,c.y,ORNS):null;
+ if(!hit&&dwellTarget&&pointing&&!popupOpen){
+  const r=dwellTarget.el.querySelector('img').getBoundingClientRect();
+  if(c.x>=r.left-44&&c.x<=r.right+44&&c.y>=r.top-44&&c.y<=r.bottom+44)hit=dwellTarget;
+ } /* locked target tolerates slight drift; a different photo still resets */
+ /* dwell select: hover the same photo 700ms (gold ring) to open.
+    Switching target / losing the hand / changing pose resets instantly;
+    while aiming, auto-rotation freezes so the target cannot drift away;
+    an open popup blocks further selection until closed + target left. */
  const now=performance.now();
  if(dwellLocked&&hit!==dwellLocked)dwellLocked=null;
  if(hit&&hit!==dwellLocked){
   if(dwellTarget!==hit){dwellTarget=hit;dwellStart=now;}
+  aimLock=true;
   const prog=Math.min(1,(now-dwellStart)/700);
   handCursor.style.background='conic-gradient(rgba(255,217,138,.85) '+(prog*360)+'deg,transparent 0deg)';
-  if(prog>=1){dwellLocked=hit;dwellTarget=null;gestureState='dwell-open';
+  if(prog>=1){dwellLocked=hit;dwellTarget=null;aimLock=false;gestureState='dwell-open';
+   handCursor.style.background='transparent';
    setGestureStatus('☝ '+hit.name);hit.el.click();}
  }else{
-  dwellTarget=null;handCursor.style.background='transparent';
+  if(dwellTarget)resetDwell();
+  aimLock=pointing; /* select mode freezes rotation so targets stay put */
  }
- ORNS.forEach(o=>o.el.classList.toggle('aimed',o===hit));
+ ORNS.forEach(o=>o.el.classList.toggle('aimed',o===hit&&!!dwellTarget));
  handCursor.hidden=false;
- /* snap cursor onto aimed ornament centre */
- const sx=hit?hit.el.getBoundingClientRect().left+hit.el.getBoundingClientRect().width/2:c.x;
- const sy=hit?hit.el.getBoundingClientRect().top+hit.el.getBoundingClientRect().height/2:c.y;
- handCursor.style.left=sx+'px';handCursor.style.top=sy+'px';
+ handCursor.style.left=c.x+'px';handCursor.style.top=c.y+'px';
  handCursor.classList.toggle('hit',!!hit);
  recognizer.feed(lm,camAspect);
 }
 function stopGesture(){
  gestureOn=false;gestureState='off';setGestureStatus('');
- handCursor.hidden=true;recognizer.reset();dwellTarget=null;dwellLocked=null;
+ handCursor.hidden=true;recognizer.reset();dwellTarget=null;dwellLocked=null;smoothC=null;aimLock=false;
  ORNS.forEach(o=>o.el.classList.remove('aimed'));
  DPR=DPR_FULL;resize();
  if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
