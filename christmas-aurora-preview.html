@@ -537,8 +537,10 @@ const GL={
   return{x:Math.max(0,Math.min(w,w/2+((1-lm[8].x)-.5)*w*gainX)),
          y:Math.max(0,Math.min(h,h/2+(lm[8].y-.5)*h*gainY))};},
  extended:lm=>[[8,6],[12,10],[16,14],[20,18]].filter(([t,p])=>lm[t].y<lm[p].y).length,
- classify(lm,asp){const pn=GL.pinchNorm(lm,asp);
-  if(pn<0.55)return'pinch';                 /* pinch wins: never read as fist */
+ classify(lm,asp){
+  const idx=lm[8].y<lm[6].y;
+  const others=[[12,10],[16,14],[20,18]].filter(([t,q])=>lm[t].y<lm[q].y).length;
+  if(idx&&others===0)return'point';        /* only index out: select mode */
   const ext=GL.extended(lm);
   if(ext>=4)return'open-palm';
   if(ext<=1)return'fist';
@@ -548,10 +550,7 @@ const GL={
   let pinchClosed=false,stableCls=null,stableN=0,firedCls=null;
   return{reset(){pinchClosed=false;stableCls=null;stableN=0;firedCls=null;},
    feed(lm,asp){
-    const cls=GL.classify(lm,asp),pn=GL.pinchNorm(lm,asp);
-    /* pinch: fire once on open->closed edge, re-arm only after reopening */
-    if(!pinchClosed&&pn<0.38){pinchClosed=true;onEvent('pinch',lm);}
-    else if(pinchClosed&&pn>0.55){pinchClosed=false;}
+    const cls=GL.classify(lm,asp);
     /* palm/fist: need 4 consecutive frames, fire once per episode */
     if(cls==='open-palm'||cls==='fist'){
      if(cls===stableCls)stableN++;else{stableCls=cls;stableN=1;}
@@ -569,25 +568,30 @@ const GL={
 };
 window.__gestureLogic=GL;
 window.__gestureFeed=lm=>{gestureOn=true;onLandmarks(lm);}; /* simulated-landmark test hook */
-let lastAimed=null,lastAimAt=0;
+let dwellTarget=null,dwellStart=0,dwellLocked=null;
 const recognizer=GL.makeRecognizer((type,lm)=>{
- if(type==='pinch'){
-  const c=GL.cursor(lm,innerWidth,innerHeight);
-  /* lock the photo aimed at just before the pinch closed */
-  const hit=GL.hitOrnament(c.x,c.y,ORNS)||
-    (lastAimed&&performance.now()-lastAimAt<900?lastAimed:null);
-  gestureState='pinch';
-  if(hit){setGestureStatus('🤏 '+hit.name);hit.el.click();}
-  else setGestureStatus('🤏 未指向挂件');
- }else if(type==='open-palm'){gestureState='open-palm';setGestureStatus('🖐 张掌散开');setMode(true);}
+ if(type==='open-palm'){gestureState='open-palm';setGestureStatus('🖐 张掌散开');setMode(true);}
  else if(type==='fist'){gestureState='fist';setGestureStatus('✊ 握拳聚树');setMode(false);}
 });
 function onLandmarks(lm){
  if(!gestureOn)return;
  if(!lm){handCursor.hidden=true;setGestureStatus('✋ 把手放进画面');recognizer.reset();return;}
  const c=GL.cursor(lm,innerWidth,innerHeight);
- const hit=GL.hitOrnament(c.x,c.y,ORNS);
- if(hit&&GL.pinchNorm(lm,camAspect)>0.55){lastAimed=hit;lastAimAt=performance.now();}
+ const pointing=GL.classify(lm,camAspect)==='point';
+ const hit=pointing?GL.hitOrnament(c.x,c.y,ORNS):null;
+ /* dwell select: hover 700ms on a photo to open; move away cancels;
+    after opening, must leave the target (or close + leave) to re-select */
+ const now=performance.now();
+ if(dwellLocked&&hit!==dwellLocked)dwellLocked=null;
+ if(hit&&hit!==dwellLocked){
+  if(dwellTarget!==hit){dwellTarget=hit;dwellStart=now;}
+  const prog=Math.min(1,(now-dwellStart)/700);
+  handCursor.style.background='conic-gradient(rgba(255,217,138,.85) '+(prog*360)+'deg,transparent 0deg)';
+  if(prog>=1){dwellLocked=hit;dwellTarget=null;gestureState='dwell-open';
+   setGestureStatus('☝ '+hit.name);hit.el.click();}
+ }else{
+  dwellTarget=null;handCursor.style.background='transparent';
+ }
  ORNS.forEach(o=>o.el.classList.toggle('aimed',o===hit));
  handCursor.hidden=false;
  /* snap cursor onto aimed ornament centre */
@@ -599,7 +603,7 @@ function onLandmarks(lm){
 }
 function stopGesture(){
  gestureOn=false;gestureState='off';setGestureStatus('');
- handCursor.hidden=true;recognizer.reset();lastAimed=null;
+ handCursor.hidden=true;recognizer.reset();dwellTarget=null;dwellLocked=null;
  ORNS.forEach(o=>o.el.classList.remove('aimed'));
  DPR=DPR_FULL;resize();
  if(camStream)camStream.getTracks().forEach(t=>t.stop());camStream=null;
@@ -645,7 +649,7 @@ $('gestureBtn').onclick=async()=>{
   }
   window.__gestureMode=mode;
   gestureOn=true;gestureState='on';$('gestureBtn').textContent='手势开';
-  setGestureStatus('✋ 把手放进画面 · '+I18N[lang].privacy);
+  setGestureStatus('☝ 食指指向照片停留 · '+I18N[lang].privacy);
   (async function loop(){
    while(gestureOn){
     try{
