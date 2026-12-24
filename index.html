@@ -4299,8 +4299,9 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
 
         <div class="chart-card">
           <h3>每月工作量</h3>
-          <p class="c-note">12 月最忙（27 项），其次 11 月（22 项）、3 月（20 项）。</p>
+          <p class="c-note" id="monthSummary">12 月最忙（28 项），其次 11 月（22 项）、3 月（20 项）。</p>
           <div id="monthChart"></div>
+          <p class="c-note" id="scheduleDataStatus" aria-live="polite"></p>
         </div>
       </section>
 
@@ -5180,7 +5181,7 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
           <li class="prod-node sea-node">
             <div class="prod-card">
               <div class="prod-top"><span class="prod-date">2026-09-16 至今</span><h4>拍摄进行中</h4></div>
-              <p class="p-desc">Q 系列持续更新。截至 2026-12-24，拍到 Q27。</p>
+              <p class="p-desc" id="qDesc">Q 系列持续更新。截至 2026-12-24，拍到 Q27。</p>
               <a class="prod-jump" href="#qTrack">看 Q 进度 ↓</a>
             </div>
           </li>
@@ -5211,8 +5212,8 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
         </div>
 
         <div class="q-progress">
-          <div class="q-big">拍到 Q27</div>
-          <p class="q-sub">Q1（9/16 开拍）→ Q27（12/24）</p>
+          <div class="q-big" id="qBig">拍到 Q27</div>
+          <p class="q-sub" id="qSub">Q1（9/16 开拍）→ Q27（12/24）</p>
           <div class="q-track" id="qTrack"></div>
         </div>
       
@@ -6730,7 +6731,7 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
     }
 
     /* ================= 总览统计卡（数字从 EVENTS 计算） ================= */
-    (function(){
+    function renderStats(){
       function cnt(f){ return EVENTS.filter(function(e){ return (!e.y || e.y === 2026) && !(e.shoot && !e.counted) && !e.nocount && f(e); }).length; }
       var trio = cnt(function(e){ return !!e.trio; });
       var duoOnly = cnt(function(e){ return e.cat === "duo" && !e.trio; });
@@ -6772,23 +6773,30 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
       var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
       function syncDots(){
         ticking = false;
+        var cur = Array.prototype.slice.call(dotsWrap.querySelectorAll("button"));
         var w = track.clientWidth || 1;
-        var idx = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / w)));
-        dots.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
-        if (countEl) countEl.textContent = (idx + 1) + " / " + cards.length;
+        var idx = Math.max(0, Math.min(cur.length - 1, Math.round(track.scrollLeft / w)));
+        cur.forEach(function(d, i){ d.classList.toggle("on", i === idx); });
+        if (countEl) countEl.textContent = (idx + 1) + " / " + cur.length;
       }
-      track.addEventListener("scroll", function(){
-        if (!ticking){ ticking = true; requestAnimationFrame(syncDots); }
-      }, { passive: true });
+      track.__jsaSyncDots = syncDots;
+      if (!track.dataset.jsaStatsBound){ track.dataset.jsaStatsBound = "1";
+        track.addEventListener("scroll", function(){
+          if (!track.__jsaDotsTicking){ track.__jsaDotsTicking = true;
+            requestAnimationFrame(function(){ track.__jsaDotsTicking = false;
+              if (track.__jsaSyncDots) track.__jsaSyncDots(); }); }
+        }, { passive: true });
+        dragScroll(track);
+      }
       dots.forEach(function(d, i){
         d.addEventListener("click", function(){
           var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
         });
       });
-      dragScroll(track);
       syncDots();
-    })();
+    }
+    renderStats();
 
     /* ================= 介绍卡生日倒计时 ================= */
     (function(){
@@ -6804,7 +6812,7 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
     })();
 
     /* ================= 每月工作量图（小多图：每类一张独立迷你折线图） ================= */
-    (function(){
+    function renderMonthChart(){
       var SERIES = [
         {key:"duo", label:"🤍 双人", color:"var(--chart-duo)"},
         {key:"trio", label:"🥑🌊🐶 一家三口", color:"var(--chart-trio)"},
@@ -6864,7 +6872,8 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
       tbl += '<tr><td>当月总量</td>' + months.map(function(r){ return '<td><strong>' + r.total + '</strong></td>'; }).join("") + '</tr>';
       tbl += '</tbody></table>';
       el("monthChart").innerHTML = '<div class="mini-grid">' + minis + '</div><div class="lc-table-wrap">' + tbl + '</div>';
-    })();
+    }
+    renderMonthChart();
 
     /* ================= 商务（条目级参与人：卡标签聚合、筛选按条目匹配） ================= */
     var bizFilter = "all";
@@ -7381,8 +7390,8 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
           '<div class="ec-date"><span class="ec-dot" aria-hidden="true"></span>' + y + "-" + esc(e.d) + '</div>' +
           '<h4 class="ec-title">' + (e.air ? '<img class="air-ico" src="assets/emoji-tv.png" alt="" />' : "") + esc(e.t) + '</h4>' +
           (e.x ? '<p class="ec-detail">' + esc(e.x) + '</p>' : "") +
-          (e.link ? '<p class="ec-detail"><a href="' + e.link + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></p>' : "") +
-          (e.links ? e.links.map(function(lk){ return '<p class="ec-detail"><a href="' + lk[0] + '" target="_blank" rel="noopener">' + esc(lk[1]) + '</a></p>'; }).join("") : "") +
+          (e.link ? '<p class="ec-detail"><a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></p>' : "") +
+          (e.links ? e.links.map(function(lk){ return '<p class="ec-detail"><a href="' + esc(lk[0]) + '" target="_blank" rel="noopener">' + esc(lk[1]) + '</a></p>'; }).join("") : "") +
           '<div class="ec-tags">' + tagsFor(e) + '</div>' +
           '</div></article>';
       });
@@ -7468,8 +7477,8 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
         dh += '<div class="entry"><span class="e-date">' + e.d + '</span>' +
           '<span><span class="e-title">' + (e.air ? '<img class="air-ico" src="assets/emoji-tv.png" alt="" />' : "") + esc(e.t) + '</span>' +
           (e.x ? '<span class="e-detail">' + esc(e.x) + '</span>' : "") +
-          (e.link ? '<span class="e-detail"><a href="' + e.link + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></span>' : "") +
-          (e.links ? e.links.map(function(lk){ return '<span class="e-detail"><a href="' + lk[0] + '" target="_blank" rel="noopener">' + esc(lk[1]) + '</a></span>'; }).join("") : "") + '</span>' +
+          (e.link ? '<span class="e-detail"><a href="' + esc(e.link) + '" target="_blank" rel="noopener">' + esc(e.linkLabel || "来源链接") + '</a></span>' : "") +
+          (e.links ? e.links.map(function(lk){ return '<span class="e-detail"><a href="' + esc(lk[0]) + '" target="_blank" rel="noopener">' + esc(lk[1]) + '</a></span>'; }).join("") : "") + '</span>' +
           '<span class="e-tags">' + tagsFor(e) + '</span></div>';
       });
       el("calDayDetail").innerHTML = dh;
@@ -7865,7 +7874,7 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
     })();
 
     /* ================= Q 进度 ================= */
-    (function(){
+    function renderQTrack(){
       var monthNames = {"9":"九月","10":"十月","11":"十一月","12":"十二月"};
       var months = [], byMonth = {};
       QLIST.forEach(function(q, i){
@@ -7883,7 +7892,8 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
         return '<div class="q-month"><span class="q-month-label">' + (monthNames[m] || (m + "月")) +
           '</span><span class="q-month-items">' + items + '</span></div>';
       }).join("");
-    })();
+    }
+    renderQTrack();
 
     /* ================= 照片墙 + 大图 ================= */
     var galFilter = "all", visiblePhotos = PHOTOS.slice(), lbIndex = 0;
@@ -10132,6 +10142,7 @@ function init(){
 }
 var st=document.createElement('style');st.textContent='.lang-bar{align-self:center;display:flex;gap:2px;margin-left:8px;flex:none;padding:3px;border:1px solid var(--line);border-radius:var(--radius-chip);background:var(--surface-2)}.lang-btn{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink-2);border-radius:var(--radius-chip);padding:0 10px;min-height:28px;font:inherit;font-size:var(--fs-xs);font-weight:500;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .18s ease,color .18s ease,transform .12s ease}.lang-btn:hover{color:var(--ink)}.lang-btn:active{transform:scale(.96)}.lang-btn:focus-visible{outline:2px solid var(--violet);outline-offset:1px}.lang-btn.on{background:var(--ink);color:var(--surface);font-weight:700}.topnav-inner{max-width:1240px;overflow:visible;-webkit-mask-image:none;mask-image:none}.topnav .cat-tabs{min-width:0;overflow-x:auto;scrollbar-width:none}.topnav .cat-tabs::-webkit-scrollbar{display:none}.topnav .cat-tab{padding:0 12px;flex:none}.topnav .theme-btn{flex:none}.lang-bar{position:relative;z-index:2}@media(max-width:1180px){.topnav .theme-btn-name{display:none}.topnav .cat-tab{padding:0 9px}.topnav .brand img.brand-agnes{display:none}}@media(max-width:720px){.lang-bar{margin-left:4px}.lang-btn{padding:0 8px}.site-masthead{flex-wrap:wrap}.site-masthead .lang-bar{margin-left:auto}}@media(prefers-reduced-motion:reduce){.lang-btn{transition:none}}';
 document.head.appendChild(st);
+window.__jsaDict=DICT;window.__jsaApplyLang=apply;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
@@ -10190,6 +10201,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }).join(''); }
   window.__jsaTagChips = chips;
   window.__jsaEventTags = EVENT_TAGS;
+  window.__jsaRebuildTags = function(next){ EVENT_TAGS = next; window.__jsaEventTags = next;
+    var old = document.getElementById('tagSummary'); if(old) old.remove(); buildSummary(); };
   function buildSummary(){
     if(document.getElementById('tagSummary')) return;
     var sorted = EVENT_TAGS.slice().sort(function(a,b){ return a.date<b.date?-1:1; });
@@ -10246,6 +10259,173 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     v.addEventListener("error",function(){v.setAttribute("aria-label","视频加载失败，点击重试");},{capture:true});
   });
 })();
+</script>
+<script>
+/* JSA shared schedule data pilot (trial): see schedule-data.json */
+(function(){
+  "use strict";
+  var DEFAULT_URL = "https://script.google.com/macros/s/AKfycbyFDANCOWOZ1MRRlGaTRrDd4S0HSfK_eAkaO4KF6400DGk3b1AbWLiEWYj6rWhdrLGd/exec";
+  var LS_KEY = "jsa-schedule-v1";
+  var EVENT_KEYS = {d:1,m:1,y:1,t:1,x:1,cat:1,trio:1,dl:1,avoTag:1,shoot:1,counted:1,bday:1,both:1,links:1,link:1,linkLabel:1,mv:1,air:1,unconf:1,nocount:1,seaTag:1};
+  var CATS = {duo:1,jim:1,sea:1,avo:1,air:1};
+  var lastTry = 0, failures = 0, inflight = null;
+  function safeHref(v){ return typeof v === "string" && /^https:\/\//.test(v) && !/[\s"'<>\u0000-\u001f]/.test(v); }
+  function isStr(v){ return typeof v === "string"; }
+  function validate(data){
+    if(!data || data.schemaVersion !== 1 || !Array.isArray(data.events) || !data.events.length ||
+       !Array.isArray(data.qList) || !Array.isArray(data.eventTags)) throw new Error("schema");
+    if(data.dataVersion !== undefined && !isStr(data.dataVersion)) throw new Error("version");
+    var seen = {};
+    data.events.forEach(function(e){
+      if(!e || !isStr(e.t) || !e.t.trim() || !isStr(e.d) || !/^\d{2}-\d{2}$/.test(e.d) ||
+         Number(e.d.slice(0,2)) !== e.m || !Number.isInteger(e.m) || e.m < 1 || e.m > 12 ||
+         (e.y !== undefined && (!Number.isInteger(e.y) || e.y < 2026 || e.y > 2100)) ||
+         !CATS[e.cat] || (e.x !== undefined && !isStr(e.x))) throw new Error("event");
+      Object.keys(e).forEach(function(k){ if(!EVENT_KEYS[k]) throw new Error("event key " + k); });
+      ["trio","avoTag","shoot","counted","bday","both","mv","air","unconf","nocount","seaTag"].forEach(function(k){
+        if(e[k] !== undefined && typeof e[k] !== "boolean") throw new Error("flag " + k);
+      });
+      if(e.dl !== undefined && (!Array.isArray(e.dl) || e.dl.some(function(d){ return !Number.isInteger(d) || d < 1 || d > 31; }))) throw new Error("dl");
+      var key = (e.y || 2026) + "|" + e.d + "|" + e.t + "|" + e.cat;
+      if(seen[key]) throw new Error("duplicate " + key); seen[key] = 1;
+      if(e.link !== undefined && !safeHref(e.link)) throw new Error("link");
+      if(e.linkLabel !== undefined && !isStr(e.linkLabel)) throw new Error("linkLabel");
+      if(e.links !== undefined && (!Array.isArray(e.links) || e.links.some(function(l){
+        return !Array.isArray(l) || l.length !== 2 || !safeHref(l[0]) || !isStr(l[1]); }))) throw new Error("links");
+    });
+    var qSeen = {};
+    data.qList.forEach(function(q){
+      if(!Array.isArray(q) || !/^Q\d+$/.test(q[0]) || !isStr(q[1]) || !/^\d{1,2}\/\d{1,2}(–\d{1,2})?$/.test(q[1]) ||
+         (q[2] !== undefined && typeof q[2] !== "boolean") || qSeen[q[0]]) throw new Error("qList");
+      qSeen[q[0]] = 1;
+    });
+    data.eventTags.forEach(function(t){
+      if(!t || !/^\d{4}-\d{2}-\d{2}$/.test(t.date) || !isStr(t.title) || !isStr(t.match) ||
+         !Array.isArray(t.tags) || t.tags.some(function(tag){ return !isStr(tag) || tag.charAt(0) !== "#"; }) ||
+         (t.keyword !== undefined && !isStr(t.keyword))) throw new Error("eventTags");
+      Object.keys(t).forEach(function(k){ if(["date","title","match","tags","keyword"].indexOf(k) < 0) throw new Error("tag key " + k); });
+    });
+    if(data.locale !== undefined){
+      if(!data.locale || typeof data.locale !== "object" || Array.isArray(data.locale)) throw new Error("locale");
+      Object.keys(data.locale).forEach(function(k){
+        if(k === "__proto__" || k === "constructor" || k === "prototype") throw new Error("locale key");
+        var v = data.locale[k];
+        if(!v || typeof v !== "object" || (v.en !== undefined && !isStr(v.en)) || (v.th !== undefined && !isStr(v.th))) throw new Error("locale value");
+      });
+    }
+    return data;
+  }
+  function monthlyTotals(events){
+    var out = []; for(var m = 1; m <= 12; m++) out.push(0);
+    events.forEach(function(e){
+      if(e.unconf || e.air || e.nocount || (e.shoot && !e.counted) || (e.y && e.y !== 2026)) return;
+      out[e.m - 1]++;
+    });
+    return out;
+  }
+  function setDerived(data, source){
+    var totals = monthlyTotals(data.events);
+    var ranked = totals.map(function(n,i){ return {m:i+1,n:n}; }).sort(function(a,b){ return b.n - a.n || a.m - b.m; });
+    var note = ranked[0].m + " 月最忙（" + ranked[0].n + " 项），其次 " + ranked[1].m + " 月（" + ranked[1].n + " 项）、" + ranked[2].m + " 月（" + ranked[2].n + " 项）。";
+    var dict = window.__jsaDict;
+    if(dict){
+      dict[note] = {en: "Busiest in " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][ranked[0].m-1] + " (" + ranked[0].n + " items), then " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][ranked[1].m-1] + " (" + ranked[1].n + ") and " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][ranked[2].m-1] + " (" + ranked[2].n + ").",
+                    th: "เดือนที่งานเยอะสุดคือเดือน " + ranked[0].m + " (" + ranked[0].n + " รายการ) รองลงมาคือเดือน " + ranked[1].m + " (" + ranked[1].n + ") และเดือน " + ranked[2].m + " (" + ranked[2].n + ")"};
+    }
+    var ms = document.getElementById("monthSummary"); if(ms) ms.textContent = note;
+    if(data.qList.length){
+      var first = data.qList[0], last = data.qList[data.qList.length - 1];
+      var md = last[1].split("–")[0].split("/");
+      var iso = "2026-" + ("0" + md[0]).slice(-2) + "-" + ("0" + md[1]).slice(-2);
+      var desc = "Q 系列持续更新。截至 " + iso + "，拍到 " + last[0] + "。";
+      var big = "拍到 " + last[0];
+      var sub = first[0] + "（" + first[1] + " 开拍）→ " + last[0] + "（" + last[1] + "）";
+      if(dict){
+        dict[desc] = {en: "Q series ongoing. As of " + iso + ", filming reached " + last[0] + ".",
+                      th: "ซีรีส์ Q ยังถ่ายทำต่อเนื่อง ถึงวันที่ " + iso + " ถ่ายถึง " + last[0]};
+        dict[big] = {en: "Filming reached " + last[0], th: "ถ่ายถึง " + last[0]};
+        dict[sub] = {en: first[0] + " (" + first[1] + " first day) → " + last[0] + " (" + last[1] + ")",
+                     th: first[0] + " (" + first[1] + " วันแรก) → " + last[0] + " (" + last[1] + ")"};
+      }
+      var dEl = document.getElementById("qDesc"); if(dEl) dEl.textContent = desc;
+      var bEl = document.getElementById("qBig"); if(bEl) bEl.textContent = big;
+      var sEl = document.getElementById("qSub"); if(sEl) sEl.textContent = sub;
+    }
+    var st = document.getElementById("scheduleDataStatus");
+    var ver = data.dataVersion || data.baseline || "";
+    var upd = data.updatedAt || "";
+    var statusText = "行程数据版本 " + ver + (upd ? " · 更新 " + upd.slice(0,16).replace("T"," ") : "") + (source === "live" ? "" : " · 离线快照");
+    if(dict) dict[statusText] = {en: "Schedule data " + ver + (upd ? " · updated " + upd.slice(0,16).replace("T"," ") : "") + (source === "live" ? "" : " · offline snapshot"),
+                                  th: "ข้อมูลตารางงาน " + ver + (upd ? " · อัปเดต " + upd.slice(0,16).replace("T"," ") : "") + (source === "live" ? "" : " · ข้อมูลออฟไลน์")};
+    if(st) st.textContent = statusText;
+    window.__jsaScheduleStatus = {source: source, dataVersion: ver, updatedAt: upd,
+      events: data.events.length, qList: data.qList.length, eventTags: data.eventTags.length, monthlyTotals: totals};
+    document.documentElement.setAttribute("data-jsa-schedule-source", source);
+  }
+  function applyData(data, source){
+    validate(data);
+    var dict = window.__jsaDict;
+    if(dict && data.locale) Object.keys(data.locale).forEach(function(k){ dict[k] = data.locale[k]; });
+    var changed = JSON.stringify(window.EVENTS) !== JSON.stringify(data.events) ||
+                  JSON.stringify(window.QLIST) !== JSON.stringify(data.qList) ||
+                  JSON.stringify(window.__jsaEventTags) !== JSON.stringify(data.eventTags);
+    window.EVENTS = data.events; window.QLIST = data.qList;
+    if(window.__jsaRebuildTags) window.__jsaRebuildTags(data.eventTags);
+    if(typeof renderStats === "function") renderStats();
+    if(typeof renderMonthChart === "function") renderMonthChart();
+    if(typeof renderQTrack === "function") renderQTrack();
+    if(typeof renderTl === "function") renderTl();
+    setDerived(data, source);
+    if(window.__jsaApplyLang) window.__jsaApplyLang();
+    return changed;
+  }
+  /* Official data source is locked: no URL-parameter or page-global override.
+     To move to the Apps Script endpoint, change DEFAULT_URL above only. */
+  function dataUrl(){ return DEFAULT_URL; }
+  function fetchData(){
+    var controller = ("AbortController" in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, 8000) : null;
+    return fetch(dataUrl(), {cache: "no-store", credentials: "omit", signal: controller ? controller.signal : undefined})
+      .then(function(res){ if(!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function(data){ return validate(data); })
+      .finally(function(){ if(timer) clearTimeout(timer); });
+  }
+  function refresh(force){
+    var now = Date.now();
+    var wait = Math.min(300000, 60000 * Math.pow(2, Math.max(0, failures - 1)));
+    if(!force && lastTry && now - lastTry < (failures ? wait : 300000)) return Promise.resolve(window.__jsaScheduleStatus || null);
+    if(inflight) return inflight;
+    lastTry = now;
+    inflight = fetchData().then(function(data){
+      failures = 0;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(data)); } catch(e){}
+      applyData(data, "live");
+      return window.__jsaScheduleStatus;
+    }).catch(function(err){
+      failures++;
+      try {
+        var raw = localStorage.getItem(LS_KEY);
+        if(raw){ applyData(JSON.parse(raw), "last-known-good"); return window.__jsaScheduleStatus; }
+      } catch(e){}
+      /* inline snapshot already rendered; only derived text/status update */
+      try { setDerived({events: window.EVENTS, qList: window.QLIST, eventTags: window.__jsaEventTags || [],
+                        dataVersion: "inline-snapshot", updatedAt: ""}, "inline-snapshot"); } catch(e){}
+      if(window.__jsaApplyLang) window.__jsaApplyLang();
+      return window.__jsaScheduleStatus;
+    }).then(function(r){ inflight = null; return r; }, function(e){ inflight = null; throw e; });
+    return inflight;
+  }
+  window.__jsaScheduleRefresh = refresh;
+  window.__jsaScheduleValidate = validate;
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) refresh(false); });
+  window.addEventListener("focus", function(){ refresh(false); });
+  /* Foreground auto-refresh: poll every minute; refresh(false) throttles to
+     5 minutes (longer after failures), hidden tabs skip entirely. */
+  setInterval(function(){ if(!document.hidden) refresh(false); }, 60000);
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ refresh(true); });
+  else refresh(true);
+})();
+
 </script>
 </body>
 </html>
