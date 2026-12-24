@@ -22,6 +22,7 @@
     backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
     box-shadow:0 10px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,233,184,.08)}
   #moreMenu{display:contents}
+  #gesturePrivacy{display:none;font-size:10.5px;line-height:1.5;color:#9fb8ad;padding:2px 10px 6px;max-width:210px}
   #moreBtn{display:none}
   button{font-family:inherit;font-size:13.5px;letter-spacing:.03em;color:#f3e9d2;background:transparent;
     border:1px solid transparent;border-radius:11px;padding:8px 13px;cursor:pointer;white-space:nowrap;
@@ -80,6 +81,7 @@
      backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 12px 34px rgba(0,0,0,.5)}
    body.more-open #moreMenu{display:flex}
    #moreMenu button{text-align:left;height:40px;font-size:13px}
+   #gesturePrivacy{display:block}
    #moreMenu button::before{display:inline-block;margin:0 7px 0 2px}
    #musicBar{display:contents}
    #hint{top:auto;bottom:calc(7px + env(safe-area-inset-bottom));font-size:10.5px}
@@ -158,7 +160,7 @@
   <button id="memoryBtn" class="ghost"></button>
   <button id="moreBtn" class="ghost" aria-label="more">更多</button>
   <div id="moreMenu">
-    <button id="gestureBtn" class="ghost">手势</button>
+    <button id="gestureBtn" class="ghost">手势</button><div id="gesturePrivacy"></div>
     <span id="musicBar">
       <button id="trackA" class="ghost on">娃娃歌</button>
       <button id="trackB" class="ghost">Teach Me</button>
@@ -173,9 +175,9 @@
    approach (particle canopy, spiral light string, shader aurora).
    No code, music, or camera features reused. */
 const I18N={
- zh:{light:'点亮圣诞树',off:'熄灯',pause:'暂停旋转',resume:'继续旋转',galaxy:'散成星空',tree:'聚成圣诞树',memory:'回忆',gesture:'手势',hint:'拖动旋转 · 长按星光绽放 · 双指缩放'},
- en:{light:'Light up',off:'Turn off',pause:'Pause',resume:'Resume',galaxy:'Galaxy',tree:'Tree',memory:'Memories',gesture:'Gesture',hint:'Drag to rotate · long-press to bloom · pinch to zoom'},
- th:{light:'จุดไฟต้นคริสต์มาส',off:'ปิดไฟ',pause:'หยุดหมุน',resume:'หมุนต่อ',galaxy:'กระจายเป็นดาว',tree:'รวมเป็นต้นไม้',memory:'ความทรงจำ',gesture:'ท่าทาง',hint:'ลากเพื่อหมุน · กดค้างให้ดาวบาน · ซูมสองนิ้ว'}};
+ zh:{light:'点亮圣诞树',off:'熄灯',pause:'暂停旋转',resume:'继续旋转',galaxy:'散成星空',tree:'聚成圣诞树',memory:'回忆',gesture:'手势',privacy:'不显示摄像头画面 · 本地识别 · 不录制不上传',hint:'拖动旋转 · 长按星光绽放 · 双指缩放'},
+ en:{light:'Light up',off:'Turn off',pause:'Pause',resume:'Resume',galaxy:'Galaxy',tree:'Tree',memory:'Memories',gesture:'Gesture',privacy:'No camera preview · on-device only · nothing recorded or uploaded',hint:'Drag to rotate · long-press to bloom · pinch to zoom'},
+ th:{light:'จุดไฟต้นคริสต์มาส',off:'ปิดไฟ',pause:'หยุดหมุน',resume:'หมุนต่อ',galaxy:'กระจายเป็นดาว',tree:'รวมเป็นต้นไม้',memory:'ความทรงจำ',gesture:'ท่าทาง',privacy:'ไม่แสดงภาพกล้อง · ประมวลผลในเครื่อง · ไม่บันทึกไม่อัปโหลด',hint:'ลากเพื่อหมุน · กดค้างให้ดาวบาน · ซูมสองนิ้ว'}};
 let lang=(new URLSearchParams(location.search).get('lang'))||localStorage.getItem('jsa-lang')||'zh';
 if(!I18N[lang])lang='zh';
 const $=id=>document.getElementById(id);
@@ -381,6 +383,7 @@ function applyLang(){
  $('trackB').textContent='Teach Me';
  $('musicBtn').textContent=playing?'⏸ 暂停':'▶ 播放';
  $('hint').textContent=t.hint;
+ $('gesturePrivacy').textContent=t.privacy;
  document.documentElement.lang=lang==='th'?'th':lang;
 }
 $('lightBtn').onclick=()=>{litTarget=litTarget>0.5?0:1;applyLang();};
@@ -620,7 +623,7 @@ $('gestureBtn').onclick=async()=>{
   }
   window.__gestureMode=mode;
   gestureOn=true;gestureState='on';$('gestureBtn').textContent='手势开';
-  setGestureStatus('✋ 把手放进画面');
+  setGestureStatus('✋ 把手放进画面 · '+I18N[lang].privacy);
   (async function loop(){
    while(gestureOn){
     try{
