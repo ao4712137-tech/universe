@@ -616,7 +616,7 @@ let invitePaused=false;
 function openInvite(){
  const img=$('invitePoster');
  img.onerror=()=>{img.onerror=null;img.src=ASSETS['poster'];};
- img.src='https://pbs.twimg.com/media/HaNOT5lbwAAyulc.jpg';
+ img.src='https://pbs.twimg.com/media/HaN0T5IbwAAyulc.jpg';
  $('invite').hidden=false;invitePaused=true;aimLock=true;}
 function closeInvite(){$('invite').hidden=true;invitePaused=false;aimLock=false;}
 $('gift').onclick=openInvite;
