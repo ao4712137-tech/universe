@@ -959,9 +959,15 @@ if(qs.get('test')==='1'){
 }
 </script>
 <!-- 访问统计(页面不显示):Vercount 累计 + 自建 Worker 每日 PV/UV,后台看板见 jsa-stats -->
-<script defer src="https://events.vercount.one/js"></script>
 <script>
+/* nostats: ?nostats=1 永久排除自己(localStorage jsa-nostats),?nostats=0 恢复;vercount+beacon 都跳过 */
 (function(){try{
+ var q=new URLSearchParams(location.search);
+ if(q.get('nostats')==='1'){try{localStorage.setItem('jsa-nostats','1');}catch(e){}}
+ if(q.get('nostats')==='0'){try{localStorage.removeItem('jsa-nostats');}catch(e){}}
+ var off=false;try{off=localStorage.getItem('jsa-nostats')==='1';}catch(e){}
+ if(off)return;
+ var s=document.createElement('script');s.defer=true;s.src='https://events.vercount.one/js';document.body.appendChild(s);
  if(location.hostname!=="ao4712137-tech.github.io")return;
  var d=JSON.stringify({p:location.pathname,r:document.referrer||""});
  if(navigator.sendBeacon){navigator.sendBeacon("https://jsa-stats.ao4712137.workers.dev/hit",new Blob([d],{type:"text/plain"}));}
