@@ -10263,8 +10263,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 <!-- JSA-TAG-FEATURE END -->
 <!-- JSA-STATS START -->
-<script defer src="https://events.vercount.one/js"></script>
-<script>(function(){try{if(!/github\.io$/.test(location.hostname)||location.pathname.indexOf('/universe')!==0)return;var d=JSON.stringify({p:location.pathname,r:document.referrer||''});if(navigator.sendBeacon){navigator.sendBeacon('https://jsa-stats.ao4712137.workers.dev/hit',new Blob([d],{type:'application/json'}));}else{fetch('https://jsa-stats.ao4712137.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:d,keepalive:true}).catch(function(){});}}catch(e){}})();</script>
+<script>
+/* nostats: ?nostats=1 永久排除自己(localStorage jsa-nostats),?nostats=0 恢复;vercount+beacon 都跳过 */
+(function(){try{
+ var q=new URLSearchParams(location.search);
+ if(q.get('nostats')==='1'){try{localStorage.setItem('jsa-nostats','1');}catch(e){}}
+ if(q.get('nostats')==='0'){try{localStorage.removeItem('jsa-nostats');}catch(e){}}
+ var off=false;try{off=localStorage.getItem('jsa-nostats')==='1';}catch(e){}
+ if(off)return;
+ var s=document.createElement('script');s.defer=true;s.src='https://events.vercount.one/js';document.body.appendChild(s);
+ if(!/github\.io$/.test(location.hostname)||location.pathname.indexOf('/universe')!==0)return;
+ var d=JSON.stringify({p:location.pathname,r:document.referrer||''});
+ if(navigator.sendBeacon){navigator.sendBeacon('https://jsa-stats.ao4712137.workers.dev/hit',new Blob([d],{type:'application/json'}));}
+ else{fetch('https://jsa-stats.ao4712137.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:d,keepalive:true}).catch(function(){});}
+}catch(e){}})();
+</script>
 <!-- JSA-STATS END -->
 <script>
 /* JSA full fix 2026-12-23: playback mutex, dynamic photocard counts, media retry */
