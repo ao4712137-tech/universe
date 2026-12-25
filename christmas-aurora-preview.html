@@ -958,5 +958,15 @@ if(qs.get('test')==='1'){
  },600);
 }
 </script>
+<!-- 访问统计(页面不显示):Vercount 累计 + 自建 Worker 每日 PV/UV,后台看板见 jsa-stats -->
+<script defer src="https://events.vercount.one/js"></script>
+<script>
+(function(){try{
+ if(location.hostname!=="ao4712137-tech.github.io")return;
+ var d=JSON.stringify({p:location.pathname,r:document.referrer||""});
+ if(navigator.sendBeacon){navigator.sendBeacon("https://jsa-stats.ao4712137.workers.dev/hit",new Blob([d],{type:"text/plain"}));}
+ else{fetch("https://jsa-stats.ao4712137.workers.dev/hit",{method:"POST",body:d,keepalive:true}).catch(function(){});}
+}catch(e){}})();
+</script>
 </body>
 </html>
