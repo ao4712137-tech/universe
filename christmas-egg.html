@@ -627,50 +627,84 @@ renderInviteText();
    Audio ships as base64 .js assets (snapshot push is UTF-8 only), loaded
    on demand only when a track is first played. ---- */
 const TRACKS={a:'say-merry',b:'teach-me'};
-const audioEl=$('audioPlayer');let audioLoaded={},audioCurrentName=null,audioBlobUrls={},audioLoading=false,audioUnlocked=false;
+const audioEl=$('audioPlayer');
+let audioCurrentName=null,audioBlobUrls={},audioLoading=false,audioUnlocked=false;
+let playSeq=0;                 /* generation token: only latest request wins */
+const loadPromises={};        /* one in-flight load per track, shared */
 const SILENT='data:audio/mp4;base64,AAAAHGZ0eXBpc29tAAACAGlzb21pc28ybXA0MQAAAAhmcmVlAAAAbW1kYXTeAgBMYXZjNjMuMjQuMTAwAEIgAAAAOCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHCEQAAAAHAAAAz9tb292AAAAbG12aGQAAAAAAAAAAAAAAAAAAKxEAAAzrgABAAABAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAACaXRyYWsAAABcdGtoZAAAAAMAAAAAAAAAAAAAAAEAAAAAAAAzrgAAAAAAAAAAAAAAAQEAAAAAAQAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAACRlZHRzAAAAHGVsc3QAAAAAAAAAAQAAM64AAAQAAAEAAAAAAeFtZGlhAAAAIG1kaGQAAAAAAAAAAAAAAAAAAKxEAAA4AFXEAAAAAAAtaGRscgAAAAAAAAAAc291bgAAAAAAAAAAAAAAAFNvdW5kSGFuZGxlcgAAAAGMbWluZgAAABBzbWhkAAAAAAAAAAAAAAAkZGluZgAAABxkcmVmAAAAAAAAAAEAAAAMdXJsIAAAAAEAAAFQc3RibAAAAH5zdHNkAAAAAAAAAAEAAABubXA0YQAAAAAAAAABAAAAAAAAAAAAAgAQAAAAAKxEAAAAAAA2ZXNkcwAAAAADgICAJQABAASAgIAXQBUAAAAAAH0AAAAJtQWAgIAFEhBW5QAGgICAAQIAAAAUYnRydAAAAAAAAH0AAAAJtQAAABhzdHRzAAAAAAAAAAEAAAAOAAAEAAAAABxzdHNjAAAAAAAAAAEAAAABAAAADgAAAAEAAABMc3RzegAAAAAAAAAAAAAADgAAABcAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAABgAAAAYAAAAGAAAAFHN0Y28AAAAAAAAAAQAAACwAAAAac2dwZAEAAAByb2xsAAAAAgAAAAH//wAAABxzYmdwAAAAAHJvbGwAAAABAAAADgAAAAEAAABidWR0YQAAAFptZXRhAAAAAAAAACFoZGxyAAAAAAAAAABtZGlyYXBwbAAAAAAAAAAAAAAAAC1pbHN0AAAAJal0b28AAAAdZGF0YQAAAAEAAAAATGF2ZjYzLjE2LjEwMA==';
-function loadTrackData(name){return new Promise((res,rej)=>{
+function loadTrackDataOnce(name,attempt){return new Promise((res,rej)=>{
  if(window.__christmasAudio&&window.__christmasAudio[name])return res(window.__christmasAudio[name]);
- const sc=document.createElement('script');sc.src='assets/christmas/'+name+'.js';
- sc.onload=()=>window.__christmasAudio&&window.__christmasAudio[name]?res(window.__christmasAudio[name]):rej(new Error('audio data missing'));
- sc.onerror=()=>rej(new Error('audio load failed'));document.head.appendChild(sc);});}
+ const sc=document.createElement('script');
+ sc.src='assets/christmas/'+name+'.js'+(attempt?'?retry='+attempt+'_'+Date.now():'');
+ sc.onload=()=>{sc.remove();
+  window.__christmasAudio&&window.__christmasAudio[name]?res(window.__christmasAudio[name]):rej(new Error('audio data missing'));};
+ sc.onerror=()=>{sc.remove();rej(new Error('audio load failed'));};
+ document.head.appendChild(sc);});}
+function loadTrackData(name){
+ if(window.__christmasAudio&&window.__christmasAudio[name])
+  return Promise.resolve(window.__christmasAudio[name]);
+ if(loadPromises[name])return loadPromises[name];
+ const job=(async()=>{let err;
+  for(let attempt=0;attempt<3;attempt++){
+   try{return await loadTrackDataOnce(name,attempt);}
+   catch(e){err=e;await new Promise(r=>setTimeout(r,350*(attempt+1)));}}
+  throw err;})();
+ loadPromises[name]=job;
+ job.catch(()=>{if(loadPromises[name]===job)delete loadPromises[name];});
+ return job;}
 function blobUrl(name,uri){if(audioBlobUrls[name])return audioBlobUrls[name];
  try{const b64=uri.split(',')[1],bin=atob(b64),bytes=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   audioBlobUrls[name]=URL.createObjectURL(new Blob([bytes],{type:'audio/mp4'}));
   return audioBlobUrls[name];}catch(e){return uri;}}
-function unlockAudio(){ /* iOS Safari: play() must start inside the tap.
-  Unlock the element synchronously with silence, then the real track can
-  start after its base64 asset finishes loading. */
+function unlockAudio(){ /* iOS: start play() synchronously inside the tap */
  if(audioUnlocked)return;audioUnlocked=true;
- if(!audioEl.src){audioEl.src=SILENT;const p=audioEl.play();if(p)p.catch(()=>{});}}
-function setMusicLoading(on){audioLoading=on;window.__musicLoading=on;const b=$('musicBtn');
- b.disabled=on;b.textContent=on?'… 加载中':(playing?'⏸ 暂停':'▶ 播放');}
-async function playCurrent(){const name=TRACKS[track];setMusicLoading(true);
+ if(!audioCurrentName){audioEl.src=SILENT;const p=audioEl.play();if(p)p.catch(()=>{});}}
+function syncMusicBtn(state){const btn=$('musicBtn');btn.disabled=false;
+ window.__musicLoading=audioLoading;
+ btn.textContent=state==='loading'?'… 加载中':
+  state==='retry'?'▶ 再点一次播放':(playing?'⏸ 暂停':'▶ 播放');}
+async function playCurrent(){
+ const seq=++playSeq,name=TRACKS[track];
+ audioLoading=true;syncMusicBtn('loading');
  try{
-  if(audioCurrentName!==name){const uri=await loadTrackData(name);
-   if(TRACKS[track]!==name)return;
-   audioEl.src=blobUrl(name,uri);audioLoaded[track]=name;audioCurrentName=name;audioEl.load();}
-  await audioEl.play();playing=true;
- }catch(e){playing=false;const b=$('musicBtn');b.disabled=false;
-  b.textContent='▶ 再点一次播放';console.warn('music play failed',e);return;}
- finally{if(!playing&&$('musicBtn').textContent.indexOf('再点')<0)setMusicLoading(false);
-  else if(playing)setMusicLoading(false);}
- applyLang();}
-function setTrack(t){const changed=t!==track;track=t;
- $('trackA').classList.toggle('on',t==='a');$('trackB').classList.toggle('on',t==='b');
+  if(audioCurrentName!==name){
+   const uri=await loadTrackData(name);
+   if(seq!==playSeq)return;            /* superseded while loading */
+   audioEl.src=blobUrl(name,uri);audioCurrentName=name;audioEl.load();
+  }
+  await audioEl.play();
+  if(seq!==playSeq)return;              /* superseded while starting */
+  playing=true;audioLoading=false;syncMusicBtn();applyLang();
+ }catch(e){
+  if(seq!==playSeq)return;              /* AbortError from a newer switch */
+  playing=false;audioLoading=false;syncMusicBtn('retry');
+  console.warn('music play failed',e);
+ }}
+function stopMusic(){playSeq++;audioLoading=false;audioEl.pause();
+ playing=false;syncMusicBtn();applyLang();}
+function setTrack(t){track=t;
+ $('trackA').classList.toggle('on',t==='a');
+ $('trackB').classList.toggle('on',t==='b');
  unlockAudio();playCurrent();}
 $('trackA').onclick=()=>setTrack('a');$('trackB').onclick=()=>setTrack('b');
-$('musicBtn').onclick=()=>{if(audioLoading)return;
- if(playing){audioEl.pause();playing=false;applyLang();}
+$('musicBtn').onclick=()=>{
+ if(audioLoading||playing)stopMusic();
  else{unlockAudio();playCurrent();}};
-/* warm the asset cache as soon as the controls are touched/opened */
+/* warm BOTH assets on first touch of the controls so switching is instant */
 ['musicBtn','trackA','trackB','moreBtn'].forEach(id=>{const el=$(id);
- if(el)el.addEventListener('pointerdown',()=>{loadTrackData(TRACKS[track]).catch(()=>{});},{passive:true});});
-audioEl.addEventListener('ended',()=>{playing=false;applyLang();});
-audioEl.addEventListener('pause',()=>{if(playing&&!audioEl.ended&&audioLoaded[track]){playing=false;applyLang();}});
-audioEl.addEventListener('error',()=>{if(audioLoaded[track]){playing=false;
- $('musicBtn').disabled=false;$('musicBtn').textContent='▶ 再点一次播放';}},true);
+ if(el)el.addEventListener('pointerdown',()=>{
+  loadTrackData('say-merry').catch(()=>{});
+  loadTrackData('teach-me').catch(()=>{});},{passive:true});});
+audioEl.addEventListener('playing',()=>{
+ if(audioCurrentName===TRACKS[track]){playing=true;audioLoading=false;syncMusicBtn();}});
+audioEl.addEventListener('ended',()=>{playing=false;syncMusicBtn();applyLang();});
+audioEl.addEventListener('pause',()=>{
+ /* ignore pause fired by src switch / silent unlock; only real pauses sync */
+ if(!audioLoading&&audioCurrentName===TRACKS[track]&&playing){
+  playing=false;syncMusicBtn();applyLang();}});
+audioEl.addEventListener('error',()=>{
+ if(audioCurrentName&&!audioLoading){playing=false;syncMusicBtn('retry');}},true);
 /* ---- optional gesture mode: MediaPipe Hand Landmarker, mirrored index
    cursor, 700ms dwell select (no pinch), 2-frame stable palm/fist.
    Camera feed NEVER displayed (no face). ---- */
