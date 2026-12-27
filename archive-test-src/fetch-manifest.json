@@ -7495,6 +7495,26 @@
    "path": "assets/yt-tong-tod-dao-mhok-version.jpg",
    "sha256": "fce1e2cc8a1ebf2eb7b9a752b4b614664a7a7e8de69524f3ab8960066ee65066",
    "size": 32626
+  },
+  {
+   "path": "assets/ep1-bts-zh-20261227-part1.mp4",
+   "sha256": "944e103c78d3ca4e6a0b4b533a9fff568edf5ac243d998fc480cf7c502b40728",
+   "size": 76141935
+  },
+  {
+   "path": "assets/ep1-bts-zh-20261227-part2.mp4",
+   "sha256": "28e07ce4f3217666a19b7a4848c261fec8fd728341602fc0980f2fc8e3c56e54",
+   "size": 73400222
+  },
+  {
+   "path": "assets/ep1-bts-zh-20261227-part3.mp4",
+   "sha256": "27506f896427262bcc9eac133454a225559a591bedfeca76fcc9d37f16d5da65",
+   "size": 66634588
+  },
+  {
+   "path": "assets/ep1-bts-zh-poster.jpg",
+   "sha256": "bf2c1274bcde693c75d787de4b9c425989bbac5f7749496651a5d2389f3709db",
+   "size": 201795
   }
  ]
 }
