@@ -7075,12 +7075,33 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
     var tlFilter = "all", tlQuery = "";
     var tlMonthOpen = {}; /* 按月折叠状态：key="年-月"，未记录时默认只展开最近月份 */
     var MONTHNAME = ["","1 月","2 月","3 月","4 月","5 月","6 月","7 月","8 月","9 月","10 月","11 月","12 月"];
+    /* 搜索索引含三语渲染标题/描述：原始中文 + locale 词典英/泰（整串与子串词条），
+       避免 EN 搜 Hong Kong / TH 搜 ฮ่องกง 漏掉中文原文条目（2026-12-28 QA） */
+    var _searchCache = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+    function eventSearchText(e){
+      var dict = window.__jsaDict || {};
+      var sig = Object.keys(dict).length;
+      if (_searchCache) { var c = _searchCache.get(e); if (c && c.sig === sig) return c.text; }
+      var parts = [e.t || "", e.x || "", e.detail || "", e.linkLabel || ""];
+      if (Array.isArray(e.links)) e.links.forEach(function(l){ if (l && l[1]) parts.push(l[1]); });
+      var raw = parts.join(" ");
+      Object.keys(dict).forEach(function(k){
+        if (k.length >= 2 && raw.indexOf(k) !== -1) {
+          var v = dict[k] || {};
+          if (v.en) parts.push(v.en);
+          if (v.th) parts.push(v.th);
+        }
+      });
+      var text = parts.join(" ").toLowerCase();
+      if (_searchCache) _searchCache.set(e, {sig: sig, text: text});
+      return text;
+    }
     function filteredEvents(){
       var q = tlQuery.trim().toLowerCase();
       /* 先按月/日排序再分组，月份标题只出现一次、计数正确（原始条目按类别存放，未按日期排） */
       return EVENTS.filter(function(e){
         if (!matchFilter(e, tlFilter)) return false;
-        if (q && (e.t + " " + e.x).toLowerCase().indexOf(q) === -1) return false;
+        if (q && eventSearchText(e).indexOf(q) === -1) return false;
         return true;
       }).slice().sort(function(a, b){
         return ((a.y || 2026) - (b.y || 2026)) || (a.m - b.m) ||
