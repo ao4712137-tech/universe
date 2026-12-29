@@ -7635,6 +7635,91 @@
    "path": "assets/pc-iwasy-collectible-2026-duo-024.webp",
    "sha256": "96d9e939de83f2387eb0ffc03a148857b1fb16217ae97a889b3689b46b6cef58",
    "size": 16308
+  },
+  {
+   "path": "assets/ep2-sea-x-1.jpg",
+   "sha256": "ff342abe5e67521bb91e466632b5a0ef3fcc0650eed225c4ff450322afc01739",
+   "size": 147387
+  },
+  {
+   "path": "assets/ep2-sea-x-2.jpg",
+   "sha256": "ac4b807b910e42e74c3603cb5b02f4ae1443867d1f95b0896b189607053f0ffc",
+   "size": 150602
+  },
+  {
+   "path": "assets/ep2-sea-x-3.jpg",
+   "sha256": "01a2b350bc65136336a4497cd272c5d4c88a02b0d1f82895f928f8518dbfe4ec",
+   "size": 253764
+  },
+  {
+   "path": "assets/ep2-sea-x-4.jpg",
+   "sha256": "1fd8a4352cd7493d1ca22f216d3fe134d3bd521dceadfe6f5ecce256839e9eeb",
+   "size": 176323
+  },
+  {
+   "path": "assets/ep2-sea-x-5.jpg",
+   "sha256": "355f5fa8fa6695feda89778cc0fd24d6a4a18a0d2e1b916e2b7692e7045aeb76",
+   "size": 194186
+  },
+  {
+   "path": "assets/ep2-sea-x-6.jpg",
+   "sha256": "51c94e4cc13c3226b108ec2a3c0929e85d6cdded922b99c9b700f0b0fa028974",
+   "size": 116816
+  },
+  {
+   "path": "assets/ep2-sea-x-7.jpg",
+   "sha256": "00e4480abaad646efc4f033c49954043b051742b8255e75f7a4ab38fd0b2e7b4",
+   "size": 136090
+  },
+  {
+   "path": "assets/ep2-sea-ig-1.jpg",
+   "sha256": "35f2491ab2fd6ea8198f2d88efa1cfe612066e4c5929bd4ca78a5867aaa5a190",
+   "size": 481150
+  },
+  {
+   "path": "assets/ep2-sea-ig-2.jpg",
+   "sha256": "38170ef1fabc5705d4a171472dd7cc442256653cce64372e54a68b7e364551c9",
+   "size": 243810
+  },
+  {
+   "path": "assets/ep2-sea-ig-3.jpg",
+   "sha256": "29feb05f98c94bff219847835ebc696e4a0ca308244776e0f9eb40613c102717",
+   "size": 248733
+  },
+  {
+   "path": "assets/ep2-sea-ig-4.jpg",
+   "sha256": "62151eb2acaf998a378059129d1df9af43f6acac6bde608d53f671deda61de9b",
+   "size": 178979
+  },
+  {
+   "path": "assets/ep2-sea-ig-5.jpg",
+   "sha256": "c37f233f43e8f259816aca3ea41a518b96cab2889a7f4c993363fbcb9d7ec0c3",
+   "size": 412356
+  },
+  {
+   "path": "assets/ep2-sea-ig-6.jpg",
+   "sha256": "8db6278388467f0dd43852179ecd683ba40ad1e2eb0b04ff41d2b46620ced69b",
+   "size": 585412
+  },
+  {
+   "path": "assets/ep2-sea-ig-7.jpg",
+   "sha256": "e77276a15fc404ac2dc7e05bd6f855ae29ff8491175aa62ab3c155b19d947cbc",
+   "size": 299425
+  },
+  {
+   "path": "assets/ep2-sea-ig-8.jpg",
+   "sha256": "381fa2cb0e18ce54ca308062b15b63e12c38bcadca10994b58f01a5be8e97a98",
+   "size": 216653
+  },
+  {
+   "path": "assets/ep2-sea-ig-9.jpg",
+   "sha256": "abbe2700f52491c384b9c6bbe8d5cdd4799f1c6b1f4d0b8e981ed91cfe4d0d27",
+   "size": 419075
+  },
+  {
+   "path": "assets/ep2-sea-ig-10.jpg",
+   "sha256": "1f8d57fd656b6c2711d6002994be479c9c9dbcc1040d12e8a90f71eddb18d1c7",
+   "size": 303991
   }
  ]
 }
