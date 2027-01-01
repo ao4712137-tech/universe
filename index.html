@@ -4104,7 +4104,7 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){.ji{display:none!important}}
 
 </style>
-</head>
+<script src="assets/overview2027.js"></script></head>
   <body>
 <section class="ji" id="jsaIntro" data-intro-version="20261223-memory-universe" aria-label="JSA Universe intro animation">
  <div class="ji-core"></div><div class="ji-orbit ji-o1"></div><div class="ji-orbit ji-o2"></div><div class="ji-orbit ji-o3"></div>
@@ -6919,11 +6919,11 @@ html.ji-lock,html.ji-lock body{overflow:hidden!important}
       var avoSolo = cnt(function(e){ return e.cat === "avo"; });
       var trioIco = '<img src="assets/emoji-avocado.png" alt="" /><img src="assets/emoji-wave.png" alt="" />🐶';
       var cards = [
-        {cls:"duo", img:"assets/overview2027-duo.jpg", num:duoTotal, label:"合体活动", who:"🤍 合体活动", detail:""},
-        {cls:"trio", img:"assets/overview2027-family.jpg", num:trio, label:"一家三口", who:trioIco + " 一家三口", detail:""},
-        {cls:"jim", img:"assets/overview2027-jimmy.jpg", num:trio+duoOnly+jimSingle, label:"Jimmy 全年总数", who:"Jimmy 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + jimSingle},
-        {cls:"seap", img:"assets/overview2027-sea.jpg", num:trio+duoOnly+seaSingle, label:"Sea 全年总数", who:"Sea 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + seaSingle},
-        {cls:"avo", img:"assets/overview2027-avocean.jpg", num:trio+avoWithPapa+avoSolo, label:"Avocean 全年总数", who:"Avocean 全年总数", detail:"一家三口 " + trio + " · 与 papa 同台 " + avoWithPapa + " · solo " + avoSolo}
+        {cls:"duo", img:(window.OV27&&window.OV27.duo)||"assets/overview2027-duo.jpg", num:duoTotal, label:"合体活动", who:"🤍 合体活动", detail:""},
+        {cls:"trio", img:(window.OV27&&window.OV27.family)||"assets/overview2027-family.jpg", num:trio, label:"一家三口", who:trioIco + " 一家三口", detail:""},
+        {cls:"jim", img:(window.OV27&&window.OV27.jimmy)||"assets/overview2027-jimmy.jpg", num:trio+duoOnly+jimSingle, label:"Jimmy 全年总数", who:"Jimmy 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + jimSingle},
+        {cls:"seap", img:(window.OV27&&window.OV27.sea)||"assets/overview2027-sea.jpg", num:trio+duoOnly+seaSingle, label:"Sea 全年总数", who:"Sea 全年总数", detail:"一家三口 " + trio + " · 双人 " + duoOnly + " · 单人 " + seaSingle},
+        {cls:"avo", img:(window.OV27&&window.OV27.avocean)||"assets/overview2027-avocean.jpg", num:trio+avoWithPapa+avoSolo, label:"Avocean 全年总数", who:"Avocean 全年总数", detail:"一家三口 " + trio + " · 与 papa 同台 " + avoWithPapa + " · solo " + avoSolo}
       ];
       var track = el("statGrid27"); if (!track) return;
       track.innerHTML = cards.map(function(c, i){
