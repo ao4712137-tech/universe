@@ -1,7 +1,7 @@
 /* JSA宇宙 PWA service worker v2 (2026-12-18)
    页面/manifest 网络优先（有网必最新、无网用缓存）；同源静态资源 stale-while-revalidate；
    音视频与 Range 请求直接放行，避免 iOS 无声/播不了（沿用旧站 v3 教训）。 */
-const CACHE = 'jsa-universe-v2';
+const CACHE = 'jsa-universe-v3';
 const PRECACHE = ['./', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable-512.png', 'assets/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -13,7 +13,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('jsa-universe-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
